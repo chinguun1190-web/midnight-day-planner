@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The app is a single self-contained offline HTML file (`public/minii-mungu.html`) shown full-screen by `src/routes/index.tsx`; edit that file rather than porting to React — it carries its own localStorage data, backup/export and embedded planner/trading sub-apps.
+- Design changes to that file are layered as override `<style>` blocks (`v8-dark-main` before `</body>`, `v8-dark` inside the embedded planner/trading HTML) instead of rewriting its compiled CSS — the original CSS is many stacked layers and overrides are safer.
