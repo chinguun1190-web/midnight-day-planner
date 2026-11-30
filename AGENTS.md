@@ -32,4 +32,4 @@ use the editor.
 ## Project rules
 - The app is a single self-contained offline HTML file (`public/minii-mungu.html`) shown full-screen by `src/routes/index.tsx`; edit that file rather than porting to React — it carries its own localStorage data, backup/export and embedded planner/trading sub-apps.
 - Design changes to that file are layered as override `<style>` blocks (`v8-dark-main` before `</body>`, `v8-dark` inside the embedded planner/trading HTML) instead of rewriting its compiled CSS — the original CSS is many stacked layers and overrides are safer.
-- Sign-in is required: `/` is the public sign-up/sign-in page and the offline app iframe lives at `/app` under the `_authenticated` gate — so unregistered visitors can't open the app.
+- Sign-in is required and lives inside the HTML app's own login/register modals (its `#authGate`): they call `parent.__mmAuth` (real Lovable Cloud auth, exposed by `src/routes/index.tsx`), and the parent pushes session state via the iframe's `window.__mmSync` — one login screen, the app's own design.
