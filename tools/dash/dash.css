@@ -4,7 +4,21 @@
 .content.v_overview>footer{order:9999}
 .content.v_overview [data-w]{min-width:0;margin:0!important;transition:transform .25s,box-shadow .25s}
 .content.v_overview [data-w].mmFlash{box-shadow:0 0 0 2px var(--d-text)!important}
-@media(max-width:760px){.content.v_overview [data-w]{grid-column:1/-1!important}}
+@media(max-width:760px){.content.v_overview{gap:10px;padding:12px 12px 90px!important}
+.content.v_overview .stat,.content.v_overview .panel,.content.v_overview .incomeChart,.content.v_overview .calendar,.content.v_overview .spending,.content.v_overview .quick,.content.v_overview .debtPanel,.content.v_overview .history,.content.v_overview .welcome{border-radius:16px!important;padding:14px!important;box-shadow:none!important}
+.content.v_overview .stat{min-height:0!important}
+.content.v_overview .stat *{word-break:break-word}
+.content.v_overview .heroBanner,.content.v_overview .titleRow{display:none!important}
+#mmEditDash{justify-self:stretch;justify-content:center;padding:10px}
+#mmSheet{align-items:flex-end}#mmSheet .sh{width:100%;max-width:100%;height:88vh;border-radius:20px 20px 0 0}
+#mmSheet .rw{flex-wrap:wrap}#mmSheet .rw .nm{flex-basis:calc(100% - 40px)}
+#mmSheet .bd{padding:16px}
+html body{-webkit-text-size-adjust:100%}
+aside .offlineTools,aside .sideSearch,aside .sideNote,aside .private,main>header{display:none!important}
+aside{padding:10px 12px 6px!important;position:sticky!important;top:0;z-index:50;backdrop-filter:blur(14px)}
+aside nav{scrollbar-width:none}aside nav::-webkit-scrollbar{display:none}
+#mmSetBtn{width:auto;margin:6px 0 2px;padding:8px 12px}
+.content.v_overview>.welcome,.content.v_overview>.sectionTop{min-height:0!important;margin:0!important}}
 #mmSetBtn{display:flex;align-items:center;gap:12px;width:calc(100% - 20px);margin:6px 10px;padding:11px 12px;border:1px solid transparent;border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer;opacity:.85;text-align:left}
 #mmSetBtn:hover{background:#ffffff12;opacity:1}
 #mmSetBtn.on{background:#ffffff1a;opacity:1}
