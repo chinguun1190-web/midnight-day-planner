@@ -64,12 +64,23 @@ aside nav{scrollbar-width:none}aside nav::-webkit-scrollbar{display:none}
 @keyframes mmF{from{opacity:0}}@keyframes mmU{from{transform:translateY(16px) scale(.98);opacity:0}}
 html.mm-rm *{animation:none!important;transition:none!important}
 html.mm-fs-s body{zoom:.92}html.mm-fs-l body{zoom:1.1}
-@media(min-width:901px){html.mm-ah aside{transform:translateX(-102%);transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s;z-index:9000!important}
-html.mm-ah.mm-ah-open aside{transform:none;box-shadow:24px 0 60px rgba(0,0,0,.28)}
-html.mm-ah main{margin-left:0!important;padding-left:28px!important;transition:margin .38s}
-html.mm-ah #mmEdge{position:fixed;left:0;top:0;bottom:0;width:14px;z-index:8999}
-html.mm-ah #mmEdge:after{content:"";position:absolute;left:4px;top:50%;width:4px;height:64px;margin-top:-32px;border-radius:4px;background:rgba(120,120,130,.45);transition:opacity .3s}
-html.mm-ah.mm-ah-open #mmEdge:after{opacity:0}}
+@media(min-width:901px){html.mm-ah{--mm-rail:74px;--mm-open:245px}
+html.mm-ah aside{width:var(--mm-rail)!important;padding:16px 12px!important;overflow-x:hidden;transition:width .34s cubic-bezier(.2,.8,.2,1),padding .34s cubic-bezier(.2,.8,.2,1),box-shadow .34s;z-index:9000!important}
+html.mm-ah main{margin-left:var(--mm-rail)!important;padding-left:26px!important;transition:margin-left .34s cubic-bezier(.2,.8,.2,1)}
+html.mm-ah aside nav button,html.mm-ah #mmSetBtn,html.mm-ah aside .setting{white-space:nowrap}
+html.mm-ah aside .setting{margin-top:auto}
+html.mm-ah.mm-ah-open aside{width:var(--mm-open)!important;padding:18px 14px!important;box-shadow:26px 0 70px rgba(0,0,0,.32)}
+html.mm-ah:not(.mm-ah-open) aside .brandName,html.mm-ah:not(.mm-ah-open) aside .offlineTools,html.mm-ah:not(.mm-ah-open) aside .sideNote,html.mm-ah:not(.mm-ah-open) aside .private,html.mm-ah:not(.mm-ah-open) aside .navLabel{display:none!important}
+html.mm-ah:not(.mm-ah-open) aside .brand{justify-content:center}
+html.mm-ah:not(.mm-ah-open) aside nav button{font-size:0!important;gap:0!important;justify-content:center;padding-left:0!important;padding-right:0!important}
+html.mm-ah:not(.mm-ah-open) #mmSetBtn{font-size:0!important;gap:0!important;justify-content:center;padding-left:0!important;padding-right:0!important;width:100%;margin-left:0;margin-right:0}
+html.mm-ah:not(.mm-ah-open) aside .setting{font-size:0!important;gap:0!important;justify-content:center}
+html.mm-ah:not(.mm-ah-open) aside #sideSearch{width:38px;height:38px;margin:12px auto 10px;padding:0!important;display:grid;place-items:center;border-radius:11px;background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.14)!important}
+html.mm-ah:not(.mm-ah-open) aside #sideSearch span{font-size:18px;color:#d6d6da!important;opacity:1}
+html.mm-ah:not(.mm-ah-open) aside #sideSearch input,html.mm-ah:not(.mm-ah-open) aside #sideSearch kbd{display:none!important}
+html.mm-ah #mmEdge{display:none!important}}
+html.v3 #mmSetBtn,html.v3 aside .setting{color:#c9c9cf!important}
+html.v3 #mmSetBtn:hover,html.v3 #mmSetBtn.on{background:#ffffff14!important}
 html.mm-bg body{background:var(--mm-bg) center/cover fixed no-repeat!important}
 html.mm-bg body:before{content:"";position:fixed;inset:0;background:rgba(10,10,12,var(--mm-bgd,.35));pointer-events:none;z-index:0}
 html.mm-bg .shell,html.mm-bg main,html.mm-bg .content{background:transparent!important;position:relative;z-index:1}
