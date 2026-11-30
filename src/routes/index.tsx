@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import authBg from "@/assets/auth-bg.jpg";
 
 export const Route = createFileRoute("/")({
   ssr: false,
@@ -73,33 +74,46 @@ function AuthPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background p-4 text-foreground">
-      <div className="grid w-full max-w-4xl gap-6 md:grid-cols-2">
-        <section className="rounded-2xl border border-border bg-card p-8">
-          <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-secondary"><Gift className="h-5 w-5" /></div>
-          <h1 className="text-2xl font-semibold">1 сар үнэгүй эрх бэлэглэнэ</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Бүртгүүлэхэд ямар нэг нөхцөл шаардлагагүй.</p>
-          <ul className="mt-6 space-y-3 text-sm">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background p-4 text-foreground">
+      <img src={authBg} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-105 object-cover opacity-60 blur-[2px]" />
+      <div className="absolute inset-0 bg-linear-to-br from-background/95 via-background/70 to-background/95" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,var(--background)_95%)]" />
+      <div className="relative z-10 grid w-full max-w-5xl items-center gap-10 md:grid-cols-[1.1fr_1fr]">
+        <section className="p-2 md:p-6">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/40 px-3 py-1.5 text-xs text-muted-foreground backdrop-blur-md">
+            <Gift className="h-3.5 w-3.5" />30 хоногийн үнэгүй эрх
+          </div>
+          <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-5xl">Миний мөнгө</h1>
+          <p className="mt-3 max-w-md text-base text-muted-foreground">Санхүү, өдрийн хуваарь, арилжааны тэмдэглэлээ нэг дор. Бүртгүүлэхэд ямар нэг нөхцөл шаардлагагүй.</p>
+          <ul className="mt-8 space-y-3 text-sm">
             {PERKS.map((p) => (
-              <li key={p} className="flex items-center gap-2"><Check className="h-4 w-4 text-muted-foreground" />{p}</li>
+              <li key={p} className="flex items-center gap-3">
+                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border/60 bg-card/50 backdrop-blur-md"><Check className="h-3.5 w-3.5" /></span>{p}
+              </li>
             ))}
           </ul>
         </section>
-        <section className="rounded-2xl border border-border bg-card p-8">
-          <h2 className="text-xl font-semibold">{mode === "signup" ? "Бүртгүүлэх" : "Нэвтрэх"}</h2>
-          <Button type="button" variant="outline" onClick={google} className="mt-6 w-full gap-2.5">
+        <section className="rounded-3xl border border-border/60 bg-card/55 p-8 shadow-2xl backdrop-blur-xl md:p-10">
+          <div className="mb-6 grid grid-cols-2 rounded-xl border border-border/60 bg-background/40 p-1 text-sm">
+            {(["signup", "signin"] as const).map((m) => (
+              <button key={m} type="button" onClick={() => { setMode(m); setMsg(null); }}
+                className={`rounded-lg py-2 font-medium transition-colors ${mode === m ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
+                {m === "signup" ? "Бүртгүүлэх" : "Нэвтрэх"}
+              </button>
+            ))}
+          </div>
+          <h2 className="text-2xl font-semibold">{mode === "signup" ? "Бүртгэл үүсгэх" : "Тавтай морил"}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{mode === "signup" ? "1 минутын дотор эхлээрэй." : "Бүртгэлээрээ нэвтэрнэ үү."}</p>
+          <Button type="button" variant="outline" onClick={google} className="mt-6 h-11 w-full gap-2.5 bg-background/40">
             {GOOGLE_SVG}Google-ээр үргэлжлүүлэх
           </Button>
-          <div className="my-4 text-center text-xs text-muted-foreground">эсвэл</div>
+          <div className="my-5 flex items-center gap-3 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border" />эсвэл<span className="h-px flex-1 bg-border" /></div>
           <form onSubmit={submit} className="space-y-3">
-            <Input type="email" required autoComplete="email" placeholder="Имэйл" value={email} onChange={(e) => setEmail(e.target.value)} />
-            <Input type="password" required minLength={8} autoComplete={mode === "signup" ? "new-password" : "current-password"} placeholder="Нууц үг (8+ тэмдэгт)" value={password} onChange={(e) => setPassword(e.target.value)} />
-            <Button type="submit" disabled={busy} className="w-full">{mode === "signup" ? "Бүртгүүлж 1 сар үнэгүй авах" : "Нэвтрэх"}</Button>
+            <Input type="email" required autoComplete="email" placeholder="Имэйл" value={email} onChange={(e) => setEmail(e.target.value)} className="h-11 bg-background/40" />
+            <Input type="password" required minLength={8} autoComplete={mode === "signup" ? "new-password" : "current-password"} placeholder="Нууц үг (8+ тэмдэгт)" value={password} onChange={(e) => setPassword(e.target.value)} className="h-11 bg-background/40" />
+            <Button type="submit" disabled={busy} className="h-11 w-full">{mode === "signup" ? "Бүртгүүлж 1 сар үнэгүй авах" : "Нэвтрэх"}</Button>
           </form>
           {msg && <p className="mt-3 text-sm text-muted-foreground">{msg}</p>}
-          <button type="button" onClick={() => { setMode(mode === "signup" ? "signin" : "signup"); setMsg(null); }} className="mt-4 text-sm text-muted-foreground underline">
-            {mode === "signup" ? "Бүртгэлтэй юу? Нэвтрэх" : "Бүртгэлгүй юу? Бүртгүүлэх"}
-          </button>
         </section>
       </div>
     </main>
