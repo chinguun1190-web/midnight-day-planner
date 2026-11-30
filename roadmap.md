@@ -4,3 +4,5 @@
 - [x] Rename "Ерөнхий тойм" → "Ерөнхий самбар"
 - [ ] Full UI in Mongolian, Korean, Japanese, English, Russian with a language switcher
 - [ ] Remove top bar ("Миний орон зай / ..."), keep only the profile icon
+- [x] Required sign-up/sign-in (email + Google), 30-day free trial shown at sign-up, stronger password protection
+- [ ] Facebook/Instagram login — not supported by Lovable Cloud
