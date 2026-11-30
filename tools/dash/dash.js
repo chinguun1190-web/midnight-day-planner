@@ -1,0 +1,59 @@
+(function(){var D=document,K='mm-dash';
+var W=[
+['welcome','.welcome','Мэндчилгээ','Огноо, өнөөдрийн товч',12],
+['salary','.stats>.stat:nth-child(1)','Авах цалингийн үлдэгдэл','Ажлын бүртгэл',4],
+['balance','.stats>.stat:nth-child(2)','Мөнгөний үлдэгдэл','Орлого, зарлага',4],
+['expense','.stats>.stat:nth-child(3)','Энэ сарын зарлага','Орлого, зарлага',4],
+['plan','.extSummary>.stat:nth-child(1)','Өнөөдрийн төлөвлөгөө','Төлөвлөгөө',6],
+['trade','.extSummary>.stat:nth-child(2)','Арилжаа · энэ сар','Арилжаа',6],
+['chart','.incomeChart','Орлого ба зарлагын график','Сүүлийн 8 сар',12],
+['calendar','.middle>.calendar','Ажил ба төлбөрийн хуанли','Ажлын бүртгэл',6],
+['spending','.middle>.spending','Мөнгө хаашаа явсан бэ?','Зарлагын ангилал',6],
+['quick','.quick','Шуурхай бүртгэл','Товч үйлдлүүд',12],
+['debt','.debtPanel','Өр, зээлийн хяналт','Өр, зээл цэснээс',12],
+['history','.history','Гүйлгээний түүх','Орлого, зарлага цэснээс',12]];
+var DEF={order:W.map(function(w){return w[0]}),size:{},hide:{debt:1,history:1}};
+function ld(){try{var s=JSON.parse(localStorage.getItem(K));if(s&&s.order){W.forEach(function(w){if(s.order.indexOf(w[0])<0)s.order.push(w[0])});s.size=s.size||{};s.hide=s.hide||{};return s}}catch(e){}return JSON.parse(JSON.stringify(DEF))}
+var C=ld();function sv(){try{localStorage.setItem(K,JSON.stringify(C))}catch(e){}apply()}
+function by(id){for(var i=0;i<W.length;i++)if(W[i][0]===id)return W[i]}
+function sz(id){return C.size[id]||by(id)[4]}
+function apply(){var css='',P='html body .content.v_overview:not(#mmZ):not(#mmY)>';C.order.forEach(function(id,i){var w=by(id);if(!w)return;var sel=w[1].indexOf('>')>0&&w[1].indexOf('.stat')<0&&w[1].indexOf('.middle')<0?w[1]:w[1];var s=P+sel;
+css+=s+'{order:'+(i*2+2)+';grid-column:span '+sz(id)+'!important;'+(C.hide[id]?'display:none!important':'opacity:1!important;visibility:visible!important')+'}';
+});
+
+if(C.hide.debt===undefined||!C.hide.debt)css+=P+'.debtPanel{display:block!important}';
+if(!C.hide.history)css+=P+'.history{display:block!important}';
+css+=P+'.sectionTop{order:1;grid-column:1/-1!important}'+P+'.extSummary>*,'+P+'.debtPanel,'+P+'.history{animation:none!important;transform:none!important}';var st=D.getElementById('mmDashCss');if(!st){st=D.createElement('style');st.id='mmDashCss';D.head.appendChild(st)}st.textContent=css;
+var h=D.documentElement;h.classList.toggle('mm-rm',!!C.rm);h.classList.remove('mm-fs-s','mm-fs-l');if(C.fs)h.classList.add('mm-fs-'+C.fs)}
+function ensure(){var a=D.querySelector('aside nav');if(a&&!D.getElementById('mmSetBtn')){var b=D.createElement('button');b.id='mmSetBtn';b.type='button';b.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Тохиргоо';b.onclick=function(){open('dash')};a.parentNode.insertBefore(b,a.nextSibling)}
+var c=D.querySelector('.content');if(c){c.querySelectorAll(W.map(function(w){return w[1]}).join(',')).forEach(function(e){if(!e.dataset.w){W.forEach(function(w){if(e.matches(w[1]))e.dataset.w=w[0]})}});
+if(!D.getElementById('mmEditDash')){var e=D.createElement('button');e.id='mmEditDash';e.type='button';e.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Самбар засах';e.onclick=function(){open('dash')};c.insertBefore(e,c.firstChild)}}}
+function theme(){var h=D.documentElement;return h.classList.contains('v3')?'v3':h.classList.contains('v2')?'v2':'v1'}
+function setTheme(v){try{localStorage.setItem('mm-version',v)}catch(x){}var h=D.documentElement;h.classList.toggle('v2',v==='v2');h.classList.toggle('v3',v==='v3');var p=D.getElementById('pver');if(p)p.value=v}
+var tab='dash';
+function rowH(id,i){var w=by(id),off=!!C.hide[id],s=sz(id);return '<div class="rw'+(off?' off':'')+'" draggable="true" data-id="'+id+'"><span class="hd" title="Чирж байрлуулах">⋮⋮</span><div class="nm">'+w[2]+'<small>'+w[3]+'</small></div><div class="seg">'+[[4,'Жижиг'],[6,'Дунд'],[12,'Том']].map(function(o){return '<button data-sz="'+o[0]+'" class="'+(s==o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div><button class="ar" data-mv="-1" title="Дээш">↑</button><button class="ar" data-mv="1" title="Доош">↓</button><button class="tg'+(off?'':' on')+'" data-tg title="Харуулах"></button></div>'}
+function body(){if(tab==='dash')return '<h4>Миний самбар</h4><p class="hint">Юу харуулах, ямар дарааллаар, ямар хэмжээтэй байхыг өөрөө сонгоно. Мөрийг чирж эсвэл ↑↓ товчоор байрлалыг солино.</p><div class="gt">Самбарт харагдах</div><div class="grp" id="mmL">'+C.order.map(rowH).join('')+'</div><button class="act" data-reset>Анхны байдалд нь буцаах</button>';
+if(tab==='look'){var t=theme();return '<h4>Харагдах байдал</h4><p class="hint">Өөрийн нүдэнд эвтэйхэн загварыг сонгоно уу.</p><div class="gt">Загвар</div><div class="th">'+[['v3','MPFinance v3','linear-gradient(90deg,#111 22%,#f4f4f5 22%)'],['v2','MPFinance v2.0','linear-gradient(90deg,#000 22%,#0d0d0d 22%,#0d0d0d 70%,#b5c79a 70%)'],['v1','beta v1.0','linear-gradient(90deg,#151515 22%,#0e0e10 22%)']].map(function(o){return '<button data-th="'+o[0]+'" class="'+(t===o[0]?'on':'')+'"><i style="background:'+o[2]+'"></i>'+o[1]+'</button>'}).join('')+'</div><div class="gt">Текст</div><div class="grp"><div class="rw"><div class="nm">Үсгийн хэмжээ</div><div class="seg">'+[['s','Жижиг'],['','Хэвийн'],['l','Том']].map(function(o){return '<button data-fs="'+o[0]+'" class="'+((C.fs||'')===o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div></div><div class="rw"><div class="nm">Хөдөлгөөнийг багасгах<small>Анимейшнгүй, тайван харагдана</small></div><button class="tg'+(C.rm?' on':'')+'" data-rm></button></div></div>'}
+return '<h4>Ерөнхий</h4><p class="hint">Аппын бусад чухал тохиргоо.</p><div class="grp"><div class="rw"><div class="nm">Цалингийн тохиргоо<small>Цагийн хөлс, цалингийн өдөр</small></div><button class="act" data-cl="aside .setting">Нээх</button></div><div class="rw"><div class="nm">Профайл ба нууц үг<small>Нэр, имэйл, дизайны хувилбар</small></div><button class="act" data-nv="profile">Нээх</button></div></div><div class="gt">Өгөгдөл</div><div class="grp"><div class="rw"><div class="nm">Нөөц хадгалах<small>Бүх өгөгдлөө файлаар татах</small></div><button class="act" data-bk="0">Хадгалах</button></div><div class="rw"><div class="nm">Нөөц сэргээх<small>Хадгалсан файлаас сэргээх</small></div><button class="act" data-bk="1">Сэргээх</button></div></div>'}
+function draw(){var m=D.getElementById('mmSheet');if(!m)return;m.querySelector('.bd').innerHTML=body();m.querySelectorAll('.tb button').forEach(function(b){b.classList.toggle('on',b.dataset.t===tab)});var b=D.getElementById('mmSetBtn');if(b)b.classList.add('on')}
+function close(){var m=D.getElementById('mmSheet');if(m)m.remove();var b=D.getElementById('mmSetBtn');if(b)b.classList.remove('on')}
+function open(t){tab=t||tab;close();var m=D.createElement('div');m.id='mmSheet';m.innerHTML='<div class="sh" role="dialog" aria-label="Тохиргоо"><div class="tb"><h3>Тохиргоо</h3><button data-t="dash">Самбар</button><button data-t="look">Харагдах байдал</button><button data-t="gen">Ерөнхий</button></div><div class="bd"></div><button class="x" aria-label="Хаах">✕</button></div>';D.body.appendChild(m);draw();
+m.addEventListener('click',function(e){var x=e.target;if(x===m||x.closest('.x'))return close();var b;
+if(b=x.closest('[data-t]')){tab=b.dataset.t;return draw()}
+var r=x.closest('.rw[data-id]'),id=r&&r.dataset.id;
+if(b=x.closest('[data-sz]')){C.size[id]=+b.dataset.sz;sv();return draw()}
+if(x.closest('[data-tg]')){if(C.hide[id])delete C.hide[id];else C.hide[id]=1;sv();return draw()}
+if(b=x.closest('[data-mv]')){var i=C.order.indexOf(id),j=i+ +b.dataset.mv;if(j<0||j>=C.order.length)return;C.order.splice(i,1);C.order.splice(j,0,id);sv();return draw()}
+if(x.closest('[data-reset]')){var fs=C.fs,rm=C.rm;C=JSON.parse(JSON.stringify(DEF));C.fs=fs;C.rm=rm;sv();return draw()}
+if(b=x.closest('[data-th]')){setTheme(b.dataset.th);return draw()}
+if(b=x.closest('[data-fs]')){C.fs=b.dataset.fs;sv();return draw()}
+if(x.closest('[data-rm]')){C.rm=!C.rm;sv();return draw()}
+if(b=x.closest('[data-cl]')){close();var t=D.querySelector(b.dataset.cl);if(t)t.click();return}
+if(b=x.closest('[data-nv]')){close();var n=D.querySelector('[data-nav="'+b.dataset.nv+'"]');if(n)n.click();return}
+if(b=x.closest('[data-bk]')){var bs=D.querySelectorAll('.offlineTools button');close();if(bs[+b.dataset.bk])bs[+b.dataset.bk].click()}});
+var dg=null;m.addEventListener('dragstart',function(e){var r=e.target.closest('.rw[data-id]');if(!r)return;dg=r.dataset.id;r.classList.add('drag');e.dataTransfer.effectAllowed='move'});
+m.addEventListener('dragover',function(e){if(!dg)return;var r=e.target.closest('.rw[data-id]');if(!r||r.dataset.id===dg)return;e.preventDefault();var i=C.order.indexOf(dg);C.order.splice(i,1);C.order.splice(C.order.indexOf(r.dataset.id)+(i>C.order.indexOf(r.dataset.id)?0:1),0,dg);var l=D.getElementById('mmL'),el=l.querySelector('[data-id="'+dg+'"]');l.insertBefore(el,C.order.indexOf(dg)+1<C.order.length?l.querySelector('[data-id="'+C.order[C.order.indexOf(dg)+1]+'"]'):null)});
+m.addEventListener('dragend',function(){if(dg){dg=null;sv();draw()}})}
+D.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+window.__mmDash={open:open,get:function(){return C}};
+apply();ensure();setInterval(ensure,700)})();

@@ -302,7 +302,7 @@ var nf=new Intl.NumberFormat('mn-MN',{maximumFractionDigits:0});
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function card(ico,label,big,color,sub,foot,go){return '<article class="stat"><div class="statLabel">'+ico+' '+label+'</div><h2 style="color:'+color+'">'+big+'</h2><div class="statSub">'+sub+'</div><div class="statFoot">'+foot+' <button class="textBtn" data-go="'+go+'">Нээх →</button></div></article>'}
 var last='';
-async function refresh(){var el=document.getElementById('extSummary');if(!el||el.offsetParent===null)return;
+async function refresh(){var el=document.getElementById('extSummary');if(!el||!el.closest('.content.v_overview'))return;
 var p=planner(),t=today(),tk=p.tasks.filter(function(x){return x.date===t}),dn=tk.filter(function(x){return x.done}).length,pct=tk.length?Math.round(dn/tk.length*100):0;
 var open=p.goals.filter(function(g){return !g.done}),fin=open.filter(function(g){return g.category==='Санхүү'});
 var late=p.tasks.filter(function(x){return !x.done&&x.date<t}).length;
@@ -638,4 +638,115 @@ html.v3 body aside a{color:#e4e4e7!important;text-decoration:none}
 
 html.v3 body aside .brandName,html.v3 body aside .brand *{color:#fff!important;text-decoration:none!important}
 html.v3 body aside .offlineTools button{background:#1f1f22!important;border:1px solid #2e2e31!important;color:#e4e4e7!important}
-</style></body></html>
+</style><style id="mm-dash-css">.content.v_overview{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+.content.v_overview>*{grid-column:1/-1;margin-left:0!important;margin-right:0!important}
+.content.v_overview>.stats,.content.v_overview>.extSummary,.content.v_overview>.middle{display:contents!important}
+.content.v_overview>footer{order:9999}
+.content.v_overview [data-w]{min-width:0;margin:0!important;transition:transform .25s,box-shadow .25s}
+.content.v_overview [data-w].mmFlash{box-shadow:0 0 0 2px var(--d-text)!important}
+@media(max-width:760px){.content.v_overview [data-w]{grid-column:1/-1!important}}
+#mmSetBtn{display:flex;align-items:center;gap:12px;width:calc(100% - 20px);margin:6px 10px;padding:11px 12px;border:1px solid transparent;border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer;opacity:.85;text-align:left}
+html.v3 body aside #mmSetBtn{color:#e4e4e7!important}#mmSetBtn:hover{background:#ffffff12;opacity:1}
+#mmSetBtn.on{background:#ffffff1a;opacity:1}
+#mmEditDash{position:relative;justify-self:end;grid-column:1/-1;order:-10;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--d-line2);background:var(--d-card);color:var(--d-text);font:inherit;font-size:13px;cursor:pointer;margin:0!important}
+#mmEditDash:hover{background:var(--d-btnh)}
+.content:not(.v_overview) #mmEditDash{display:none}
+#mmSheet{position:fixed;inset:0;z-index:10060;display:flex;align-items:center;justify-content:center;background:#0006;backdrop-filter:blur(8px);animation:mmF .2s}
+#mmSheet .sh{width:760px;max-width:calc(100vw - 24px);height:min(680px,calc(100vh - 24px));display:grid;grid-template-columns:200px 1fr;background:var(--d-card);color:var(--d-text);border:1px solid var(--d-line2);border-radius:20px;overflow:hidden;box-shadow:0 40px 100px -20px #0008;animation:mmU .25s cubic-bezier(.2,.9,.3,1)}
+#mmSheet .tb{background:var(--d-card2);border-right:1px solid var(--d-line);padding:18px 10px;display:flex;flex-direction:column;gap:4px}
+#mmSheet .tb h3{margin:0 10px 12px;font-size:17px;font-weight:600}
+#mmSheet .tb button{all:unset;cursor:pointer;padding:9px 12px;border-radius:10px;font-size:14px;color:var(--d-sub)}
+#mmSheet .tb button.on{background:var(--d-btn);color:var(--d-text);font-weight:600}
+#mmSheet .bd{overflow:auto;padding:22px 24px}
+#mmSheet .bd h4{margin:0 0 4px;font-size:20px;font-weight:600}
+#mmSheet .bd .hint{margin:0 0 18px;color:var(--d-muted);font-size:13px}
+#mmSheet .grp{border:1px solid var(--d-line);border-radius:14px;overflow:hidden;margin-bottom:18px;background:var(--d-card)}
+#mmSheet .gt{font-size:12px;color:var(--d-muted);text-transform:uppercase;letter-spacing:.06em;margin:0 4px 8px}
+#mmSheet .rw{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--d-line);font-size:14px;background:var(--d-card)}
+#mmSheet .rw:first-child{border-top:0}
+#mmSheet .rw.drag{opacity:.4}
+#mmSheet .rw .nm{flex:1;min-width:0}
+#mmSheet .rw .nm small{display:block;color:var(--d-muted);font-size:12px}
+#mmSheet .rw.off .nm{opacity:.45}
+#mmSheet .hd{cursor:grab;color:var(--d-faint);font-size:16px;user-select:none}
+#mmSheet .seg{display:inline-flex;background:var(--d-tile);border-radius:9px;padding:2px}
+#mmSheet .seg button{all:unset;cursor:pointer;padding:4px 10px;border-radius:7px;font-size:12px;color:var(--d-sub)}
+#mmSheet .seg button.on{background:var(--d-card);color:var(--d-text);font-weight:600;box-shadow:0 1px 3px #0003}
+#mmSheet .ar{all:unset;cursor:pointer;width:26px;height:26px;display:grid;place-items:center;border-radius:7px;color:var(--d-sub)}
+#mmSheet .ar:hover{background:var(--d-btn)}
+#mmSheet .tg{all:unset;cursor:pointer;width:42px;height:25px;border-radius:999px;background:var(--d-track);position:relative;transition:.2s;flex:none}
+#mmSheet .tg::after{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:.2s}
+#mmSheet .tg.on{background:#34c759}
+#mmSheet .tg.on::after{left:19px}
+#mmSheet .th{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+#mmSheet .th button{all:unset;cursor:pointer;border-radius:14px;border:2px solid var(--d-line);padding:8px;text-align:center;font-size:13px}
+#mmSheet .th button.on{border-color:var(--d-text)}
+#mmSheet .th i{display:block;height:70px;border-radius:9px;margin-bottom:8px;border:1px solid var(--d-line)}
+#mmSheet .act{all:unset;cursor:pointer;padding:8px 14px;border-radius:10px;background:var(--d-btn);font-size:13px}
+#mmSheet .act:hover{background:var(--d-btnh)}
+#mmSheet .x{all:unset;cursor:pointer;position:absolute;top:14px;right:16px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--d-btn);color:var(--d-sub)}
+#mmSheet .sh{position:relative}
+@media(max-width:640px){#mmSheet .sh{grid-template-columns:1fr;grid-template-rows:auto 1fr}#mmSheet .tb{flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid var(--d-line)}#mmSheet .tb h3{display:none}}
+@keyframes mmF{from{opacity:0}}@keyframes mmU{from{transform:translateY(16px) scale(.98);opacity:0}}
+html.mm-rm *{animation:none!important;transition:none!important}
+html.mm-fs-s body{zoom:.92}html.mm-fs-l body{zoom:1.1}
+</style><script id="mm-dash-js">(function(){var D=document,K='mm-dash';
+var W=[
+['welcome','.welcome','Мэндчилгээ','Огноо, өнөөдрийн товч',12],
+['salary','.stats>.stat:nth-child(1)','Авах цалингийн үлдэгдэл','Ажлын бүртгэл',4],
+['balance','.stats>.stat:nth-child(2)','Мөнгөний үлдэгдэл','Орлого, зарлага',4],
+['expense','.stats>.stat:nth-child(3)','Энэ сарын зарлага','Орлого, зарлага',4],
+['plan','.extSummary>.stat:nth-child(1)','Өнөөдрийн төлөвлөгөө','Төлөвлөгөө',6],
+['trade','.extSummary>.stat:nth-child(2)','Арилжаа · энэ сар','Арилжаа',6],
+['chart','.incomeChart','Орлого ба зарлагын график','Сүүлийн 8 сар',12],
+['calendar','.middle>.calendar','Ажил ба төлбөрийн хуанли','Ажлын бүртгэл',6],
+['spending','.middle>.spending','Мөнгө хаашаа явсан бэ?','Зарлагын ангилал',6],
+['quick','.quick','Шуурхай бүртгэл','Товч үйлдлүүд',12],
+['debt','.debtPanel','Өр, зээлийн хяналт','Өр, зээл цэснээс',12],
+['history','.history','Гүйлгээний түүх','Орлого, зарлага цэснээс',12]];
+var DEF={order:W.map(function(w){return w[0]}),size:{},hide:{debt:1,history:1}};
+function ld(){try{var s=JSON.parse(localStorage.getItem(K));if(s&&s.order){W.forEach(function(w){if(s.order.indexOf(w[0])<0)s.order.push(w[0])});s.size=s.size||{};s.hide=s.hide||{};return s}}catch(e){}return JSON.parse(JSON.stringify(DEF))}
+var C=ld();function sv(){try{localStorage.setItem(K,JSON.stringify(C))}catch(e){}apply()}
+function by(id){for(var i=0;i<W.length;i++)if(W[i][0]===id)return W[i]}
+function sz(id){return C.size[id]||by(id)[4]}
+function apply(){var css='',P='html body .content.v_overview:not(#mmZ):not(#mmY)>';C.order.forEach(function(id,i){var w=by(id);if(!w)return;var sel=w[1].indexOf('>')>0&&w[1].indexOf('.stat')<0&&w[1].indexOf('.middle')<0?w[1]:w[1];var s=P+sel;
+css+=s+'{order:'+(i*2+2)+';grid-column:span '+sz(id)+'!important;'+(C.hide[id]?'display:none!important':'opacity:1!important;visibility:visible!important')+'}';
+});
+
+if(C.hide.debt===undefined||!C.hide.debt)css+=P+'.debtPanel{display:block!important}';
+if(!C.hide.history)css+=P+'.history{display:block!important}';
+css+=P+'.sectionTop{order:1;grid-column:1/-1!important}'+P+'.extSummary>*,'+P+'.debtPanel,'+P+'.history{animation:none!important;transform:none!important}';var st=D.getElementById('mmDashCss');if(!st){st=D.createElement('style');st.id='mmDashCss';D.head.appendChild(st)}st.textContent=css;
+var h=D.documentElement;h.classList.toggle('mm-rm',!!C.rm);h.classList.remove('mm-fs-s','mm-fs-l');if(C.fs)h.classList.add('mm-fs-'+C.fs)}
+function ensure(){var a=D.querySelector('aside nav');if(a&&!D.getElementById('mmSetBtn')){var b=D.createElement('button');b.id='mmSetBtn';b.type='button';b.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Тохиргоо';b.onclick=function(){open('dash')};a.parentNode.insertBefore(b,a.nextSibling)}
+var c=D.querySelector('.content');if(c){c.querySelectorAll(W.map(function(w){return w[1]}).join(',')).forEach(function(e){if(!e.dataset.w){W.forEach(function(w){if(e.matches(w[1]))e.dataset.w=w[0]})}});
+if(!D.getElementById('mmEditDash')){var e=D.createElement('button');e.id='mmEditDash';e.type='button';e.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Самбар засах';e.onclick=function(){open('dash')};c.insertBefore(e,c.firstChild)}}}
+function theme(){var h=D.documentElement;return h.classList.contains('v3')?'v3':h.classList.contains('v2')?'v2':'v1'}
+function setTheme(v){try{localStorage.setItem('mm-version',v)}catch(x){}var h=D.documentElement;h.classList.toggle('v2',v==='v2');h.classList.toggle('v3',v==='v3');var p=D.getElementById('pver');if(p)p.value=v}
+var tab='dash';
+function rowH(id,i){var w=by(id),off=!!C.hide[id],s=sz(id);return '<div class="rw'+(off?' off':'')+'" draggable="true" data-id="'+id+'"><span class="hd" title="Чирж байрлуулах">⋮⋮</span><div class="nm">'+w[2]+'<small>'+w[3]+'</small></div><div class="seg">'+[[4,'Жижиг'],[6,'Дунд'],[12,'Том']].map(function(o){return '<button data-sz="'+o[0]+'" class="'+(s==o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div><button class="ar" data-mv="-1" title="Дээш">↑</button><button class="ar" data-mv="1" title="Доош">↓</button><button class="tg'+(off?'':' on')+'" data-tg title="Харуулах"></button></div>'}
+function body(){if(tab==='dash')return '<h4>Миний самбар</h4><p class="hint">Юу харуулах, ямар дарааллаар, ямар хэмжээтэй байхыг өөрөө сонгоно. Мөрийг чирж эсвэл ↑↓ товчоор байрлалыг солино.</p><div class="gt">Самбарт харагдах</div><div class="grp" id="mmL">'+C.order.map(rowH).join('')+'</div><button class="act" data-reset>Анхны байдалд нь буцаах</button>';
+if(tab==='look'){var t=theme();return '<h4>Харагдах байдал</h4><p class="hint">Өөрийн нүдэнд эвтэйхэн загварыг сонгоно уу.</p><div class="gt">Загвар</div><div class="th">'+[['v3','MPFinance v3','linear-gradient(90deg,#111 22%,#f4f4f5 22%)'],['v2','MPFinance v2.0','linear-gradient(90deg,#000 22%,#0d0d0d 22%,#0d0d0d 70%,#b5c79a 70%)'],['v1','beta v1.0','linear-gradient(90deg,#151515 22%,#0e0e10 22%)']].map(function(o){return '<button data-th="'+o[0]+'" class="'+(t===o[0]?'on':'')+'"><i style="background:'+o[2]+'"></i>'+o[1]+'</button>'}).join('')+'</div><div class="gt">Текст</div><div class="grp"><div class="rw"><div class="nm">Үсгийн хэмжээ</div><div class="seg">'+[['s','Жижиг'],['','Хэвийн'],['l','Том']].map(function(o){return '<button data-fs="'+o[0]+'" class="'+((C.fs||'')===o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div></div><div class="rw"><div class="nm">Хөдөлгөөнийг багасгах<small>Анимейшнгүй, тайван харагдана</small></div><button class="tg'+(C.rm?' on':'')+'" data-rm></button></div></div>'}
+return '<h4>Ерөнхий</h4><p class="hint">Аппын бусад чухал тохиргоо.</p><div class="grp"><div class="rw"><div class="nm">Цалингийн тохиргоо<small>Цагийн хөлс, цалингийн өдөр</small></div><button class="act" data-cl="aside .setting">Нээх</button></div><div class="rw"><div class="nm">Профайл ба нууц үг<small>Нэр, имэйл, дизайны хувилбар</small></div><button class="act" data-nv="profile">Нээх</button></div></div><div class="gt">Өгөгдөл</div><div class="grp"><div class="rw"><div class="nm">Нөөц хадгалах<small>Бүх өгөгдлөө файлаар татах</small></div><button class="act" data-bk="0">Хадгалах</button></div><div class="rw"><div class="nm">Нөөц сэргээх<small>Хадгалсан файлаас сэргээх</small></div><button class="act" data-bk="1">Сэргээх</button></div></div>'}
+function draw(){var m=D.getElementById('mmSheet');if(!m)return;m.querySelector('.bd').innerHTML=body();m.querySelectorAll('.tb button').forEach(function(b){b.classList.toggle('on',b.dataset.t===tab)});var b=D.getElementById('mmSetBtn');if(b)b.classList.add('on')}
+function close(){var m=D.getElementById('mmSheet');if(m)m.remove();var b=D.getElementById('mmSetBtn');if(b)b.classList.remove('on')}
+function open(t){tab=t||tab;close();var m=D.createElement('div');m.id='mmSheet';m.innerHTML='<div class="sh" role="dialog" aria-label="Тохиргоо"><div class="tb"><h3>Тохиргоо</h3><button data-t="dash">Самбар</button><button data-t="look">Харагдах байдал</button><button data-t="gen">Ерөнхий</button></div><div class="bd"></div><button class="x" aria-label="Хаах">✕</button></div>';D.body.appendChild(m);draw();
+m.addEventListener('click',function(e){var x=e.target;if(x===m||x.closest('.x'))return close();var b;
+if(b=x.closest('[data-t]')){tab=b.dataset.t;return draw()}
+var r=x.closest('.rw[data-id]'),id=r&&r.dataset.id;
+if(b=x.closest('[data-sz]')){C.size[id]=+b.dataset.sz;sv();return draw()}
+if(x.closest('[data-tg]')){if(C.hide[id])delete C.hide[id];else C.hide[id]=1;sv();return draw()}
+if(b=x.closest('[data-mv]')){var i=C.order.indexOf(id),j=i+ +b.dataset.mv;if(j<0||j>=C.order.length)return;C.order.splice(i,1);C.order.splice(j,0,id);sv();return draw()}
+if(x.closest('[data-reset]')){var fs=C.fs,rm=C.rm;C=JSON.parse(JSON.stringify(DEF));C.fs=fs;C.rm=rm;sv();return draw()}
+if(b=x.closest('[data-th]')){setTheme(b.dataset.th);return draw()}
+if(b=x.closest('[data-fs]')){C.fs=b.dataset.fs;sv();return draw()}
+if(x.closest('[data-rm]')){C.rm=!C.rm;sv();return draw()}
+if(b=x.closest('[data-cl]')){close();var t=D.querySelector(b.dataset.cl);if(t)t.click();return}
+if(b=x.closest('[data-nv]')){close();var n=D.querySelector('[data-nav="'+b.dataset.nv+'"]');if(n)n.click();return}
+if(b=x.closest('[data-bk]')){var bs=D.querySelectorAll('.offlineTools button');close();if(bs[+b.dataset.bk])bs[+b.dataset.bk].click()}});
+var dg=null;m.addEventListener('dragstart',function(e){var r=e.target.closest('.rw[data-id]');if(!r)return;dg=r.dataset.id;r.classList.add('drag');e.dataTransfer.effectAllowed='move'});
+m.addEventListener('dragover',function(e){if(!dg)return;var r=e.target.closest('.rw[data-id]');if(!r||r.dataset.id===dg)return;e.preventDefault();var i=C.order.indexOf(dg);C.order.splice(i,1);C.order.splice(C.order.indexOf(r.dataset.id)+(i>C.order.indexOf(r.dataset.id)?0:1),0,dg);var l=D.getElementById('mmL'),el=l.querySelector('[data-id="'+dg+'"]');l.insertBefore(el,C.order.indexOf(dg)+1<C.order.length?l.querySelector('[data-id="'+C.order[C.order.indexOf(dg)+1]+'"]'):null)});
+m.addEventListener('dragend',function(){if(dg){dg=null;sv();draw()}})}
+D.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+window.__mmDash={open:open,get:function(){return C}};
+apply();ensure();setInterval(ensure,700)})();
+</script></body></html>
