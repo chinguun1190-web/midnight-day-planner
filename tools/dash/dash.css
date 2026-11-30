@@ -50,3 +50,21 @@
 @keyframes mmF{from{opacity:0}}@keyframes mmU{from{transform:translateY(16px) scale(.98);opacity:0}}
 html.mm-rm *{animation:none!important;transition:none!important}
 html.mm-fs-s body{zoom:.92}html.mm-fs-l body{zoom:1.1}
+@media(min-width:901px){html.mm-ah aside{transform:translateX(-102%);transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s;z-index:9000!important}
+html.mm-ah.mm-ah-open aside{transform:none;box-shadow:24px 0 60px rgba(0,0,0,.28)}
+html.mm-ah main{margin-left:0!important;padding-left:28px!important;transition:margin .38s}
+html.mm-ah #mmEdge{position:fixed;left:0;top:0;bottom:0;width:14px;z-index:8999}
+html.mm-ah #mmEdge:after{content:"";position:absolute;left:4px;top:50%;width:4px;height:64px;margin-top:-32px;border-radius:4px;background:rgba(120,120,130,.45);transition:opacity .3s}
+html.mm-ah.mm-ah-open #mmEdge:after{opacity:0}}
+html.mm-bg body{background:var(--mm-bg) center/cover fixed no-repeat!important}
+html.mm-bg body:before{content:"";position:fixed;inset:0;background:rgba(10,10,12,var(--mm-bgd,.35));pointer-events:none;z-index:0}
+html.mm-bg .shell,html.mm-bg main,html.mm-bg .content{background:transparent!important;position:relative;z-index:1}
+html.mm-bg.v3 body:before{background:rgba(244,244,245,var(--mm-bgd,.35))}
+html.mm-bg .stat,html.mm-bg .panel,html.mm-bg .card,html.mm-bg .incomeChart,html.mm-bg .calendar,html.mm-bg .spending,html.mm-bg .quick,html.mm-bg .debtPanel,html.mm-bg .history,html.mm-bg .welcome,html.mm-bg .heroBanner{backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+html.mm-bg.v3 .stat,html.mm-bg.v3 .panel,html.mm-bg.v3 .incomeChart,html.mm-bg.v3 .calendar,html.mm-bg.v3 .spending,html.mm-bg.v3 .quick,html.mm-bg.v3 .debtPanel,html.mm-bg.v3 .history,html.mm-bg.v3 .welcome{background:rgba(255,255,255,.72)!important;border:1px solid rgba(255,255,255,.6)!important}
+html.v3 .stat,html.v3 .panel,html.v3 .incomeChart,html.v3 .calendar,html.v3 .spending,html.v3 .quick,html.v3 .debtPanel,html.v3 .history{border-radius:22px!important;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+html.v3:not(.mm-rm) .stat:hover,html.v3:not(.mm-rm) .incomeChart:hover,html.v3:not(.mm-rm) .spending:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(0,0,0,.25)!important}
+html.v3 aside{background:linear-gradient(180deg,#141416,#0a0a0b)!important;border-radius:0 22px 22px 0}
+html.v3 body{background:radial-gradient(1200px 600px at 85% -10%,#e7e7ea,transparent),#f4f4f5}
+#mmSheet .bgp{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#mmSheet .bgp i{width:72px;height:46px;border-radius:10px;background:#ddd center/cover;border:1px solid rgba(127,127,127,.3)}
+#mmSheet .bgp label,#mmSheet .bgp button{padding:7px 12px;border-radius:10px;border:1px solid rgba(127,127,127,.35);cursor:pointer;font:inherit;font-size:13px;background:transparent;color:inherit}
