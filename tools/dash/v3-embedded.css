@@ -1,0 +1,123 @@
+/* MPFinance v3 for the embedded planner and trading documents. */
+html.v3{--d-bg:#f4f4f4;--d-card:#fff;--d-card2:#fafafa;--d-tile:#f0f0f0;--d-line:#e5e5e5;--d-line2:#d4d4d4;--d-btn:#f0f0f0;--d-btnh:#e5e5e5;--d-text:#171717;--d-sub:#525252;--d-muted:#737373;--d-faint:#a3a3a3;--d-track:#e5e5e5;--d-fill:#171717;--d-red:#525252;--d-amber:#737373;--d-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color-scheme:light}
+html.v3 body{background:#f4f4f4!important;color:#171717!important;font-family:var(--d-font)!important;font-size:13px;letter-spacing:-.006em}
+html.v3 body *{scrollbar-color:#d4d4d4 transparent}
+html.v3 body ::selection{background:#d4d4d4!important;color:#171717!important}
+html.v3 body .shell,html.v3 body main,html.v3 body .content{background:transparent!important}
+html.v3 body button,html.v3 body a,html.v3 body input,html.v3 body select,html.v3 body textarea{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,opacity .18s ease}
+html.v3 body aside{background:#fff!important;border-color:#e5e5e5!important;color:#171717!important;box-shadow:none!important}
+html.v3.emb body aside{padding:10px 24px!important;border-bottom:1px solid #e5e5e5!important}
+html.v3 body nav button{color:#525252!important;border:1px solid transparent!important;border-radius:9px!important;font-weight:500!important}
+html.v3 body nav button:hover{background:#f0f0f0!important;color:#171717!important}
+html.v3 body nav button.active{background:#171717!important;border-color:#171717!important;color:#fff!important;box-shadow:none!important}
+html.v3 body .navIcon,html.v3 body nav button.active .navIcon{color:inherit!important}
+html.v3 body header{background:#fff!important;border-color:#e5e5e5!important}
+html.v3 body .content{padding:22px 24px!important;max-width:1440px!important}
+html.v3 body .titleRow{margin-bottom:20px!important}
+html.v3 body h1{font-size:26px!important;line-height:1.18!important;font-weight:650!important;letter-spacing:-.035em!important;color:#171717!important}
+html.v3 body .eyebrow{margin-bottom:8px!important;color:#737373!important;font-size:10px!important;font-weight:600!important}
+html.v3 body .titleRow p{color:#737373!important;font-size:12px!important}
+html.v3 body .stat,html.v3 body .panel,html.v3 body .card,html.v3 body .card.featured,html.v3 body .focusBox,html.v3 body .notice,html.v3 body .backupPanel{background:#fff!important;background-image:none!important;border:1px solid #e5e5e5!important;border-radius:14px!important;box-shadow:0 1px 2px #00000005,0 6px 18px -14px #00000024!important;color:#171717!important}
+html.v3 body .stat{padding:16px!important;min-height:0!important}
+html.v3 body .statLabel{min-height:18px!important;padding-right:40px!important;color:#525252!important;font-size:12px!important;font-weight:500!important}
+html.v3 body .statLabel>span{top:16px!important;right:16px!important;width:34px!important;height:34px!important;background:#f4f4f4!important;border:1px solid #e5e5e5!important;border-radius:9px!important;color:#525252!important}
+html.v3 body .stat h2{margin:10px 0 5px!important;color:#171717!important;font-size:26px!important;line-height:1.12!important;font-weight:650!important;letter-spacing:-.035em!important}
+html.v3 body .stat h2 small,html.v3 body .statSub,html.v3 body .statFoot{color:#737373!important}
+html.v3 body .statFoot{margin-top:12px!important;padding-top:10px!important;border-color:#ededed!important}
+html.v3 body .panelTitle{padding:16px 18px!important}
+html.v3 body .panelTitle h3,html.v3 body h3,html.v3 body h4{color:#171717!important;font-weight:650!important}
+html.v3 body .panelTitle p,html.v3 body .smallMuted,html.v3 body .footnote,html.v3 body .todayOnly,html.v3 body .progressText{color:#737373!important}
+html.v3 body .primary{padding:9px 13px!important;background:#171717!important;border:1px solid #171717!important;color:#fff!important;border-radius:9px!important;box-shadow:none!important;font-weight:600!important}
+html.v3 body .primary:hover{background:#333!important;border-color:#333!important}
+html.v3 body .quiet,html.v3 body .dateGroup button,html.v3 body .viewLink,html.v3 body .iconButton{background:#fff!important;border:1px solid #d4d4d4!important;color:#525252!important;border-radius:9px!important;box-shadow:none!important}
+html.v3 body .viewLink,html.v3 body .iconButton{background:transparent!important;border-color:transparent!important}
+html.v3 body .quiet:hover,html.v3 body .dateGroup button:hover,html.v3 body .iconButton:hover,html.v3 body .viewLink:hover{background:#f0f0f0!important;color:#171717!important}
+html.v3 body input,html.v3 body select,html.v3 body textarea{min-height:38px!important;padding:9px 11px!important;background:#fff!important;border:1px solid #d4d4d4!important;color:#171717!important;border-radius:9px!important;color-scheme:light!important;box-shadow:none!important}
+html.v3 body input::placeholder,html.v3 body textarea::placeholder{color:#8a8a8a!important}
+html.v3 body input:focus,html.v3 body select:focus,html.v3 body textarea:focus{border-color:#737373!important;outline:none!important;box-shadow:0 0 0 3px #17171712!important}
+html.v3 body input[type=checkbox],html.v3 body input[type=radio]{accent-color:#171717!important}
+html.v3 body .tabs button{background:transparent!important;color:#737373!important;border:1px solid transparent!important;border-radius:8px!important}
+html.v3 body .tabs button.active,html.v3 body .tabs button.on{background:#171717!important;border-color:#171717!important;color:#fff!important}
+html.v3 body .weekStrip button{background:#fff!important;border:1px solid #e5e5e5!important;border-radius:10px!important;color:#525252!important;box-shadow:none!important}
+html.v3 body .weekStrip button:hover{background:#f4f4f4!important}
+html.v3 body .weekStrip button.selected{background:#e5e5e5!important;border-color:#a3a3a3!important;color:#171717!important}
+html.v3 body .weekStrip span,html.v3 body .weekStrip small{color:#737373!important}
+html.v3 body .weekStrip b{color:#171717!important}
+html.v3 body .task{border-color:#e5e5e5!important}
+html.v3 body .taskTitle{color:#171717!important}
+html.v3 body .taskMeta,html.v3 body .taskNote{color:#737373!important}
+html.v3 body .taskCheck{background:#fff!important;border:1.5px solid #a3a3a3!important;color:#fff!important}
+html.v3 body .task.done .taskCheck{background:#171717!important;border-color:#171717!important}
+html.v3 body .task.done .taskTitle{color:#8a8a8a!important}
+html.v3 body .important,html.v3 body .neg,html.v3 body .loss,html.v3 body .positive,html.v3 body .negative{color:#525252!important}
+html.v3 body .empty strong{color:#525252!important}
+html.v3 body .empty p,html.v3 body .emptyIcon{color:#8a8a8a!important}
+html.v3 body .progressCircle{background:conic-gradient(#171717 var(--p),#e5e5e5 0)!important}
+html.v3 body .progressCircle>div{background:#fff!important}
+html.v3 body .progressCircle b{color:#171717!important}
+html.v3 body .progressCircle small{color:#737373!important}
+html.v3 body .track{background:#e5e5e5!important}
+html.v3 body .track i{background:#171717!important}
+html.v3 body .miniGoal{border-color:#e5e5e5!important;color:#171717!important}
+html.v3 body .miniGoal small{color:#737373!important}
+html.v3 body .tag{background:#f4f4f4!important;border:1px solid #e5e5e5!important;color:#525252!important}
+html.v3 body .cal button{background:#fff!important;border:1px solid #e5e5e5!important;color:#525252!important;border-radius:9px!important}
+html.v3 body .cal button:hover{background:#f0f0f0!important}
+html.v3 body .cal button.today{border-color:#171717!important}
+html.v3 body .cal button.selected{background:#171717!important;border-color:#171717!important;color:#fff!important}
+html.v3 body .calHead span{color:#737373!important}
+html.v3 body .overlay{background:#00000052!important;backdrop-filter:blur(8px)}
+html.v3 body .dialog{background:#fff!important;border:1px solid #e5e5e5!important;color:#171717!important;border-radius:16px!important;box-shadow:0 24px 70px -20px #00000052!important}
+html.v3 body .dialog label{color:#525252!important}
+html.v3 body .dialog p{color:#737373!important}
+html.v3 body #toast:not(:empty){background:#171717!important;color:#fff!important;border:1px solid #171717!important}
+html.v3 body footer{color:#8a8a8a!important;border-color:#e5e5e5!important}
+html.v3 body table th{padding:10px 14px!important;background:#fafafa!important;color:#737373!important;border-color:#e5e5e5!important}
+html.v3 body table td{padding:10px 14px!important;border-color:#ededed!important;color:#525252!important}
+html.v3 body .offlinePill{background:#f4f4f4!important;border:1px solid #e5e5e5!important;color:#525252!important}
+
+/* Planner timeline */
+html.v3 body .schPanel{margin-bottom:16px!important}
+html.v3 body .schPanel .panelTitle{padding:16px 18px 12px!important}
+html.v3 body .schHead{color:#737373!important}
+html.v3 body .schHead>div:first-child{border-color:#e5e5e5!important}
+html.v3 body .schRow{border-color:#e5e5e5!important}
+html.v3 body .schRow>.schWho,html.v3 body .schHead>div:first-child{background:#fff!important}
+html.v3 body .schRow>.schWho.cur{background:#f5f5f5!important}
+html.v3 body .schHours span{border-color:#e5e5e5!important}
+html.v3 body .schTrack{background-image:repeating-linear-gradient(to right,#e5e5e5 0 1px,transparent 1px calc(100% / var(--cols)))!important}
+html.v3 body .schTrack:hover{background-color:#fafafa!important}
+html.v3 body .schTrack.cur{background-color:#f5f5f5!important}
+html.v3 body .schBlock{background:#f0f0f0!important;border:1px solid #d4d4d4!important;color:#171717!important;border-radius:7px!important}
+html.v3 body .schBlock:hover{border-color:#8a8a8a!important}
+html.v3 body .schBlock small{color:#737373!important}
+html.v3 body .schBlock.hi{box-shadow:inset 3px 0 0 #525252!important}
+html.v3 body .schBlock.s-now{background:#171717!important;border-color:#171717!important;color:#fff!important}
+html.v3 body .schBlock.s-now small{color:#d4d4d4!important}
+html.v3 body .schBlock.s-done{background:#fafafa!important;border-color:#e5e5e5!important;color:#8a8a8a!important}
+html.v3 body .schBlock.s-missed{background:#f5f5f5!important;border:1px dashed #8a8a8a!important;color:#525252!important}
+html.v3 body .schBlock.s-missed small{color:#737373!important}
+html.v3 body .schGap{border-color:#a3a3a3!important}
+html.v3 body .schGap span{background:#fff!important;color:#8a8a8a!important}
+html.v3 body .schNow,html.v3 body .schNow::before{background:#171717!important}
+html.v3 body .schNowBadge{background:#171717!important;color:#fff!important}
+html.v3 body .schMsg{background:#fafafa!important;border-color:#d4d4d4!important;color:#525252!important}
+html.v3 body .schMsg button{color:#171717!important}
+html.v3 body .schPop{background:#fff!important;border:1px solid #d4d4d4!important;box-shadow:0 20px 50px -16px #00000045!important;color:#171717!important}
+html.v3 body .schPop dl div{border-color:#ededed!important}
+html.v3 body .schPop dt,html.v3 body .schPop dd em{color:#737373!important}
+html.v3 body .schPop dd{color:#171717!important}
+
+@media(max-width:700px){
+  html.v3.emb body aside{padding:8px 12px!important}
+  html.v3 body .content{padding:16px 12px 70px!important}
+  html.v3 body h1{font-size:23px!important}
+  html.v3 body .stat{padding:14px!important}
+  html.v3 body .panelTitle{padding:14px!important}
+}
+
+/* Monetary values and title glyphs stay monochrome too */
+html.v3 body .stat h2.profit,html.v3 body .profit,html.v3 body .titleRow h1 span,html.v3 body .dot{color:#171717!important}
+html.v3 body .stat h2.loss,html.v3 body .loss{color:#525252!important}
+html.v3 body .logo{background:#171717!important;color:#fff!important}
+html.v3 body nav button span{color:inherit!important}

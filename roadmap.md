@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Polish MPFinance v3 across every page: strict black/white/gray palette, compact spacing, smoother interactions
 - [x] Free / Pro membership and administrator user management (no payments)
 - [x] Assign administrator access to the owner's confirmed registered email
 

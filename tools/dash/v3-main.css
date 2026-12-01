@@ -1,0 +1,246 @@
+/* MPFinance v3 — strict monochrome, compact and calm. Scoped so v1/v2 never change. */
+html.v3{--d-bg:#f4f4f4;--d-card:#fff;--d-card2:#fafafa;--d-tile:#f0f0f0;--d-line:#e5e5e5;--d-line2:#d4d4d4;--d-btn:#f0f0f0;--d-btnh:#e5e5e5;--d-text:#171717;--d-sub:#525252;--d-muted:#737373;--d-faint:#a3a3a3;--d-track:#e5e5e5;--d-fill:#171717;--d-red:#525252;--d-amber:#737373;--d-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color-scheme:light}
+html.v3 body{background:#f4f4f4!important;color:#171717!important;font-family:var(--d-font)!important;font-size:13px;letter-spacing:-.006em;text-rendering:optimizeLegibility}
+html.v3 body *{scrollbar-color:#d4d4d4 transparent}
+html.v3 body ::selection{background:#d4d4d4!important;color:#171717!important}
+html.v3 body main,html.v3 body .content{background:transparent!important;color:#171717!important}
+html.v3 body button,html.v3 body .btn,html.v3 body a,html.v3 body input,html.v3 body select,html.v3 body textarea{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,opacity .18s ease}
+
+/* Navigation and the quiet top bar */
+html.v3 body aside{background:#111!important;border-right:1px solid #262626!important;border-radius:0!important;box-shadow:none!important}
+html.v3 body aside .brand{background:transparent!important;border:0!important;padding:8px 6px!important}
+html.v3 body aside .brandIcon{width:34px;height:34px;background:#fff!important;color:#111!important;border:0!important;border-radius:10px!important}
+html.v3 body aside .brandName,html.v3 body aside .brand *{color:#fff!important}
+html.v3 body aside nav{border-color:#262626!important;padding:10px 0!important;margin:6px 0 12px!important}
+html.v3 body aside nav button{color:#bdbdbd!important;border:1px solid transparent!important;border-radius:10px!important;font-weight:500!important}
+html.v3 body aside nav button:hover{background:#222!important;color:#fff!important}
+html.v3 body aside nav button.active,html.v3 body #navPill{background:#2d2d2d!important;border-color:#3b3b3b!important;color:#fff!important;box-shadow:none!important}
+html.v3 body aside nav button.active svg,html.v3 body aside nav button.active i{color:#fff!important;opacity:1}
+html.v3 body aside .offlineTools,html.v3 body aside .sideNote{background:#191919!important;border-color:#2d2d2d!important}
+html.v3 body aside .btn,html.v3 body aside .offlineTools button{background:#242424!important;border-color:#363636!important;color:#e5e5e5!important}
+html.v3 body main>header{height:56px!important;padding-left:28px!important;padding-right:28px!important;background:rgba(244,244,244,.88)!important;border-bottom:1px solid #e5e5e5!important;backdrop-filter:blur(16px) saturate(1.1)!important;color:#171717!important}
+html.v3 body main>header .avatar{width:32px;height:32px;background:#fff!important;border:1px solid #d4d4d4!important;color:#171717!important;box-shadow:0 1px 2px #0000000a}
+
+/* Shared page rhythm */
+html.v3 body .content{padding:22px 28px 18px!important}
+html.v3 body .content.v_overview{gap:14px;position:relative}
+html.v3 body .content.v_planner,html.v3 body .content.v_trading{padding:0!important}
+html.v3 body .titleRow{margin-bottom:20px!important;gap:16px}
+html.v3 body .titleRow h1,html.v3 body .welcome h1{font-size:26px!important;line-height:1.18!important;font-weight:650!important;letter-spacing:-.035em!important;color:#171717!important}
+html.v3 body .titleRow p,html.v3 body .welcome p{margin:7px 0 0!important;color:#737373!important;font-size:12px!important;line-height:1.55}
+html.v3 body .eyebrow{margin-bottom:8px!important;color:#737373!important;font-size:10px!important;font-weight:600!important;letter-spacing:1.5px!important}
+html.v3 body .welcome{margin:0!important;padding:2px 0 0!important;min-height:0!important}
+html.v3 body .sectionTop{margin:0!important;min-height:34px!important}
+html.v3 body .stats,html.v3 body .extSummary{gap:14px!important}
+html.v3 body .extSummary{margin:0!important}
+html.v3 body .monthPicker input{font-size:12px!important;font-weight:600!important}
+html.v3 body .monthPicker button,html.v3 body .quick button,html.v3 body .textBtn{color:#525252!important}
+html.v3 body footer{padding-top:14px!important;color:#8a8a8a!important;border-color:#e5e5e5!important;font-size:10px}
+
+/* Cards: less height, softer borders, no floating hover */
+html.v3 body .stat,html.v3 body .panel,html.v3 body .ic,html.v3 body .stat2,html.v3 body .card,html.v3 body .incomeChart,html.v3 body .calendar,html.v3 body .spending,html.v3 body .quick,html.v3 body .debtPanel,html.v3 body .history{background:#fff!important;background-image:none!important;border:1px solid #e5e5e5!important;border-radius:14px!important;box-shadow:0 1px 2px #00000005,0 6px 18px -14px #00000024!important;color:#171717!important}
+html.v3 body .stat:hover,html.v3 body .panel:hover,html.v3 body .incomeChart:hover,html.v3 body .spending:hover,html.v3 body .stat2:hover,html.v3 body .card:hover{transform:none!important;box-shadow:0 1px 2px #00000005,0 6px 18px -14px #00000024!important}
+html.v3 body .stat{padding:16px!important;min-height:0!important}
+html.v3 body .statLabel{min-height:18px!important;padding-right:40px!important;color:#525252!important;font-size:12px!important;font-weight:500!important}
+html.v3 body .stat h2{margin:10px 0 5px!important;color:#171717!important;font-size:26px!important;line-height:1.12!important;font-weight:650!important;letter-spacing:-.035em!important}
+html.v3 body .statSub{color:#737373!important;font-size:10.5px!important;line-height:1.45}
+html.v3 body .statFoot{margin-top:12px!important;padding-top:10px!important;border-color:#ededed!important;color:#737373!important;font-size:10.5px!important}
+html.v3 body .stat .statLabel>svg{top:16px!important;right:16px!important;width:34px!important;height:34px!important;padding:9px!important;background:#f4f4f4!important;border:1px solid #e5e5e5!important;border-radius:9px!important;color:#525252!important}
+html.v3 body .extSummary .stat::before{top:16px!important;right:16px!important;width:34px!important;height:34px!important;background:#f4f4f4!important;border:1px solid #e5e5e5!important;border-radius:9px!important}
+html.v3 body .extSummary .statLabel>i{top:25px!important;right:25px!important;color:#525252!important}
+html.v3 body .panelTitle{padding:16px 18px!important;gap:12px}
+html.v3 body .panelTitle h3,html.v3 body .ic h3,html.v3 body h3{font-size:14px!important;font-weight:650!important;color:#171717!important}
+html.v3 body .panelTitle p,html.v3 body .ic small{margin-top:4px!important;color:#737373!important;font-size:11px!important}
+html.v3 body .ich{margin-bottom:4px!important}
+html.v3 body .incomeChart{margin:0!important;padding:16px 18px!important}
+html.v3 body .icw svg{height:230px!important}
+html.v3 body .icl{color:#737373!important;font-size:11px!important}
+html.v3 body .icl .l1{background:#171717!important}
+html.v3 body .icl .l2{border-color:#8a8a8a!important}
+html.v3 body .ict{background:#171717!important;border-color:#171717!important;color:#fff!important;box-shadow:0 10px 24px #00000026!important}
+html.v3 body .pill,html.v3 body .tag,html.v3 body .badge{background:#f4f4f4!important;border:1px solid #e5e5e5!important;color:#525252!important;font-size:10px!important}
+html.v3 body .liveDot{background:#171717!important}
+
+/* Calendar, charts, tables and quick actions */
+html.v3 body .calendar .week,html.v3 body .calendar .days{margin-left:18px!important;margin-right:18px!important}
+html.v3 body .calendar .week{padding-bottom:8px!important;color:#8a8a8a!important}
+html.v3 body .calendar .days{gap:3px!important}
+html.v3 body .calendar .days button{min-height:30px!important;color:#525252!important;font-size:11px!important}
+html.v3 body .calendar .days button:hover{background:#f0f0f0!important;color:#171717!important}
+html.v3 body .calendar .days button.worked{background:#ededed!important;color:#171717!important}
+html.v3 body .calendar .days button.today{background:#171717!important;border-color:#171717!important;color:#fff!important;box-shadow:none!important}
+html.v3 body .calFooter{margin:14px 18px 0!important;padding:12px 0!important;border-color:#ededed!important;color:#737373!important}
+html.v3 body .calFooter i{background:#525252!important}
+html.v3 body .calFooter strong{color:#171717!important}
+html.v3 body .spending .circleIcon{background:#f4f4f4!important;border:1px solid #e5e5e5!important;color:#737373!important}
+html.v3 body .emptyChart{padding:0 0 12px!important}
+html.v3 body .emptyChart strong{color:#525252!important}
+html.v3 body .emptyChart p{color:#8a8a8a!important}
+html.v3 body .ring{border-color:#ededed!important;color:#8a8a8a!important}
+html.v3 body .budget{margin:6px 18px 14px!important;padding-top:12px!important;border-color:#ededed!important}
+html.v3 body .bars{min-height:140px!important;padding-left:18px!important;padding-right:18px!important}
+html.v3 body .track{background:#ededed!important}
+html.v3 body .track i{background:#525252!important}
+html.v3 body .quick{margin:0!important;padding:2px 0!important;gap:8px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html.v3 body .quick>span{color:#8a8a8a!important;font-size:9px!important}
+html.v3 body .quick button{padding:8px 10px!important;background:#fff!important;border:1px solid #e5e5e5!important;border-radius:9px!important;font-size:11px!important;box-shadow:none!important}
+html.v3 body .quick button:hover{background:#f0f0f0!important;color:#171717!important}
+html.v3 body .tableWrap,html.v3 body .tableFooter,html.v3 body .emptyTable{border-color:#e5e5e5!important;background:transparent!important}
+html.v3 body table th{padding:10px 14px!important;background:#fafafa!important;border-color:#e5e5e5!important;color:#737373!important;font-size:10px!important;font-weight:600!important}
+html.v3 body table td{padding:10px 14px!important;border-color:#ededed!important;color:#525252!important;font-size:11px!important}
+html.v3 body table tr:hover td{background:#fafafa!important}
+
+/* Debt summary had dark-on-dark text in the old v3 */
+html.v3 body .debtPanel{margin:0!important}
+html.v3 body .debtTotals{gap:10px!important;padding:0 18px 14px!important}
+html.v3 body .debtTotals>div{padding:12px 14px!important;background:#f5f5f5!important;border:1px solid #e5e5e5!important;border-radius:10px!important}
+html.v3 body .debtTotals span{margin-bottom:6px!important;color:#737373!important;font-size:10px!important}
+html.v3 body .debtTotals strong{color:#171717!important;font-size:20px!important;letter-spacing:-.025em!important}
+html.v3 body .debtFilter{padding:0 18px 14px!important;gap:7px}
+html.v3 body .debtFilter button{padding:7px 10px!important;background:#fff!important;border:1px solid #e5e5e5!important;color:#525252!important;border-radius:8px!important}
+html.v3 body .debtFilter button.chosen{background:#171717!important;border-color:#171717!important;color:#fff!important}
+html.v3 body .debtAmounts,html.v3 body .debtAmounts strong{color:#171717!important}
+
+/* Buttons, fields and dialogs */
+html.v3 body .btn,html.v3 body button.primary{padding:9px 13px!important;background:#fff!important;border:1px solid #d4d4d4!important;border-radius:9px!important;color:#171717!important;box-shadow:none!important;font-size:12px!important;font-weight:550!important}
+html.v3 body .btn:hover,html.v3 body button.primary:hover{background:#f0f0f0!important;border-color:#bdbdbd!important}
+html.v3 body .btn.pri,html.v3 body button.primary.pri,html.v3 body #authGate .btn.pri{background:#171717!important;border-color:#171717!important;color:#fff!important}
+html.v3 body .btn.pri:hover,html.v3 body button.primary.pri:hover,html.v3 body #authGate .btn.pri:hover{background:#333!important;border-color:#333!important}
+html.v3 body input:not([type=checkbox]):not([type=radio]):not([type=range]),html.v3 body select,html.v3 body textarea{min-height:38px!important;padding:9px 11px!important;background:#fff!important;border:1px solid #d4d4d4!important;border-radius:9px!important;color:#171717!important;color-scheme:light!important;box-shadow:none!important}
+html.v3 body input::placeholder,html.v3 body textarea::placeholder{color:#8a8a8a!important;opacity:1}
+html.v3 body input:focus,html.v3 body select:focus,html.v3 body textarea:focus{outline:none!important;border-color:#737373!important;box-shadow:0 0 0 3px #17171712!important}
+html.v3 body input[type=checkbox],html.v3 body input[type=radio]{accent-color:#171717!important}
+html.v3 body .sw input:checked+i,html.v3 body .sw2 input:checked+i{background:#171717!important}
+html.v3 body a,html.v3 body .textBtn,html.v3 body #lfg{color:#525252!important}
+html.v3 body .textBtn:hover,html.v3 body a:hover{color:#171717!important}
+html.v3 body .notice{background:#fafafa!important;border:1px solid #e5e5e5!important;color:#525252!important;border-radius:10px!important}
+html.v3 body .mo{background:#00000052!important;backdrop-filter:blur(8px)!important}
+html.v3 body .mc,html.v3 body .mo>*{background:#fff!important;border:1px solid #e5e5e5!important;border-radius:16px!important;color:#171717!important;box-shadow:0 24px 70px -20px #00000052!important}
+html.v3 body .toast{background:#171717!important;border:1px solid #171717!important;color:#fff!important;box-shadow:0 12px 30px #00000026!important}
+
+/* Profile and couple pages: remove leftover green/pink treatments */
+html.v3 body .pf .card{padding:18px!important;margin-bottom:14px!important}
+html.v3 body .pf h2{font-size:20px!important;color:#171717!important}
+html.v3 body .pf h3{margin-bottom:12px!important;color:#171717!important}
+html.v3 body .pf .head{gap:16px!important}
+html.v3 body .pf .head .ph{width:76px!important;height:76px!important;min-width:76px!important;background:#171717!important;border:3px solid #fff!important;box-shadow:0 0 0 1px #d4d4d4!important;color:#fff!important}
+html.v3 body .pf .head .ph *{color:#fff!important}
+html.v3 body .pf .head .ph [class^=mi-]{width:32px!important;height:32px!important}
+html.v3 body .pf select{background:#fff!important;color:#171717!important;border-color:#d4d4d4!important}
+html.v3 body .pf .neg,html.v3 body .warn,html.v3 body .important{color:#525252!important}
+html.v3 body .couplePane .sk,html.v3 body .couplePane .tr{display:none!important}
+html.v3 body .couplePane .card{background:#fff!important;border:1px solid #e5e5e5!important;box-shadow:0 1px 2px #00000005,0 6px 18px -14px #00000024!important;backdrop-filter:none!important}
+html.v3 body .couplePane h2{background:none!important;-webkit-text-fill-color:#171717!important;color:#171717!important}
+html.v3 body .couplePane .cd{padding:16px!important;background:#f5f5f5!important;border:1px dashed #a3a3a3!important;color:#171717!important;font-size:30px!important;letter-spacing:7px!important}
+html.v3 body .couplePane .pb{background:#e5e5e5!important}
+html.v3 body .couplePane .pb i{background:#171717!important}
+html.v3 body .couplePane .tabs button{background:#fff!important;border-color:#d4d4d4!important;color:#525252!important}
+html.v3 body .couplePane .tabs button.on{background:#171717!important;border-color:#171717!important;color:#fff!important}
+html.v3 body .couplePane .mood button{background:#fff!important;border-color:#d4d4d4!important}
+html.v3 body .couplePane .mood button.on{background:#f0f0f0!important;border-color:#171717!important}
+html.v3 body .couplePane .ph{background:#fff!important;border-color:#d4d4d4!important;color:#171717!important}
+html.v3 body .couplePane .stat2.me{border-color:#d4d4d4!important}
+html.v3 body .couplePane .gi{background:#fafafa!important;border-color:#e5e5e5!important}
+html.v3 body .x2:hover{color:#171717!important}
+
+/* Settings sheet and dashboard editor */
+html.v3 #mmEditDash{position:absolute!important;top:22px!important;right:28px!important;z-index:5;padding:7px 12px!important;background:#fff!important;border:1px solid #d4d4d4!important;border-radius:999px!important;color:#171717!important;box-shadow:none!important;font-size:12px!important;font-weight:550!important}
+html.v3 #mmEditDash:hover{background:#f0f0f0!important}
+html.v3 #mmSheet{background:#00000052!important;backdrop-filter:blur(10px)!important}
+html.v3 #mmSheet .sh{border-color:#d4d4d4!important;border-radius:18px!important;box-shadow:0 28px 80px -24px #00000066!important}
+html.v3 #mmSheet .tb{background:#f7f7f7!important;border-color:#e5e5e5!important}
+html.v3 #mmSheet .tb button{color:#525252!important}
+html.v3 #mmSheet .tb button:hover{background:#ededed!important;color:#171717!important}
+html.v3 #mmSheet .tb button.on{background:#171717!important;color:#fff!important}
+html.v3 #mmSheet .bd{padding:20px 22px!important}
+html.v3 #mmSheet .bd h4{font-size:19px!important;letter-spacing:-.02em}
+html.v3 #mmSheet .hint{color:#737373!important;line-height:1.5}
+html.v3 #mmSheet .grp{border-color:#e5e5e5!important;border-radius:12px!important}
+html.v3 #mmSheet .rw{padding:10px 12px!important;border-color:#ededed!important;background:#fff!important}
+html.v3 #mmSheet .rw .nm small{color:#737373!important}
+html.v3 #mmSheet .seg{background:#f0f0f0!important}
+html.v3 #mmSheet .seg button{color:#525252!important}
+html.v3 #mmSheet .seg button.on{background:#171717!important;color:#fff!important;box-shadow:none!important}
+html.v3 #mmSheet .tg{background:#d4d4d4!important}
+html.v3 #mmSheet .tg.on{background:#171717!important}
+html.v3 #mmSheet .ar:hover{background:#f0f0f0!important}
+html.v3 #mmSheet .act{background:#171717!important;color:#fff!important;border:1px solid #171717!important}
+html.v3 #mmSheet .act:hover{background:#333!important}
+html.v3 #mmSheet .x{background:#f0f0f0!important;color:#525252!important}
+html.v3 #mmSheet .th button.on{border-color:#171717!important}
+html.v3 #mmSheet input,html.v3 #mmSheet select{background:#fff!important;border-color:#d4d4d4!important;color:#171717!important}
+html.v3 #mmSetBtn{color:#c9c9c9!important}
+html.v3 #mmSetBtn:hover,html.v3 #mmSetBtn.on{background:#242424!important;color:#fff!important}
+
+/* Sign-in remains usable and intentional in v3 too */
+html.v3 body #authGate{padding:20px!important;background:radial-gradient(900px 520px at 50% -10%,#fff,transparent 65%),#e9e9e9!important}
+html.v3 body #authGate .gc{display:block!important;width:min(420px,100%)!important;max-width:420px!important;min-height:0!important;padding:28px!important;background:#fff!important;border:1px solid #dedede!important;border-radius:20px!important;box-shadow:0 24px 70px -28px #00000040!important;text-align:center!important}
+html.v3 body #authGate .gc::before{display:none!important}
+html.v3 body #authGate .gw{width:190px!important;max-height:86px!important;margin:0 auto 10px!important}
+html.v3 body #authGate .gc p{margin:10px 0 18px!important;color:#525252!important;line-height:1.55!important}
+html.v3 body #authGate .gc small{margin-top:16px!important;color:#737373!important}
+html.v3 body #authGate .gc input{width:100%!important;min-height:42px!important;margin:6px 0 10px!important}
+html.v3 body #authGate .gc .btn{min-height:42px!important;justify-content:center!important}
+html.v3 body #authGate .gc text{fill:#171717!important}
+
+/* Custom wallpaper still works, with legible monochrome surfaces */
+html.v3.mm-bg body{background:var(--mm-bg) center/cover fixed no-repeat!important}
+html.v3.mm-bg body main,html.v3.mm-bg body .content{background:transparent!important}
+html.v3.mm-bg body .stat,html.v3.mm-bg body .panel,html.v3.mm-bg body .card,html.v3.mm-bg body .incomeChart,html.v3.mm-bg body .calendar,html.v3.mm-bg body .spending,html.v3.mm-bg body .debtPanel,html.v3.mm-bg body .history{background:rgba(255,255,255,.88)!important;border-color:rgba(255,255,255,.72)!important;backdrop-filter:blur(18px) saturate(1.05)!important}
+
+@keyframes v3PageIn{from{opacity:.001;transform:translateY(5px)}to{opacity:1;transform:none}}
+html.v3:not(.mm-rm) body main .content{animation:v3PageIn .24s cubic-bezier(.2,.7,.2,1) both}
+
+@media(max-width:760px){
+  html.v3 body main>header{height:54px!important;padding-left:16px!important;padding-right:16px!important}
+  html.v3 body .content{padding:16px 12px 82px!important}
+  html.v3 body .content.v_overview{gap:12px}
+  html.v3 body .content.v_planner,html.v3 body .content.v_trading{padding:0!important}
+  html.v3 body .titleRow{margin-bottom:16px!important;align-items:flex-start!important}
+  html.v3 body .titleRow h1,html.v3 body .welcome h1{font-size:23px!important}
+  html.v3 body .titleRow p,html.v3 body .welcome p{font-size:11px!important}
+  html.v3 body .stat{padding:14px!important}
+  html.v3 body .stat h2{font-size:24px!important}
+  html.v3 body .statFoot{margin-top:10px!important}
+  html.v3 body .panelTitle{padding:14px!important}
+  html.v3 body .incomeChart{padding:14px!important}
+  html.v3 body .icw svg{height:200px!important}
+  html.v3 body .calendar .week,html.v3 body .calendar .days{margin-left:12px!important;margin-right:12px!important}
+  html.v3 body .calFooter{margin-left:12px!important;margin-right:12px!important}
+  html.v3 body .content:not(.v_overview) .stats{grid-template-columns:1fr!important}
+  html.v3 body .debtTotals{padding-left:12px!important;padding-right:12px!important}
+  html.v3 body .debtFilter{padding-left:12px!important;padding-right:12px!important;flex-wrap:wrap}
+  html.v3 body .pf .card{padding:16px!important}
+  html.v3 body .pf .head{flex-direction:row!important;text-align:left!important}
+  html.v3 body .couplePane .cd{font-size:24px!important;letter-spacing:4px!important}
+  html.v3 #mmEditDash{top:14px!important;right:12px!important;padding:7px 10px!important}
+  html.v3 #mmSheet .bd{padding:16px!important}
+  html.v3 body .extFrame{height:calc(100vh - 54px)!important}
+}
+@media(prefers-reduced-motion:reduce){html.v3 body main .content{animation:none!important}}
+
+/* Final fit-and-finish fixes found in the all-page visual audit */
+html.v3 body .content.v_overview>.sectionTop{padding-right:0!important}
+html.v3 #mmEditDash{top:70px!important}
+html.v3 body .incomeChart{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html.v3 body .incomeChart .ic{margin:0!important;padding:16px 18px!important}
+html.v3 body .pf .zd{padding:10px 12px!important;background:#f5f5f5!important;border:1px solid #e5e5e5!important;border-radius:9px!important;color:#525252!important}
+html.v3 body .pf .cd{padding:14px!important;background:#f5f5f5!important;border:1px dashed #a3a3a3!important;color:#171717!important}
+html.v3 body .er{color:#525252!important}
+@media(max-width:760px){
+  html.v3 body .content.v_overview>.sectionTop{padding-right:0!important}
+  html.v3 #mmEditDash{top:64px!important}
+  html.v3 body .content.v_overview>.sectionTop>.textBtn{display:none!important}
+  html.v3 body .incomeChart .ic{padding:14px!important}
+}
+@media(max-width:640px){
+  html.v3 #mmSheet .rw[data-id]{display:grid!important;grid-template-columns:16px minmax(0,1fr) 26px 42px!important;gap:8px 10px!important;align-items:center!important;padding:12px!important}
+  html.v3 #mmSheet .rw[data-id] .hd{grid-column:1;grid-row:1;align-self:start;margin-top:3px}
+  html.v3 #mmSheet .rw[data-id] .nm{grid-column:2;grid-row:1;min-width:0!important}
+  html.v3 #mmSheet .rw[data-id] .tg{grid-column:4;grid-row:1;justify-self:end}
+  html.v3 #mmSheet .rw[data-id] .seg{grid-column:2;grid-row:2;justify-self:start}
+  html.v3 #mmSheet .rw[data-id] .ar[data-mv="-1"]{grid-column:3;grid-row:2}
+  html.v3 #mmSheet .rw[data-id] .ar[data-mv="1"]{grid-column:4;grid-row:2;justify-self:end}
+  html.v3 #mmSheet .rw[data-id] .nm small{white-space:normal!important;line-height:1.35}
+  html.v3 #mmSheet .tb button{padding:8px 10px!important}
+}
