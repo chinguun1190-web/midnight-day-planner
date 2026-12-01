@@ -1,0 +1,27 @@
+.mmSalary{margin:16px 0;padding:20px;border-radius:18px;border:1px solid rgba(127,127,127,.22);background:var(--panel,rgba(127,127,127,.06));color:inherit}
+.mmSalary .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.mmSalary h3{margin:0;font-size:16px}.mmSalary .hd p,.mmSalary .off{margin:4px 0 0;font-size:12.5px;opacity:.65}
+.mmSalary .sw{white-space:nowrap;padding:8px 12px;border-radius:999px;border:1px solid rgba(127,127,127,.3);display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;cursor:pointer}
+.mmSalary .cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:16px 0}
+.mmSalary .cfg label{display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:600;opacity:.85}
+.mmSalary input[type=number],.mmSalary select{height:38px;border-radius:10px;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;padding:0 10px;font:inherit;font-size:13px}
+.mmSalary select option{color:#111}
+.mmSalary .nav{display:flex;justify-content:space-between;align-items:center;margin:4px 0 8px}
+.mmSalary .nav button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;cursor:pointer;font-size:18px}
+.mmSalary .wk,.mmSalary .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.mmSalary .wk span{text-align:center;font-size:11px;opacity:.5;font-weight:700}
+.mmSalary .d{position:relative;width:100%;height:46px;border-radius:12px;border:1px solid rgba(127,127,127,.2);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer;transition:background .15s,transform .15s}
+.mmSalary .d:active{transform:scale(.94)}
+.mmSalary .d.on{background:#111;color:#fff;border-color:#111}
+html.v2 .mmSalary .d.on,html:not(.v2):not(.v3) .mmSalary .d.on{background:#f2f2f2;color:#111;border-color:#f2f2f2}
+.mmSalary .d.now{outline:2px solid rgba(127,127,127,.6);outline-offset:1px}
+.mmSalary .d.pay{border:2px dashed currentColor}
+.mmSalary .d i{position:absolute;top:2px;right:5px;font-style:normal;font-size:10px;font-weight:800}
+.mmSalary .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}
+.mmSalary .sum div{padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.08);display:flex;flex-direction:column;gap:3px}
+.mmSalary .sum small{font-size:11px;opacity:.65}.mmSalary .sum b{font-size:15px}
+.mmSalary .sum .tot{background:rgba(127,127,127,.18)}
+@media(max-width:600px){.mmSalary{padding:14px}.mmSalary .wk,.mmSalary .grid{gap:4px}.mmSalary .d{border-radius:9px;font-size:12px}}
+.mmSalary .sw input{appearance:auto!important;display:inline-block!important;opacity:1!important;position:static!important;width:16px!important;height:16px!important;margin:0!important;accent-color:currentColor}
+@media(max-width:600px){.mmSalary .d{height:40px}}
+.mmSalary .sw.sw{width:auto!important;max-width:none!important;flex:none!important;display:inline-flex!important;overflow:visible!important}

@@ -39,3 +39,4 @@ use the editor.
 - Rebuild iframe bridge inputs as parent-realm objects before calling server functions because Seroval rejects cross-realm object prototypes.
 - Roles live only in `user_roles`; admin membership RPCs verify auth.uid() against protected roles and atomically audit changes, while ordinary users can only read their own membership and edit their display name.
 - Membership labels do not gate existing offline features or imply payment processing; feature entitlements and prices require explicit product rules.
+- Monthly-salary mode lives in `tools/dash/salary.{cjs,css}` (inlined as `mm-salary-css`/`mm-salary-js`, keep in sync), stored in localStorage `mm-salary` separate from the compiled app data — avoids touching the compiled bundle; `.cjs` so vitest can require its pure `compute`.
