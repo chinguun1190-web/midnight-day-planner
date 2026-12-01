@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Remove the CSV download button and its leftover empty row
 - [x] Remove the top breadcrumb/frame and dashboard edit button; move the month selector beside the profile icon
 - [x] Polish MPFinance v3 across every page: strict black/white/gray palette, compact spacing, smoother interactions
 - [x] Free / Pro membership and administrator user management (no payments)
