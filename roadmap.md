@@ -1,5 +1,8 @@
 # Roadmap
 
+- [ ] Free / Pro membership and administrator user management (no payments)
+- [ ] Assign administrator access to the owner's confirmed registered email (received)
+
 - [x] Customizable dashboard ("Ерөнхий самбар"): user picks widgets from every menu, places, resizes, saves
 - [x] Rename "Ерөнхий тойм" → "Ерөнхий самбар"
 - [ ] Full UI in Mongolian, Korean, Japanese, English, Russian with a language switcher

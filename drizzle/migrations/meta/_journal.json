@@ -8,6 +8,20 @@
       "when": 1796050821289,
       "tag": "0000_profiles_with_trial",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796091647798,
+      "tag": "0001_membership_admin_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796091682040,
+      "tag": "0002_bootstrap_owner_admin_access",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,50 @@
+CREATE TYPE public.app_role AS ENUM ('admin', 'user');
+CREATE TABLE public.user_roles (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE, role public.app_role NOT NULL, UNIQUE(user_id, role));
+GRANT SELECT ON public.user_roles TO authenticated;
+GRANT ALL ON public.user_roles TO service_role;
+ALTER TABLE public.user_roles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY own_role_read ON public.user_roles FOR SELECT TO authenticated USING (user_id = auth.uid());
+CREATE FUNCTION public.has_role(_user_id uuid, _role public.app_role) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$ SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role) $$;
+REVOKE ALL ON FUNCTION public.has_role(uuid, public.app_role) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.has_role(uuid, public.app_role) TO authenticated, service_role;
+CREATE TABLE public.memberships (user_id uuid PRIMARY KEY REFERENCES public.profiles(id) ON DELETE CASCADE, plan text NOT NULL DEFAULT 'free' CHECK (plan IN ('free','pro')), expires_at timestamptz, updated_at timestamptz NOT NULL DEFAULT now(), CHECK (plan <> 'pro' OR expires_at IS NOT NULL));
+GRANT SELECT ON public.memberships TO authenticated;
+GRANT ALL ON public.memberships TO service_role;
+ALTER TABLE public.memberships ENABLE ROW LEVEL SECURITY;
+CREATE POLICY membership_read ON public.memberships FOR SELECT TO authenticated USING (user_id = auth.uid() OR public.has_role(auth.uid(), 'admin'));
+INSERT INTO public.memberships(user_id) SELECT id FROM public.profiles ON CONFLICT DO NOTHING;
+CREATE TABLE public.membership_changes (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE, actor_id uuid NOT NULL, old_plan text NOT NULL, new_plan text NOT NULL, old_trial_ends_at timestamptz NOT NULL, new_trial_ends_at timestamptz NOT NULL, old_expires_at timestamptz, new_expires_at timestamptz, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.membership_changes TO authenticated;
+GRANT ALL ON public.membership_changes TO service_role;
+ALTER TABLE public.membership_changes ENABLE ROW LEVEL SECURITY;
+CREATE POLICY admin_change_read ON public.membership_changes FOR SELECT TO authenticated USING (public.has_role(auth.uid(), 'admin'));
+CREATE FUNCTION public.initialize_membership() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$ BEGIN INSERT INTO public.memberships(user_id) VALUES(NEW.id) ON CONFLICT DO NOTHING; RETURN NEW; END $$;
+CREATE TRIGGER profile_membership AFTER INSERT ON public.profiles FOR EACH ROW EXECUTE FUNCTION public.initialize_membership();
+REVOKE UPDATE ON public.profiles FROM authenticated;
+GRANT UPDATE(display_name) ON public.profiles TO authenticated;
+CREATE FUNCTION public.admin_list_members(_search text DEFAULT '', _page integer DEFAULT 0) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE result jsonb; total bigint;
+BEGIN
+IF NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Forbidden' USING ERRCODE = '42501'; END IF;
+IF _page < 0 OR length(_search) > 200 THEN RAISE EXCEPTION 'Invalid input'; END IF;
+SELECT count(*) INTO total FROM public.profiles p JOIN auth.users u ON u.id=p.id WHERE coalesce(u.email,'') ILIKE '%' || _search || '%' OR coalesce(p.display_name,'') ILIKE '%' || _search || '%';
+SELECT coalesce(jsonb_agg(to_jsonb(t)), '[]'::jsonb) INTO result FROM (SELECT p.id, p.display_name, p.created_at, p.trial_ends_at, u.email, u.email_confirmed_at, m.plan, m.expires_at FROM public.profiles p JOIN auth.users u ON u.id=p.id JOIN public.memberships m ON m.user_id=p.id WHERE coalesce(u.email,'') ILIKE '%' || _search || '%' OR coalesce(p.display_name,'') ILIKE '%' || _search || '%' ORDER BY p.created_at DESC, p.id LIMIT 25 OFFSET _page*25) t;
+RETURN jsonb_build_object('users',result,'total',total);
+END $$;
+REVOKE ALL ON FUNCTION public.admin_list_members(text, integer) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_list_members(text, integer) TO authenticated;
+CREATE FUNCTION public.admin_update_membership(_user_id uuid, _plan text, _trial_ends_at timestamptz, _expires_at timestamptz) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE old_m public.memberships; old_trial timestamptz;
+BEGIN
+IF NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Forbidden' USING ERRCODE = '42501'; END IF;
+IF _plan IS NULL OR _plan NOT IN ('free','pro') OR _trial_ends_at IS NULL OR (_plan='pro' AND _expires_at IS NULL) THEN RAISE EXCEPTION 'Invalid membership'; END IF;
+SELECT trial_ends_at INTO old_trial FROM public.profiles WHERE id=_user_id FOR UPDATE;
+IF NOT FOUND THEN RAISE EXCEPTION 'User not found'; END IF;
+SELECT * INTO old_m FROM public.memberships WHERE user_id=_user_id FOR UPDATE;
+IF NOT FOUND THEN RAISE EXCEPTION 'Membership not found'; END IF;
+UPDATE public.profiles SET trial_ends_at=_trial_ends_at WHERE id=_user_id;
+UPDATE public.memberships SET plan=_plan, expires_at=CASE WHEN _plan='pro' THEN _expires_at ELSE NULL END, updated_at=now() WHERE user_id=_user_id;
+INSERT INTO public.membership_changes(user_id,actor_id,old_plan,new_plan,old_trial_ends_at,new_trial_ends_at,old_expires_at,new_expires_at) VALUES (_user_id,auth.uid(),old_m.plan,_plan,old_trial,_trial_ends_at,old_m.expires_at,CASE WHEN _plan='pro' THEN _expires_at ELSE NULL END);
+END $$;
+REVOKE ALL ON FUNCTION public.admin_update_membership(uuid,text,timestamptz,timestamptz) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_update_membership(uuid,text,timestamptz,timestamptz) TO authenticated;

@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
+import { useServerFn } from "@tanstack/react-start";
+import { getMembership, listMembers, updateMembership } from "@/lib/membership.functions";
 
 export const Route = createFileRoute("/")({
   ssr: false,
@@ -19,9 +21,18 @@ export const Route = createFileRoute("/")({
 });
 
 type Res = { error?: string; confirm?: boolean };
-type FrameWin = Window & { __mmSync?: (email: string | null) => void };
+type Membership = Awaited<ReturnType<typeof getMembership>>;
+type FrameWin = Window & {
+  __mmSync?: (email: string | null) => void;
+  __mmMembershipSync?: (membership: Membership | null) => void;
+};
 declare global {
   interface Window {
+    __mmMembership?: {
+      get: () => Promise<Membership>;
+      list: (data: { search: string; page: number }) => ReturnType<typeof listMembers>;
+      update: (data: { userId: string; plan: "free" | "pro"; trialEndsAt: string; expiresAt: string | null }) => ReturnType<typeof updateMembership>;
+    };
     __mmAuth?: {
       signIn: (e: string, p: string) => Promise<Res>;
       signUp: (e: string, p: string) => Promise<Res>;
@@ -46,7 +57,30 @@ function AppPage() {
   const frame = useRef<HTMLIFrameElement>(null);
   const [email, setEmail] = useState<string | null | undefined>(undefined);
   const [loaded, setLoaded] = useState(false);
-  const [daysLeft, setDaysLeft] = useState<number | null>(null);
+  const [membership, setMembership] = useState<Membership | null>(null);
+  const getPlan = useServerFn(getMembership);
+  const getMembers = useServerFn(listMembers);
+  const saveMembership = useServerFn(updateMembership);
+
+  useEffect(() => {
+    window.__mmMembership = {
+      get: () => getPlan(),
+      // Iframe objects have different prototypes; normalize them before Seroval serializes.
+      list: (data) => getMembers({ data: { search: String(data.search), page: Number(data.page) } }),
+      update: async (data) => {
+        const result = await saveMembership({ data: {
+          userId: String(data.userId), plan: data.plan,
+          trialEndsAt: String(data.trialEndsAt),
+          expiresAt: data.expiresAt === null ? null : String(data.expiresAt),
+        } });
+        const next = await getPlan();
+        setMembership(next);
+        (frame.current?.contentWindow as FrameWin | null)?.__mmMembershipSync?.(next);
+        return result;
+      },
+    };
+    return () => { delete window.__mmMembership; };
+  }, [getPlan, getMembers, saveMembership]);
 
   useEffect(() => {
     window.__mmAuth = {
@@ -82,20 +116,25 @@ function AppPage() {
   useEffect(() => {
     if (!loaded || email === undefined) return;
     (frame.current?.contentWindow as FrameWin | null)?.__mmSync?.(email);
-    if (!email) return setDaysLeft(null);
-    supabase.auth.getUser().then(async ({ data }) => {
-      if (!data.user) return;
-      const { data: p } = await supabase.from("profiles").select("trial_ends_at").eq("id", data.user.id).maybeSingle();
-      if (p) setDaysLeft(Math.max(0, Math.ceil((new Date(p.trial_ends_at).getTime() - Date.now()) / 86400000)));
-    });
-  }, [loaded, email]);
+    setMembership(null);
+    (frame.current?.contentWindow as FrameWin | null)?.__mmMembershipSync?.(null);
+    if (!email) return;
+    let active = true;
+    getPlan().then((next) => {
+      if (!active) return;
+      setMembership(next);
+      (frame.current?.contentWindow as FrameWin | null)?.__mmMembershipSync?.(next);
+    }).catch(() => { if (active) setMembership(null); });
+    return () => { active = false; };
+  }, [loaded, email, getPlan]);
 
   return (
     <div className="relative h-screen w-screen bg-background">
       <iframe ref={frame} onLoad={() => setLoaded(true)} src="/minii-mungu.html" title="Миний мөнгө" className="block h-full w-full border-0" />
-      {email && daysLeft !== null && (
+      {email && membership !== null && (
         <div className="pointer-events-none fixed bottom-3 right-3 rounded-full border border-border bg-card/90 px-3 py-1.5 text-xs text-muted-foreground backdrop-blur">
-          Үнэгүй эрх: {daysLeft} хоног
+          {membership.status === "active" ? "Pro" : membership.status === "trial" ? "Үнэгүй эрх" : "Free"}
+          {membership.daysLeft > 0 ? `: ${membership.daysLeft} хоног` : ""}
         </div>
       )}
     </div>
