@@ -246,6 +246,9 @@ html.v3 body .er{color:#525252!important}
 }
 
 /* Floating header controls, without the old breadcrumb bar. */
+html.v3 body .content.v_history{display:flex!important;flex-direction:column;gap:20px!important}
+html.v3 body .content.v_history>*{margin-top:0!important;margin-bottom:0!important;min-width:0}
+@media(max-width:760px){html.v3 body .content.v_history{gap:16px!important}}
 html.v3 body main>header{background:transparent!important;border-bottom:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html.v3 body .content.v_overview>.sectionTop>.monthPicker{margin:0!important}
 @media(max-width:760px){

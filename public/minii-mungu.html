@@ -892,8 +892,7 @@ D.addEventListener('input',function(ev){var t=ev.target;if(t.matches&&t.matches(
     if(t.closest('[data-member-back]')) showMembers();
   });
   new MutationObserver(function() { tabs(); if(!D.getElementById('mmSheet')) { mode=''; request++; users=[]; } }).observe(D.body,{childList:true,subtree:true});
-})();</script><style id="mp-v3-polish">
-/* MPFinance v3 — strict monochrome, compact and calm. Scoped so v1/v2 never change. */
+})();</script><style id="mp-v3-polish">/* MPFinance v3 — strict monochrome, compact and calm. Scoped so v1/v2 never change. */
 html.v3{--d-bg:#f4f4f4;--d-card:#fff;--d-card2:#fafafa;--d-tile:#f0f0f0;--d-line:#e5e5e5;--d-line2:#d4d4d4;--d-btn:#f0f0f0;--d-btnh:#e5e5e5;--d-text:#171717;--d-sub:#525252;--d-muted:#737373;--d-faint:#a3a3a3;--d-track:#e5e5e5;--d-fill:#171717;--d-red:#525252;--d-amber:#737373;--d-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color-scheme:light}
 html.v3 body{background:#f4f4f4!important;color:#171717!important;font-family:var(--d-font)!important;font-size:13px;letter-spacing:-.006em;text-rendering:optimizeLegibility}
 html.v3 body *{scrollbar-color:#d4d4d4 transparent}
@@ -1141,12 +1140,14 @@ html.v3 body .er{color:#525252!important}
 }
 
 /* Floating header controls, without the old breadcrumb bar. */
+html.v3 body .content.v_history{display:flex!important;flex-direction:column;gap:20px!important}
+html.v3 body .content.v_history>*{margin-top:0!important;margin-bottom:0!important;min-width:0}
+@media(max-width:760px){html.v3 body .content.v_history{gap:16px!important}}
 html.v3 body main>header{background:transparent!important;border-bottom:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html.v3 body .content.v_overview>.sectionTop>.monthPicker{margin:0!important}
 @media(max-width:760px){
   html.v3 body .content.v_overview>.sectionTop{height:0!important;min-height:0!important;overflow:visible!important}
 }
-
 </style><style id="mm-brand">
 /* ===== MPFinance brand: the logo mark inside the sidebar tile ===== */
 /* tripled class names so the brand wins over the per-version theme layers */
@@ -1841,6 +1842,9 @@ html.v3.mm-dark body .er{color:var(--d-sub)!important}
 }
 
 /* Floating header controls, without the old breadcrumb bar. */
+html.v3.mm-dark body .content.v_history{display:flex!important;flex-direction:column;gap:20px!important}
+html.v3.mm-dark body .content.v_history>*{margin-top:0!important;margin-bottom:0!important;min-width:0}
+@media(max-width:760px){html.v3.mm-dark body .content.v_history{gap:16px!important}}
 html.v3.mm-dark body main>header{background:transparent!important;border-bottom:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html.v3.mm-dark body .content.v_overview>.sectionTop>.monthPicker{margin:0!important}
 @media(max-width:760px){
