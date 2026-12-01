@@ -254,3 +254,11 @@ html.v3 body .content.v_overview>.sectionTop>.monthPicker{margin:0!important}
 @media(max-width:760px){
   html.v3 body .content.v_overview>.sectionTop{height:0!important;min-height:0!important;overflow:visible!important}
 }
+
+/* Month row and quick-entry bar: clear air above and below on every page. */
+html.v3 body .content:not(.v_overview):not(.v_history)>.sectionTop{margin:36px 0 28px!important}
+html.v3 body .content:not(.v_overview):not(.v_history)>.quick{margin:28px 0 36px!important}
+@media(max-width:760px){
+  html.v3 body .content:not(.v_overview):not(.v_history)>.sectionTop{margin:22px 0 18px!important}
+  html.v3 body .content:not(.v_overview):not(.v_history)>.quick{margin:18px 0 22px!important}
+}
