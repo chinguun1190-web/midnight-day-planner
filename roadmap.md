@@ -13,3 +13,4 @@
 - [x] Required sign-up/sign-in (email + Google), 30-day free trial shown at sign-up, stronger password protection
 - [ ] Facebook/Instagram login — not supported by Lovable Cloud
 - [x] Left-menu "Тохиргоо": dashboard layout, theme, text size, other settings
+- [x] Refined MPFinance logo (monochrome) installed in the sidebar tile + favicon
