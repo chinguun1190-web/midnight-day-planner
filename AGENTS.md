@@ -46,3 +46,4 @@ use the editor.
 - Dashboard calendar settings live in `tools/dash/calset.{css,js}` (inlined as `mm-calset-css`/`mm-calset-js`, keep in sync); choices in localStorage `mm-calset`, markers overlaid on compiled `.panel.calendar` day buttons.
 - Calendar receivable markers use the pure `calendarReceivables` helper exposed by the lend add-on; reuse its loan math and listen for `mm-lend-change` so payment updates stay consistent without reloads.
 - Dashboard visual polish is the `mm-dash-polish` style block before `</body>` (spacing, radii, hover only); never set `order` there — the dashboard builder owns widget order.
+- Desktop dashboard presets are versioned in the builder's stored layout and migrated once, retaining appearance preferences; mobile layouts remain independent so later user rearrangements survive reloads.
