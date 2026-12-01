@@ -93,3 +93,17 @@ html.v3 aside{background:linear-gradient(180deg,#141416,#0a0a0b)!important;borde
 html.v3 body{background:radial-gradient(1200px 600px at 85% -10%,#e7e7ea,transparent),#f4f4f5}
 #mmSheet .bgp{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#mmSheet .bgp i{width:72px;height:46px;border-radius:10px;background:#ddd center/cover;border:1px solid rgba(127,127,127,.3)}
 #mmSheet .bgp label,#mmSheet .bgp button{padding:7px 12px;border-radius:10px;border:1px solid rgba(127,127,127,.35);cursor:pointer;font:inherit;font-size:13px;background:transparent;color:inherit}
+
+/* Floating profile and month controls: no breadcrumb or visible header frame. */
+#mmEditDash{display:none!important}
+html body main{position:relative}
+html body main>header{position:relative!important;top:0;z-index:45;background:transparent!important;border-bottom:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none}
+html body main>header .breadcrumb{display:none!important}
+html body main>header .avatar{margin-left:auto;pointer-events:auto}
+.content.v_overview{position:static!important}
+.content.v_overview>.sectionTop>.monthPicker{position:absolute;top:10px;right:76px;z-index:46;margin:0!important}
+@media(max-width:760px){
+html body main>header{display:flex!important;height:54px!important;padding:0 12px!important}
+.content.v_overview>.sectionTop>.monthPicker{top:9px;right:56px;gap:4px}
+.content.v_overview>.sectionTop>.monthPicker input{max-width:132px;width:132px}
+}

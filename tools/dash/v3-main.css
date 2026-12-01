@@ -188,7 +188,7 @@ html.v3.mm-bg body{background:var(--mm-bg) center/cover fixed no-repeat!importan
 html.v3.mm-bg body main,html.v3.mm-bg body .content{background:transparent!important}
 html.v3.mm-bg body .stat,html.v3.mm-bg body .panel,html.v3.mm-bg body .card,html.v3.mm-bg body .incomeChart,html.v3.mm-bg body .calendar,html.v3.mm-bg body .spending,html.v3.mm-bg body .debtPanel,html.v3.mm-bg body .history{background:rgba(255,255,255,.88)!important;border-color:rgba(255,255,255,.72)!important;backdrop-filter:blur(18px) saturate(1.05)!important}
 
-@keyframes v3PageIn{from{opacity:.001;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes v3PageIn{from{opacity:.001}to{opacity:1}}
 html.v3:not(.mm-rm) body main .content{animation:v3PageIn .24s cubic-bezier(.2,.7,.2,1) both}
 
 @media(max-width:760px){
@@ -243,4 +243,11 @@ html.v3 body .er{color:#525252!important}
   html.v3 #mmSheet .rw[data-id] .ar[data-mv="1"]{grid-column:4;grid-row:2;justify-self:end}
   html.v3 #mmSheet .rw[data-id] .nm small{white-space:normal!important;line-height:1.35}
   html.v3 #mmSheet .tb button{padding:8px 10px!important}
+}
+
+/* Floating header controls, without the old breadcrumb bar. */
+html.v3 body main>header{background:transparent!important;border-bottom:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.v3 body .content.v_overview>.sectionTop>.monthPicker{margin:0!important}
+@media(max-width:760px){
+  html.v3 body .content.v_overview>.sectionTop{height:0!important;min-height:0!important;overflow:visible!important}
 }

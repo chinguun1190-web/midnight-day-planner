@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Remove the top breadcrumb/frame and dashboard edit button; move the month selector beside the profile icon
 - [x] Polish MPFinance v3 across every page: strict black/white/gray palette, compact spacing, smoother interactions
 - [x] Free / Pro membership and administrator user management (no payments)
 - [x] Assign administrator access to the owner's confirmed registered email
@@ -7,7 +8,7 @@
 - [x] Customizable dashboard ("Ерөнхий самбар"): user picks widgets from every menu, places, resizes, saves
 - [x] Rename "Ерөнхий тойм" → "Ерөнхий самбар"
 - [ ] Full UI in Mongolian, Korean, Japanese, English, Russian with a language switcher
-- [ ] Remove top bar ("Миний орон зай / ..."), keep only the profile icon
+- [x] Remove top bar ("Миний орон зай / ..."), keep only the profile icon
 - [x] Required sign-up/sign-in (email + Google), 30-day free trial shown at sign-up, stronger password protection
 - [ ] Facebook/Instagram login — not supported by Lovable Cloud
 - [x] Left-menu "Тохиргоо": dashboard layout, theme, text size, other settings
