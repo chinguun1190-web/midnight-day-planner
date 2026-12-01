@@ -816,7 +816,8 @@ D.addEventListener('input',function(ev){var t=ev.target;if(t.matches&&t.matches(
 #mmSheet .mm-member-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px;font-size:13px}
 #mmSheet .mm-member-message{color:var(--d-sub);font-size:13px;overflow-wrap:anywhere;min-height:20px}
 #mmSheet .act:disabled{opacity:.45;cursor:default}
-#mmSheet .mm-member-back{margin-bottom:14px}</style><script id="mm-membership-js">(function () {
+#mmSheet .mm-member-back{margin-bottom:14px}
+@media(max-width:640px){#mmSheet .tb{padding-right:48px;flex-shrink:0}#mmSheet .tb button{flex-shrink:0;white-space:nowrap}#mmSheet .mm-member-row{flex-wrap:wrap}#mmSheet .mm-member-row .nm{flex-basis:100%}}</style><script id="mm-membership-js">(function () {
   var D = document, state = null, mode = '', users = [], page = 0, search = '', request = 0;
   function api() { return parent.__mmMembership; }
   function escape(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
