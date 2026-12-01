@@ -48,3 +48,4 @@ use the editor.
 - Dashboard visual polish is the `mm-dash-polish` style block before `</body>` (spacing, radii, hover only); never set `order` there — the dashboard builder owns widget order.
 - Desktop dashboard presets are versioned in the builder's stored layout and migrated once, retaining appearance preferences; mobile layouts remain independent so later user rearrangements survive reloads.
 - V3 dark mode uses `mm-mode` independently of layout; `tools/dash/build-dark.py` generates token-based overrides and syncs the HTML plus embedded documents from the v3 sources, keeping both color modes consistent.
+- Floating rounded sidebar frame lives in `tools/dash/rail.css` (inlined as `mm-rail-frame` before `</body>`, keep in sync); desktop only.
