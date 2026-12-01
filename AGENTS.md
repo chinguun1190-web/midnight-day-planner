@@ -43,3 +43,4 @@ use the editor.
 - Receivables («Авлага») menu + debt interest terms live in `tools/dash/lend.{cjs,css}` (inlined as `mm-lend-css`/`mm-lend-js`); data in localStorage `mm-lend` (debt terms keyed by compiled debt id), receipt files in IndexedDB `mm-files` shown only inside a folder modal — keeps images out of the page design and localStorage quota.
 - Daily-plan browser notifications live in `tools/dash/notif.js` (inlined as `mm-notif-js`, keep in sync); reads planner tasks from `my-personal-planner:*` localStorage, sent-state in `mm-notif` — no compiled-bundle edits.
 - Installable app is manifest-only (`public/manifest.webmanifest`, icon PNGs, head tags in `__root.tsx`); no service worker so previews never cache stale HTML.
+- Dashboard calendar settings live in `tools/dash/calset.{css,js}` (inlined as `mm-calset-css`/`mm-calset-js`, keep in sync); choices in localStorage `mm-calset`, markers overlaid on compiled `.panel.calendar` day buttons.

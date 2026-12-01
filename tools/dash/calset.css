@@ -1,0 +1,12 @@
+.panel.calendar{position:relative}
+.mmCalGear{margin-left:8px;width:30px;height:30px;border-radius:9px;border:1px solid rgba(128,128,128,.3);background:transparent;color:inherit;cursor:pointer;font-size:15px}
+.mmCalPop{position:absolute;right:12px;top:56px;z-index:30;min-width:220px;padding:12px;border-radius:14px;background:#161616;color:#eee;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+html.v3 .mmCalPop{background:#fff;color:#111;border-color:rgba(0,0,0,.1)}
+.mmCalPop b{display:block;font-size:13px;margin-bottom:8px}
+.mmCalPop label{display:flex;align-items:center;gap:8px;font-size:13px;padding:5px 0;cursor:pointer}
+.panel.calendar .days button{position:relative}
+.mmCalMk{position:absolute;left:2px;right:2px;bottom:1px;display:flex;flex-direction:column;align-items:center;font-size:8.5px;line-height:1.05;pointer-events:none;font-weight:600}
+.mmCalMk .i{color:#7ad19a}.mmCalMk .e{color:#ff8a8a}.mmCalMk .t{opacity:.85}.mmCalMk .p{font-size:10px}
+.panel.calendar.mmNoWork .days button>span{display:none!important}
+.panel.calendar.mmNoWork .days button.worked{background:transparent!important}
+.panel.calendar.mmNoDebt .days button>small.dueCount{display:none!important}
