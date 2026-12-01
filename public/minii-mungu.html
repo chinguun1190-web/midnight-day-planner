@@ -1469,4 +1469,28 @@ html.v3 .mmFold .box{background:#fff;color:#111;border-color:rgba(0,0,0,.1)}
   new MutationObserver(function () { if (q) return; q = true; requestAnimationFrame(function () { q = false; mount(); }); }).observe(D.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   mount();
 })();
-</script><script id="mm-hide-backup">(function(){var R=/(нөөц|сэргэ|CSV татах)/i;function hide(e){if(e&&!e.dataset.mmh){e.style.display='none';e.dataset.mmh=1}}function h(){document.querySelectorAll('button,a,[role=button],.rw,li,h2,h3,.gt').forEach(function(e){if(e.dataset.mmh)return;var n=e.querySelector&&e.querySelector('.nm');var t=((n&&n.firstChild?n.firstChild.textContent:e.textContent)||'').trim();if(t.length<40&&R.test(t))hide(e)});document.querySelectorAll('.backupActions,[data-a=export],[data-action=export],[data-bk]').forEach(function(e){hide(e.closest('article,section,.card,.grp')||e);var g=e.closest('.grp');if(g&&g.previousElementSibling&&g.previousElementSibling.classList.contains('gt'))hide(g.previousElementSibling)})}h();new MutationObserver(h).observe(document.documentElement,{childList:true,subtree:true})})();</script><style id="mm-hide-offline">.offlineTools{display:none!important}</style></body></html>
+</script><script id="mm-hide-backup">(function(){var R=/(нөөц|сэргэ|CSV татах)/i;function hide(e){if(e&&!e.dataset.mmh){e.style.display='none';e.dataset.mmh=1}}function h(){document.querySelectorAll('button,a,[role=button],.rw,li,h2,h3,.gt').forEach(function(e){if(e.dataset.mmh)return;var n=e.querySelector&&e.querySelector('.nm');var t=((n&&n.firstChild?n.firstChild.textContent:e.textContent)||'').trim();if(t.length<40&&R.test(t))hide(e)});document.querySelectorAll('.backupActions,[data-a=export],[data-action=export],[data-bk]').forEach(function(e){hide(e.closest('article,section,.card,.grp')||e);var g=e.closest('.grp');if(g&&g.previousElementSibling&&g.previousElementSibling.classList.contains('gt'))hide(g.previousElementSibling)})}h();new MutationObserver(h).observe(document.documentElement,{childList:true,subtree:true})})();</script><style id="mm-hide-offline">.offlineTools{display:none!important}</style><script id="mm-notif-js">(function(){
+  var W;try{W=window.top.Notification?window.top:window}catch(e){W=window}
+  var N=W.Notification;if(!N)return;
+  var SK='mm-notif';
+  function st(){try{return JSON.parse(localStorage.getItem(SK))||{}}catch(e){return{}}}
+  function put(s){localStorage.setItem(SK,JSON.stringify(s))}
+  function pad(n){return(n<10?'0':'')+n}
+  function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+  function tasks(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('my-personal-planner:')===0){try{var d=JSON.parse(localStorage.getItem(k));(d&&d.tasks||[]).forEach(function(t){out.push(t)})}catch(e){}}}return out}
+  function show(id,title,body){var s=st();s.sent=s.sent||{};if(s.sent[id])return;s.sent[id]=1;put(s);try{new N(title,{body:body,tag:id})}catch(e){}}
+  function tick(){
+    var s=st();if(s.off||N.permission!=='granted')return;
+    var td=today(),now=new Date(),nm=now.getHours()*60+now.getMinutes();
+    var list=tasks().filter(function(t){return t&&t.date===td&&!t.done});
+    if(list.length)show('day-'+td,'Өнөөдрийн төлөвлөгөө ('+list.length+')',list.slice(0,5).map(function(t){return(t.time?t.time+' ':'')+t.title}).join('\n'));
+    list.forEach(function(t){if(!t.time)return;var p=t.time.split(':'),m=+p[0]*60+ +p[1],id=t.id||t.title;
+      if(nm>=m-10&&nm<m)show('pre-'+td+id,'10 минутын дараа: '+t.title,t.time+' цагт эхэлнэ');
+      if(nm>=m&&nm<m+5)show('now-'+td+id,'Одоо эхлэх: '+t.title,t.time+' цагийн ажил')});
+    var sent=s.sent||{};Object.keys(sent).forEach(function(k){if(k.indexOf(td)<0)delete sent[k]});
+  }
+  function ask(){if(N.permission==='default'&&!st().off)N.requestPermission().then(tick);document.removeEventListener('click',ask,true)}
+  document.addEventListener('click',ask,true);
+  tick();setInterval(tick,30000);
+})();
+</script></body></html>
