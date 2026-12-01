@@ -1318,12 +1318,33 @@ html.v3 .mmFold .box{background:#fff;color:#111;border-color:rgba(0,0,0,.1)}
     if (remaining > 0 && t.date) for (var k = 1; k <= months; k++) { var d = addMonths(t.date, k, day); if (!today || d >= today) { next = d; break; } if (k === months) next = d; }
     return { interest: interest, totalInterest: interest * months, total: total, monthly: monthly, remaining: remaining, next: next, end: t.date ? addMonths(t.date, months, day) : null };
   }
-  var api = { plan: plan, addMonths: addMonths };
+  // Allocate received payments to the oldest instalments, retaining unpaid due dates.
+  function calendarReceivables(recv) {
+    var dates = {};
+    (Array.isArray(recv) ? recv : []).forEach(function (r) {
+      if (!r || !/^\d{4}-\d{2}-\d{2}$/.test(r.date || '')) return;
+      var paid = (r.payments || []).reduce(function (a, p) { return a + Math.max(0, Number(p.amount) || 0); }, 0);
+      var p = plan(r, paid), months = Math.min(600, Math.max(1, Math.round(Number(r.months) || 1)));
+      var day = Math.min(31, Math.max(1, Math.round(Number(r.payday) || Number(r.date.slice(8)) || 1)));
+      if (!p.remaining) return;
+      for (var k = 1; k <= months; k++) {
+        var instalment = Math.min(p.monthly, Math.max(0, p.total - p.monthly * (k - 1)));
+        var due = Math.max(0, instalment - paid); paid = Math.max(0, paid - instalment);
+        if (!due) continue;
+        var date = addMonths(r.date, k, day);
+        if (!dates[date]) dates[date] = { amount: 0, names: [] };
+        dates[date].amount += due; dates[date].names.push(String(r.name || 'Авлага'));
+      }
+    });
+    return dates;
+  }
+  var api = { plan: plan, addMonths: addMonths, calendarReceivables: calendarReceivables };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
+  window.__mmLend = api;
 
   var D = document, KEY = 'mm-lend', mode = false, pending = false, editing = null;
   function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || '{}'); return { recv: v.recv || [], terms: v.terms || {} }; } catch (e) { return { recv: [], terms: {} }; } }
-  function save(s) { localStorage.setItem(KEY, JSON.stringify(s)); }
+  function save(s) { localStorage.setItem(KEY, JSON.stringify(s)); window.dispatchEvent(new Event('mm-lend-change')); }
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function money(n) { return Math.round(n || 0).toLocaleString('en-US') + ' ₮'; }
   function today() { var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
@@ -1505,10 +1526,11 @@ html.v3 .mmCalPop{background:#fff;color:#111;border-color:rgba(0,0,0,.1)}
 .panel.calendar.mmNoWork .days button>span{display:none!important}
 .panel.calendar.mmNoWork .days button.worked{background:transparent!important}
 .panel.calendar.mmNoDebt .days button>small.dueCount{display:none!important}
+.panel.calendar .days button .mmCalMk .r{position:static;display:block;width:auto;height:auto;background:transparent;border-radius:0;color:inherit;white-space:nowrap}
 </style><script id="mm-calset-js">/* Dashboard calendar settings: choose what the calendar shows (stored in localStorage mm-calset) */
 (function(){
-  var K='mm-calset',DEF={work:true,debt:true,salary:true,income:false,expense:false,trade:false};
-  var L={work:'Ажилласан өдөр',debt:'Өр төлөх өдөр',salary:'Цалингийн өдөр',income:'Орлого',expense:'Зарлага',trade:'Арилжааны ашиг/алдагдал'};
+  var K='mm-calset',DEF={work:true,debt:true,recv:true,salary:true,income:false,expense:false,trade:false};
+  var L={work:'Ажилласан өдөр',debt:'Өр төлөх өдөр',recv:'Авлага авах өдөр',salary:'Цалингийн өдөр',income:'Орлого',expense:'Зарлага',trade:'Арилжааны ашиг/алдагдал'};
   function cfg(){try{return Object.assign({},DEF,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){return Object.assign({},DEF)}}
   function scan(pre){var o=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(pre)===0){try{o.push(JSON.parse(localStorage.getItem(k)))}catch(e){}}}return o}
   function short(n){var a=Math.abs(n);return(a>=1e6?(a/1e6).toFixed(1).replace('.0','')+'M':a>=1e3?Math.round(a/1e3)+'k':String(Math.round(a)))}
@@ -1516,7 +1538,8 @@ html.v3 .mmCalPop{background:#fff;color:#111;border-color:rgba(0,0,0,.1)}
     scan('minii-mungu-offline-v1:').forEach(function(d){(d&&d.records||[]).forEach(function(r){if(!r||!r.date)return;var a=Number(r.amount)||0;if(r.type==='income')inc[r.date]=(inc[r.date]||0)+a;if(r.type==='expense')exp[r.date]=(exp[r.date]||0)+a})});
     scan('my-trading-journal').forEach(function(d){(d&&d.trades||[]).forEach(function(t){if(t&&t.status==='closed'&&t.date)tr[t.date]=(tr[t.date]||0)+(Number(t.pnl)||0)})});
     var pay=null;try{var s=JSON.parse(localStorage.getItem('mm-salary')||'null');if(s&&s.enabled)pay=Number(s.payday)||25}catch(e){}
-    return{inc:inc,exp:exp,tr:tr,pay:pay}}
+    var recv={};try{var lend=JSON.parse(localStorage.getItem('mm-lend')||'{}');if(window.__mmLend)recv=window.__mmLend.calendarReceivables(lend.recv)}catch(e){}
+    return{inc:inc,exp:exp,tr:tr,pay:pay,recv:recv}}
   var busy=false;
   function paint(){if(busy)return;busy=true;try{
     var c=cfg();document.querySelectorAll('.panel.calendar').forEach(function(p){
@@ -1526,6 +1549,9 @@ html.v3 .mmCalPop{background:#fff;color:#111;border-color:rgba(0,0,0,.1)}
       btns.forEach(function(b){var ds=(b.title||'').slice(0,10);if(!/^\d{4}-\d\d-\d\d$/.test(ds))return;
         var h='';var dim=new Date(+ds.slice(0,4),+ds.slice(5,7),0).getDate();
         if(c.salary&&d.pay&&+ds.slice(8)===Math.min(d.pay,dim))h+='<span class="p">₮</span>';
+        var title=(b.title||'').split('\nАвлага:')[0];
+        if(c.recv&&d.recv[ds]){h+='<span class="r">↙'+short(d.recv[ds].amount)+'</span>';title+='\nАвлага: '+d.recv[ds].names.join(', ')+' — '+d.recv[ds].amount.toLocaleString('en-US')+' ₮'}
+        if(b.title!==title)b.title=title;
         if(c.income&&d.inc[ds])h+='<span class="i">+'+short(d.inc[ds])+'</span>';
         if(c.expense&&d.exp[ds])h+='<span class="e">−'+short(d.exp[ds])+'</span>';
         if(c.trade&&d.tr[ds])h+='<span class="t '+(d.tr[ds]>=0?'i':'e')+'">'+(d.tr[ds]>=0?'▲':'▼')+short(d.tr[ds])+'</span>';
@@ -1540,6 +1566,7 @@ html.v3 .mmCalPop{background:#fff;color:#111;border-color:rgba(0,0,0,.1)}
   document.addEventListener('click',function(){document.querySelectorAll('.mmCalPop').forEach(function(o){o.remove()})});
   paint();new MutationObserver(function(){paint()}).observe(document.documentElement,{childList:true,subtree:true});
   window.addEventListener('storage',paint);
+  window.addEventListener('mm-lend-change',paint);
 })();
 </script><style id="mm-dash-polish">
 .v_overview{row-gap:18px!important;column-gap:18px!important;padding-top:8px!important}

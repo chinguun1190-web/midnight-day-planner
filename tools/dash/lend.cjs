@@ -16,12 +16,33 @@
     if (remaining > 0 && t.date) for (var k = 1; k <= months; k++) { var d = addMonths(t.date, k, day); if (!today || d >= today) { next = d; break; } if (k === months) next = d; }
     return { interest: interest, totalInterest: interest * months, total: total, monthly: monthly, remaining: remaining, next: next, end: t.date ? addMonths(t.date, months, day) : null };
   }
-  var api = { plan: plan, addMonths: addMonths };
+  // Allocate received payments to the oldest instalments, retaining unpaid due dates.
+  function calendarReceivables(recv) {
+    var dates = {};
+    (Array.isArray(recv) ? recv : []).forEach(function (r) {
+      if (!r || !/^\d{4}-\d{2}-\d{2}$/.test(r.date || '')) return;
+      var paid = (r.payments || []).reduce(function (a, p) { return a + Math.max(0, Number(p.amount) || 0); }, 0);
+      var p = plan(r, paid), months = Math.min(600, Math.max(1, Math.round(Number(r.months) || 1)));
+      var day = Math.min(31, Math.max(1, Math.round(Number(r.payday) || Number(r.date.slice(8)) || 1)));
+      if (!p.remaining) return;
+      for (var k = 1; k <= months; k++) {
+        var instalment = Math.min(p.monthly, Math.max(0, p.total - p.monthly * (k - 1)));
+        var due = Math.max(0, instalment - paid); paid = Math.max(0, paid - instalment);
+        if (!due) continue;
+        var date = addMonths(r.date, k, day);
+        if (!dates[date]) dates[date] = { amount: 0, names: [] };
+        dates[date].amount += due; dates[date].names.push(String(r.name || 'Авлага'));
+      }
+    });
+    return dates;
+  }
+  var api = { plan: plan, addMonths: addMonths, calendarReceivables: calendarReceivables };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
+  window.__mmLend = api;
 
   var D = document, KEY = 'mm-lend', mode = false, pending = false, editing = null;
   function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || '{}'); return { recv: v.recv || [], terms: v.terms || {} }; } catch (e) { return { recv: [], terms: {} }; } }
-  function save(s) { localStorage.setItem(KEY, JSON.stringify(s)); }
+  function save(s) { localStorage.setItem(KEY, JSON.stringify(s)); window.dispatchEvent(new Event('mm-lend-change')); }
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function money(n) { return Math.round(n || 0).toLocaleString('en-US') + ' ₮'; }
   function today() { var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }

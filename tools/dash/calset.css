@@ -10,3 +10,4 @@ html.v3 .mmCalPop{background:#fff;color:#111;border-color:rgba(0,0,0,.1)}
 .panel.calendar.mmNoWork .days button>span{display:none!important}
 .panel.calendar.mmNoWork .days button.worked{background:transparent!important}
 .panel.calendar.mmNoDebt .days button>small.dueCount{display:none!important}
+.panel.calendar .days button .mmCalMk .r{position:static;display:block;width:auto;height:auto;background:transparent;border-radius:0;color:inherit;white-space:nowrap}
