@@ -65,8 +65,8 @@ aside nav{scrollbar-width:none}aside nav::-webkit-scrollbar{display:none}
 html.mm-rm *{animation:none!important;transition:none!important}
 html.mm-fs-s body{zoom:.92}html.mm-fs-l body{zoom:1.1}
 @media(min-width:901px){html.mm-ah{--mm-rail:74px;--mm-open:245px}
-html.mm-ah aside{width:var(--mm-rail)!important;padding:16px 12px!important;overflow-x:hidden;transition:width .34s cubic-bezier(.2,.8,.2,1),padding .34s cubic-bezier(.2,.8,.2,1),box-shadow .34s;z-index:9000!important}
-html.mm-ah main{margin-left:var(--mm-rail)!important;padding-left:26px!important;transition:margin-left .34s cubic-bezier(.2,.8,.2,1)}
+html.mm-ah aside{width:var(--mm-rail)!important;padding:16px 12px!important;overflow-x:hidden;transition:width .16s cubic-bezier(.2,.8,.2,1),padding .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s;z-index:9000!important}
+html.mm-ah main{margin-left:var(--mm-rail)!important;padding-left:26px!important;transition:margin-left .16s cubic-bezier(.2,.8,.2,1)}
 html.mm-ah aside nav button,html.mm-ah #mmSetBtn,html.mm-ah aside .setting{white-space:nowrap}
 html.mm-ah aside .setting{margin-top:auto}
 html.mm-ah.mm-ah-open aside{width:var(--mm-open)!important;padding:18px 14px!important;box-shadow:26px 0 70px rgba(0,0,0,.32)}

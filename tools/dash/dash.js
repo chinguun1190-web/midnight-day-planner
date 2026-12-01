@@ -60,9 +60,9 @@ MQ.addEventListener&&MQ.addEventListener('change',function(){MOB=MQ.matches;K=MO
 window.__mmDash={open:open,get:function(){return C}};
 apply();ensure();setInterval(ensure,700);
 var ahT;function ahOpen(){clearTimeout(ahT);D.documentElement.classList.add('mm-ah-open')}
-function ahClose(d){var h=D.documentElement;clearTimeout(ahT);ahT=setTimeout(function(){h.classList.remove('mm-ah-open')},d||220)}
+function ahClose(d){var h=D.documentElement;clearTimeout(ahT);ahT=setTimeout(function(){h.classList.remove('mm-ah-open')},d||0)}
 D.addEventListener('mousemove',function(ev){var h=D.documentElement;if(!h.classList.contains('mm-ah'))return;var a=D.querySelector('aside');if(!a)return;if(ev.clientX<=a.getBoundingClientRect().width+8)ahOpen();else if(h.classList.contains('mm-ah-open'))ahClose()});
-D.addEventListener('mouseleave',function(){if(D.documentElement.classList.contains('mm-ah'))ahClose(120)});
+D.addEventListener('mouseleave',function(){if(D.documentElement.classList.contains('mm-ah'))ahClose(0)});
 D.addEventListener('focusin',function(ev){var t=ev.target;if(D.documentElement.classList.contains('mm-ah')&&t&&t.closest&&t.closest('aside'))ahOpen()});
 D.addEventListener('focusout',function(ev){var t=ev.target;if(D.documentElement.classList.contains('mm-ah')&&t&&t.closest&&t.closest('aside'))ahClose(400)});
 D.addEventListener('change',function(ev){var t=ev.target;if(t.matches&&t.matches('#mmSheet [data-bgf]')&&t.files[0]){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,1920/Math.max(im.width,im.height)),c=D.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{localStorage.setItem('mm-bg',c.toDataURL('image/jpeg',.82))}catch(e){alert('Зураг хэт том байна')}apply();draw()};im.src=r.result};r.readAsDataURL(t.files[0])}});

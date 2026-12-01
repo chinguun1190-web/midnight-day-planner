@@ -705,8 +705,8 @@ aside nav{scrollbar-width:none}aside nav::-webkit-scrollbar{display:none}
 html.mm-rm *{animation:none!important;transition:none!important}
 html.mm-fs-s body{zoom:.92}html.mm-fs-l body{zoom:1.1}
 @media(min-width:901px){html.mm-ah{--mm-rail:74px;--mm-open:245px}
-html.mm-ah aside{width:var(--mm-rail)!important;padding:16px 12px!important;overflow-x:hidden;transition:width .34s cubic-bezier(.2,.8,.2,1),padding .34s cubic-bezier(.2,.8,.2,1),box-shadow .34s;z-index:9000!important}
-html.mm-ah main{margin-left:var(--mm-rail)!important;padding-left:26px!important;transition:margin-left .34s cubic-bezier(.2,.8,.2,1)}
+html.mm-ah aside{width:var(--mm-rail)!important;padding:16px 12px!important;overflow-x:hidden;transition:width .16s cubic-bezier(.2,.8,.2,1),padding .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s;z-index:9000!important}
+html.mm-ah main{margin-left:var(--mm-rail)!important;padding-left:26px!important;transition:margin-left .16s cubic-bezier(.2,.8,.2,1)}
 html.mm-ah aside nav button,html.mm-ah #mmSetBtn,html.mm-ah aside .setting{white-space:nowrap}
 html.mm-ah aside .setting{margin-top:auto}
 html.mm-ah.mm-ah-open aside{width:var(--mm-open)!important;padding:18px 14px!important;box-shadow:26px 0 70px rgba(0,0,0,.32)}
@@ -811,9 +811,9 @@ MQ.addEventListener&&MQ.addEventListener('change',function(){MOB=MQ.matches;K=MO
 window.__mmDash={open:open,get:function(){return C}};
 apply();ensure();setInterval(ensure,700);
 var ahT;function ahOpen(){clearTimeout(ahT);D.documentElement.classList.add('mm-ah-open')}
-function ahClose(d){var h=D.documentElement;clearTimeout(ahT);ahT=setTimeout(function(){h.classList.remove('mm-ah-open')},d||220)}
+function ahClose(d){var h=D.documentElement;clearTimeout(ahT);ahT=setTimeout(function(){h.classList.remove('mm-ah-open')},d||0)}
 D.addEventListener('mousemove',function(ev){var h=D.documentElement;if(!h.classList.contains('mm-ah'))return;var a=D.querySelector('aside');if(!a)return;if(ev.clientX<=a.getBoundingClientRect().width+8)ahOpen();else if(h.classList.contains('mm-ah-open'))ahClose()});
-D.addEventListener('mouseleave',function(){if(D.documentElement.classList.contains('mm-ah'))ahClose(120)});
+D.addEventListener('mouseleave',function(){if(D.documentElement.classList.contains('mm-ah'))ahClose(0)});
 D.addEventListener('focusin',function(ev){var t=ev.target;if(D.documentElement.classList.contains('mm-ah')&&t&&t.closest&&t.closest('aside'))ahOpen()});
 D.addEventListener('focusout',function(ev){var t=ev.target;if(D.documentElement.classList.contains('mm-ah')&&t&&t.closest&&t.closest('aside'))ahClose(400)});
 D.addEventListener('change',function(ev){var t=ev.target;if(t.matches&&t.matches('#mmSheet [data-bgf]')&&t.files[0]){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,1920/Math.max(im.width,im.height)),c=D.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{localStorage.setItem('mm-bg',c.toDataURL('image/jpeg',.82))}catch(e){alert('Зураг хэт том байна')}apply();draw()};im.src=r.result};r.readAsDataURL(t.files[0])}});
