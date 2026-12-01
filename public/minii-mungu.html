@@ -1541,4 +1541,18 @@ html.v3 .mmCalPop{background:#fff;color:#111;border-color:rgba(0,0,0,.1)}
   paint();new MutationObserver(function(){paint()}).observe(document.documentElement,{childList:true,subtree:true});
   window.addEventListener('storage',paint);
 })();
-</script></body></html>
+</script><style id="mm-dash-polish">
+.v_overview{row-gap:18px!important;column-gap:18px!important;padding-top:8px!important}
+.v_overview>.welcome{margin:0!important;height:auto!important;padding:6px 0 2px!important}
+.v_overview>.welcome h1,.v_overview>.welcome h2{font-size:26px!important;letter-spacing:-.02em;line-height:1.2!important;margin:0!important}
+.v_overview .stats>*,.v_overview .extSummary>*,.v_overview .middle>*,.v_overview>.incomeChart{border-radius:20px!important}
+.v_overview .stats>*,.v_overview .extSummary>*{min-height:0!important;transition:transform .2s ease,box-shadow .2s ease}
+.v_overview .stats>*:hover,.v_overview .extSummary>*:hover{transform:translateY(-2px)}
+.v_overview .panel.calendar .panelTitle{align-items:center!important;gap:10px}
+.v_overview .panel.calendar .panelTitle>div:first-child{flex:1;min-width:0}
+.v_overview .panel.calendar .days button{border-radius:10px!important}
+.v_overview>.quick{flex-wrap:wrap!important;gap:10px!important;align-items:center}
+.v_overview>.quick button{border-radius:12px!important;transition:transform .15s ease}
+.v_overview>.quick button:hover{transform:translateY(-1px)}
+@media(max-width:760px){.v_overview>.welcome h1,.v_overview>.welcome h2{font-size:21px!important}}
+</style></body></html>

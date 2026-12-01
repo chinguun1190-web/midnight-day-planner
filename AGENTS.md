@@ -44,3 +44,4 @@ use the editor.
 - Daily-plan browser notifications live in `tools/dash/notif.js` (inlined as `mm-notif-js`, keep in sync); reads planner tasks from `my-personal-planner:*` localStorage, sent-state in `mm-notif` — no compiled-bundle edits.
 - Installable app is manifest-only (`public/manifest.webmanifest`, icon PNGs, head tags in `__root.tsx`); no service worker so previews never cache stale HTML.
 - Dashboard calendar settings live in `tools/dash/calset.{css,js}` (inlined as `mm-calset-css`/`mm-calset-js`, keep in sync); choices in localStorage `mm-calset`, markers overlaid on compiled `.panel.calendar` day buttons.
+- Dashboard visual polish is the `mm-dash-polish` style block before `</body>` (spacing, radii, hover only); never set `order` there — the dashboard builder owns widget order.
