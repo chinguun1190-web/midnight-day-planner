@@ -123,7 +123,7 @@ html.v3 body .pf .card{padding:18px!important;margin-bottom:14px!important}
 html.v3 body .pf h2{font-size:20px!important;color:#171717!important}
 html.v3 body .pf h3{margin-bottom:12px!important;color:#171717!important}
 html.v3 body .pf .head{gap:16px!important}
-html.v3 body .pf .head .ph{width:76px!important;height:76px!important;min-width:76px!important;background:#171717!important;border:3px solid #fff!important;box-shadow:0 0 0 1px #d4d4d4!important;color:#fff!important}
+html.v3 body .pf .head .ph{width:76px!important;height:76px!important;min-width:76px!important;background-color:#171717!important;background-size:cover!important;background-position:center!important;border:3px solid #fff!important;box-shadow:0 0 0 1px #d4d4d4!important;color:#fff!important}
 html.v3 body .pf .head .ph *{color:#fff!important}
 html.v3 body .pf .head .ph [class^=mi-]{width:32px!important;height:32px!important}
 html.v3 body .pf select{background:#fff!important;color:#171717!important;border-color:#d4d4d4!important}
