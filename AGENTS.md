@@ -49,3 +49,4 @@ use the editor.
 - Desktop dashboard presets are versioned in the builder's stored layout and migrated once, retaining appearance preferences; mobile layouts remain independent so later user rearrangements survive reloads.
 - V3 dark mode uses `mm-mode` independently of layout; `tools/dash/build-dark.py` generates token-based overrides and syncs the HTML plus embedded documents from the v3 sources, keeping both color modes consistent.
 - Floating rounded sidebar frame lives in `tools/dash/rail.css` (inlined as `mm-rail-frame` before `</body>`, keep in sync); desktop only.
+- Never add scripts that remove or reset user localStorage/IndexedDB data on load — users' records live only in the browser, so any such wipe deletes them on every update.
