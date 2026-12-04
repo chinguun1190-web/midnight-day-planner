@@ -1900,11 +1900,11 @@ html.mm-dark body aside,html.v3.mm-dark body aside{border-color:rgba(0,0,0,.08)!
 }
 </style><style id="mm-couple-soon">aside nav button[data-nav="couple"]{opacity:.5;cursor:default!important}aside nav button[data-nav="couple"]::after{content:"Тун удахгүй";margin-left:auto;font-size:9px;font-weight:700;letter-spacing:.3px;padding:3px 7px;border-radius:999px;border:1px solid currentColor;opacity:.8;white-space:nowrap}html.mm-ah:not(.mm-open) aside nav button[data-nav="couple"]::after{display:none}[data-c="go"]{display:none!important}</style><script id="mm-couple-soon-js">document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('aside nav button[data-nav="couple"],[data-c="go"]');if(b){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()}},true);</script><style id="mm-login-v3">
 html.v3 body #authGate{
- --login-image:url("/__l5e/assets-v1/5eda74c5-a8fa-43ec-988a-de847996eb67/login-mountain.jpg");--login-backdrop:oklch(.46 .015 155);--login-glass:oklch(1 0 0 / .76);--login-ink:oklch(.18 0 0);--login-muted:oklch(.48 0 0);--login-line:oklch(.7 0 0 / .65);--login-edge:oklch(1 0 0 / .64);--login-secondary:oklch(1 0 0 / .38);--login-white:oklch(.99 0 0);--login-shadow:oklch(0 0 0 / .3);
+ --login-image:url("/__l5e/assets-v1/5eda74c5-a8fa-43ec-988a-de847996eb67/login-mountain.jpg");--login-backdrop:oklch(.46 .015 155);--login-glass:linear-gradient(180deg,oklch(1 0 0 / .38),oklch(1 0 0 / .5) 55%,oklch(1 0 0 / .62));--login-ink:oklch(.18 0 0);--login-muted:oklch(.28 0 0);--login-line:oklch(.7 0 0 / .65);--login-edge:oklch(1 0 0 / .64);--login-secondary:oklch(1 0 0 / .38);--login-white:oklch(.99 0 0);--login-shadow:oklch(0 0 0 / .3);
  background:var(--login-image) center/cover no-repeat var(--login-backdrop)!important;color-scheme:light;
 }
 html.v3 body #authGate .gc,html.v3.mm-dark body #authGate .gc{
- width:min(420px,100%)!important;background:var(--login-glass)!important;color:var(--login-ink)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--login-edge)!important;border-radius:18px!important;box-shadow:0 24px 60px -18px var(--login-shadow)!important;padding:30px 26px 24px!important;
+ width:min(420px,100%)!important;background:var(--login-glass)!important;color:var(--login-ink)!important;backdrop-filter:blur(30px) saturate(1.4);-webkit-backdrop-filter:blur(30px) saturate(1.4);border:1px solid var(--login-edge)!important;border-radius:18px!important;box-shadow:0 24px 60px -18px var(--login-shadow),inset 0 1px 0 oklch(1 0 0 / .55)!important;padding:30px 26px 24px!important;
 }
 html.v3 body #authGate .gc .gw{width:210px!important;margin:0 auto 14px!important}
 html.v3 body #authGate .gc text,html.v3.mm-dark body #authGate .gc text{fill:var(--login-ink)!important;letter-spacing:0!important}
@@ -1917,7 +1917,13 @@ html.v3 body #authGate .gc .btn:not(.pri),html.v3.mm-dark body #authGate .gc .bt
 html.v3 body #authGate .gc .btn:hover{opacity:.85}
 html.v3 body #authGate .gc .btn:focus-visible{outline:2px solid var(--login-ink);outline-offset:4px}
 html.v3 body #authGate .garr{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px}
-html.v3 body #authGate .gc small,html.v3.mm-dark body #authGate .gc small{display:block;margin-top:18px!important;color:var(--login-muted)!important}
+html.v3 body #authGate .gc small,html.v3.mm-dark body #authGate .gc small{display:block;margin-top:18px!important;color:var(--login-muted)!important;font-weight:500!important;font-size:13px!important}
+html.v3.mm-dark body #authGate .gc{background:var(--d-card)!important;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid var(--d-line2)!important;box-shadow:0 24px 70px -28px var(--mm-shadow)!important}
+html.v3.mm-dark body #authGate .gc .gsub{color:var(--d-sub)!important}
+html.v3.mm-dark body #authGate .gc small{color:var(--d-muted)!important}
+html.v3.mm-dark body #authGate .gc text{fill:var(--d-text)!important}
+html.v3.mm-dark body #authGate .gc .btn.pri{background:var(--d-text)!important;color:var(--d-card)!important;border-color:var(--d-text)!important}
+html.v3.mm-dark body #authGate .gc .btn:not(.pri){background:transparent!important;border:1px solid var(--d-line2)!important;color:var(--d-text)!important}
 @media(max-width:480px){html.v3 body #authGate .gc{padding:26px 20px 22px!important}html.v3 body #authGate .gc .gsub{font-size:12px!important;gap:8px}}
 </style>
 </body></html>

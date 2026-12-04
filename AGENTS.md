@@ -51,4 +51,4 @@ use the editor.
 - Floating rounded sidebar frame lives in `tools/dash/rail.css` (inlined as `mm-rail-frame` before `</body>`, keep in sync); desktop only.
 - Never add scripts that remove or reset user localStorage/IndexedDB data on load — users' records live only in the browser, so any such wipe deletes them on every update.
 
-- Keep the v3 welcome screen override in `mm-login-v3`, using the tracked mountain asset pointer and scoped login tokens; preserve the existing auth button handlers and browser data.
+- Keep the v3 welcome screen override in `mm-login-v3`, using the tracked mountain asset pointer and scoped login tokens; preserve the existing auth button handlers and browser data. The light v3 gate card is translucent frosted glass over the photo; the dark gate card stays solid (`--d-card`, no backdrop blur) because it has no photo behind it.
