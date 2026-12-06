@@ -29,6 +29,13 @@
       "when": 1796092103351,
       "tag": "0003_tighten_membership_write_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796528590546,
+      "tag": "0004_create_ai_chat_threads",
+      "breakpoints": true
     }
   ]
 }
