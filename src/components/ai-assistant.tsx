@@ -17,6 +17,16 @@ type Thread = Awaited<ReturnType<typeof listAiThreads>>[number];
 type ContextReader = () => Promise<unknown>;
 const textOf = (m: UIMessage) => m.parts.filter((p) => p.type === "text").map((p) => p.text).join("");
 const userMessage = (id: string, text: string): UIMessage => ({ id, role: "user", parts: [{ type: "text", text }] });
+type StoredMessage = Awaited<ReturnType<typeof getAiThread>>["messages"][number];
+function storedToUi(message: StoredMessage): UIMessage {
+  if (message.role !== "user" && message.role !== "assistant") throw new Error("Чатын мессежийн төрөл буруу байна.");
+  const parts = Array.isArray(message.parts) ? message.parts.flatMap((part) => {
+    if (!part || typeof part !== "object" || Array.isArray(part)) return [];
+    const record = part as Record<string, unknown>;
+    return record["type"] === "text" && typeof record["text"] === "string" ? [{ type: "text" as const, text: record["text"] }] : [];
+  }) : [];
+  return { id: message.id, role: message.role, parts };
+}
 
 function ChatWindow({ threadId, onChanged, readContext }: { threadId: string; onChanged: () => void; readContext: ContextReader }) {
   const loadThread = useServerFn(getAiThread);
@@ -34,7 +44,7 @@ function ChatWindow({ threadId, onChanged, readContext }: { threadId: string; on
     setLoading(true); setError(""); setMessages([]); setStatus("ready");
     loadThread({ data: { threadId } }).then((result) => {
       if (!active) return;
-      setMessages(result.messages as UIMessage[]); setLoading(false); focus();
+      setMessages(result.messages.map(storedToUi)); setLoading(false); focus();
     }).catch(() => { if (active) { setError("Энэ чатыг нээж чадсангүй. Бүртгэл эсвэл холбоосоо шалгана уу."); setLoading(false); } });
     return () => { active = false; abort.current?.abort(); };
   }, [threadId, loadThread, focus]);
@@ -61,7 +71,7 @@ function ChatWindow({ threadId, onChanged, readContext }: { threadId: string; on
         throw new Error(body?.error || "AI туслах одоогоор хариу өгч чадсангүй.");
       }
       const reader = response.body.getReader(), decoder = new TextDecoder();
-      let buffer = "", assistantId = "";
+      let buffer = "", assistantId = "", completed = false;
       const append = (delta: string) => {
         if (!assistantId) { assistantId = `streaming-${clientId}`; setMessages((old) => [...old, { id: assistantId, role: "assistant", parts: [{ type: "text", text: delta }] }]); }
         else setMessages((old) => old.map((m) => m.id === assistantId ? { ...m, parts: [{ type: "text", text: textOf(m) + delta }] } : m));
@@ -74,11 +84,12 @@ function ChatWindow({ threadId, onChanged, readContext }: { threadId: string; on
           if (!line.trim()) continue;
           const event = JSON.parse(line) as { type: string; delta?: string; messageId?: string; error?: string };
           if (event.type === "text-delta" && event.delta) { setStatus("streaming"); append(event.delta); }
-          if (event.type === "done" && event.messageId) { setMessages((old) => old.map((m) => m.id === assistantId ? { ...m, id: event.messageId! } : m)); setStatus("ready"); onChanged(); }
+          if (event.type === "done" && event.messageId) { completed = true; setMessages((old) => old.map((m) => m.id === assistantId ? { ...m, id: event.messageId! } : m)); setStatus("ready"); onChanged(); }
           if (event.type === "error") throw new Error(event.error || "Хариулт үүсгэхэд алдаа гарлаа.");
         }
       }
-      setStatus((old) => old === "streaming" ? "ready" : old); onChanged();
+      if (!completed) throw new Error("AI хариулт бүрэн дууссангүй. Дахин оролдоно уу.");
+      setStatus("ready"); onChanged();
     } catch (e) {
       if (controller.signal.aborted) { setStatus("ready"); setError("Хариултыг зогсоолоо. Бүрэн бус хариу хадгалагдахгүй."); }
       else { setStatus("error"); setError(e instanceof Error ? e.message : "Алдаа гарлаа. Дахин оролдоно уу."); }

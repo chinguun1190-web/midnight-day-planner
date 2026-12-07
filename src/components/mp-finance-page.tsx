@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { useServerFn } from "@tanstack/react-start";
 import { getMembership, listMembers, updateMembership } from "@/lib/membership.functions";
+import { syncMt5 } from "@/lib/mt5.functions";
 import { AiAssistant } from "@/components/ai-assistant";
 
 type Res = { error?: string; confirm?: boolean };
@@ -18,6 +19,9 @@ declare global {
       get: () => Promise<Membership>;
       list: (data: { search: string; page: number }) => ReturnType<typeof listMembers>;
       update: (data: { userId: string; plan: "free" | "pro"; trialEndsAt: string; expiresAt: string | null }) => ReturnType<typeof updateMembership>;
+    };
+    __mmMt5?: {
+      sync: (data: { accountId: string; token: string; region: string; startTime?: string }) => ReturnType<typeof syncMt5>;
     };
     __mmAuth?: {
       signIn: (e: string, p: string) => Promise<Res>;
@@ -47,6 +51,17 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
   const getPlan = useServerFn(getMembership);
   const getMembers = useServerFn(listMembers);
   const saveMembership = useServerFn(updateMembership);
+  const runMt5Sync = useServerFn(syncMt5);
+
+  useEffect(() => {
+    window.__mmMt5 = {
+      sync: (data) => runMt5Sync({ data: {
+        accountId: String(data.accountId), token: String(data.token), region: String(data.region),
+        ...(data.startTime ? { startTime: String(data.startTime) } : {}),
+      } }),
+    };
+    return () => { delete window.__mmMt5; };
+  }, [runMt5Sync]);
 
   useEffect(() => {
     window.__mmMembership = {
@@ -103,6 +118,6 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
     {email && membership !== null && <div className="pointer-events-none fixed bottom-3 right-3 rounded-full border border-border bg-card/90 px-3 py-1.5 text-muted-foreground text-xs backdrop-blur">
       {membership.status === "active" ? "Pro" : membership.status === "trial" ? "Үнэгүй эрх" : "Free"}{membership.daysLeft > 0 ? `: ${membership.daysLeft} хоног` : ""}
     </div>}
-    {email && <AiAssistant threadId={threadId} readContext={readContext} />}
+    {email && <AiAssistant {...(threadId ? { threadId } : {})} readContext={readContext} />}
   </div>;
 }
