@@ -14,5 +14,6 @@
 - [ ] Facebook/Instagram login — not supported by Lovable Cloud
 - [x] Left-menu "Тохиргоо": dashboard layout, theme, text size, other settings
 - [x] Refined MPFinance logo (monochrome) installed in the sidebar tile + favicon
-- [ ] AI finance assistant with the uploaded character, user-scoped finance context, streaming answers, dedicated thread URLs and database-persisted conversations
-- [ ] MT5 automatic synchronization into the trading journal through the user's MetaApi account, including an in-app setup guide because the user has no MetaApi account yet
+- [x] AI finance assistant with the uploaded character, user-scoped finance context, streaming answers, dedicated thread URLs and database-persisted conversations
+- [x] MT5 automatic-sync engine, duplicate-safe journal merge and in-app MetaApi setup guide
+- [ ] Verify live MT5 synchronization — blocked until the user creates a MetaApi account and links an MT5 account

@@ -1888,355 +1888,7 @@ html.v3.mm-dark body aside .brandIcon.brandIcon.brandIcon{background-image:url("
 var D=document,H=D.documentElement;
 function sync(){var dark=false;try{dark=localStorage.getItem('mm-mode')==='dark'}catch(e){}H.classList.toggle('mm-dark',dark);D.querySelectorAll('iframe').forEach(function(f){try{var h=f.contentDocument.documentElement;h.classList.toggle('mm-dark',dark);h.classList.toggle('v3',H.classList.contains('v3'))}catch(e){}})}
 var css="html.v3.mm-dark{--d-bg:oklch(.16 0 0);--d-card:oklch(.205 0 0);--d-card2:oklch(.23 0 0);--d-tile:oklch(.27 0 0);--d-line:oklch(.30 0 0);--d-line2:oklch(.38 0 0);--d-btn:var(--d-tile);--d-btnh:oklch(.33 0 0);--d-text:oklch(.96 0 0);--d-sub:oklch(.79 0 0);--d-muted:oklch(.68 0 0);--d-faint:oklch(.58 0 0);--d-track:var(--d-line);--d-fill:var(--d-text);--d-red:var(--d-sub);--d-amber:var(--d-muted);--mm-shadow:oklch(0 0 0 / .24);--mm-side:oklch(.99 0 0);--mm-side-text:oklch(.20 0 0);--mm-side-muted:oklch(.45 0 0);--mm-side-hover:oklch(.93 0 0);--mm-side-line:oklch(.88 0 0);color-scheme:dark}\n/* MPFinance v3 for the embedded planner and trading documents. */\n\nhtml.v3.mm-dark body{background:var(--d-bg)!important;color:var(--d-text)!important;font-family:var(--d-font)!important;font-size:13px;letter-spacing:0}\nhtml.v3.mm-dark body *{scrollbar-color:var(--d-line2) transparent}\nhtml.v3.mm-dark body ::selection{background:var(--d-line2)!important;color:var(--d-text)!important}\nhtml.v3.mm-dark body .shell,html.v3.mm-dark body main,html.v3.mm-dark body .content{background:transparent!important}\nhtml.v3.mm-dark body button,html.v3.mm-dark body a,html.v3.mm-dark body input,html.v3.mm-dark body select,html.v3.mm-dark body textarea{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,opacity .18s ease}\nhtml.v3.mm-dark body aside{background:var(--d-card)!important;border-color:var(--d-line)!important;color:var(--d-text)!important;box-shadow:none!important}\nhtml.v3.mm-dark.emb body aside{padding:10px 24px!important;border-bottom:1px solid var(--d-line)!important}\nhtml.v3.mm-dark body nav button{color:var(--d-sub)!important;border:1px solid transparent!important;border-radius:9px!important;font-weight:500!important}\nhtml.v3.mm-dark body nav button:hover{background:var(--d-tile)!important;color:var(--d-text)!important}\nhtml.v3.mm-dark body nav button.active{background:var(--d-text)!important;border-color:var(--d-text)!important;color:var(--d-card)!important;box-shadow:none!important}\nhtml.v3.mm-dark body .navIcon,html.v3.mm-dark body nav button.active .navIcon{color:inherit!important}\nhtml.v3.mm-dark body header{background:var(--d-card)!important;border-color:var(--d-line)!important}\nhtml.v3.mm-dark body .content{padding:22px 24px!important;max-width:1440px!important}\nhtml.v3.mm-dark body .titleRow{margin-bottom:20px!important}\nhtml.v3.mm-dark body h1{font-size:26px!important;line-height:1.18!important;font-weight:650!important;letter-spacing:0;color:var(--d-text)!important}\nhtml.v3.mm-dark body .eyebrow{margin-bottom:8px!important;color:var(--d-muted)!important;font-size:10px!important;font-weight:600!important}\nhtml.v3.mm-dark body .titleRow p{color:var(--d-muted)!important;font-size:12px!important}\nhtml.v3.mm-dark body .stat,html.v3.mm-dark body .panel,html.v3.mm-dark body .card,html.v3.mm-dark body .card.featured,html.v3.mm-dark body .focusBox,html.v3.mm-dark body .notice,html.v3.mm-dark body .backupPanel{background:var(--d-card)!important;background-image:none!important;border:1px solid var(--d-line)!important;border-radius:14px!important;box-shadow:0 1px 2px var(--mm-shadow),0 6px 18px -14px var(--mm-shadow)!important;color:var(--d-text)!important}\nhtml.v3.mm-dark body .stat{padding:16px!important;min-height:0!important}\nhtml.v3.mm-dark body .statLabel{min-height:18px!important;padding-right:40px!important;color:var(--d-sub)!important;font-size:12px!important;font-weight:500!important}\nhtml.v3.mm-dark body .statLabel>span{top:16px!important;right:16px!important;width:34px!important;height:34px!important;background:var(--d-bg)!important;border:1px solid var(--d-line)!important;border-radius:9px!important;color:var(--d-sub)!important}\nhtml.v3.mm-dark body .stat h2{margin:10px 0 5px!important;color:var(--d-text)!important;font-size:26px!important;line-height:1.12!important;font-weight:650!important;letter-spacing:0}\nhtml.v3.mm-dark body .stat h2 small,html.v3.mm-dark body .statSub,html.v3.mm-dark body .statFoot{color:var(--d-muted)!important}\nhtml.v3.mm-dark body .statFoot{margin-top:12px!important;padding-top:10px!important;border-color:var(--d-line)!important}\nhtml.v3.mm-dark body .panelTitle{padding:16px 18px!important}\nhtml.v3.mm-dark body .panelTitle h3,html.v3.mm-dark body h3,html.v3.mm-dark body h4{color:var(--d-text)!important;font-weight:650!important}\nhtml.v3.mm-dark body .panelTitle p,html.v3.mm-dark body .smallMuted,html.v3.mm-dark body .footnote,html.v3.mm-dark body .todayOnly,html.v3.mm-dark body .progressText{color:var(--d-muted)!important}\nhtml.v3.mm-dark body .primary{padding:9px 13px!important;background:var(--d-text)!important;border:1px solid var(--d-text)!important;color:var(--d-card)!important;border-radius:9px!important;box-shadow:none!important;font-weight:600!important}\nhtml.v3.mm-dark body .primary:hover{background:var(--d-sub)!important;border-color:var(--d-sub)!important}\nhtml.v3.mm-dark body .quiet,html.v3.mm-dark body .dateGroup button,html.v3.mm-dark body .viewLink,html.v3.mm-dark body .iconButton{background:var(--d-card)!important;border:1px solid var(--d-line2)!important;color:var(--d-sub)!important;border-radius:9px!important;box-shadow:none!important}\nhtml.v3.mm-dark body .viewLink,html.v3.mm-dark body .iconButton{background:transparent!important;border-color:transparent!important}\nhtml.v3.mm-dark body .quiet:hover,html.v3.mm-dark body .dateGroup button:hover,html.v3.mm-dark body .iconButton:hover,html.v3.mm-dark body .viewLink:hover{background:var(--d-tile)!important;color:var(--d-text)!important}\nhtml.v3.mm-dark body input,html.v3.mm-dark body select,html.v3.mm-dark body textarea{min-height:38px!important;padding:9px 11px!important;background:var(--d-card)!important;border:1px solid var(--d-line2)!important;color:var(--d-text)!important;border-radius:9px!important;color-scheme:dark!important;box-shadow:none!important}\nhtml.v3.mm-dark body input::placeholder,html.v3.mm-dark body textarea::placeholder{color:var(--d-muted)!important}\nhtml.v3.mm-dark body input:focus,html.v3.mm-dark body select:focus,html.v3.mm-dark body textarea:focus{border-color:var(--d-muted)!important;outline:none!important;box-shadow:0 0 0 3px #17171712!important}\nhtml.v3.mm-dark body input[type=checkbox],html.v3.mm-dark body input[type=radio]{accent-color:var(--d-text)!important}\nhtml.v3.mm-dark body .tabs button{background:transparent!important;color:var(--d-muted)!important;border:1px solid transparent!important;border-radius:8px!important}\nhtml.v3.mm-dark body .tabs button.active,html.v3.mm-dark body .tabs button.on{background:var(--d-text)!important;border-color:var(--d-text)!important;color:var(--d-card)!important}\nhtml.v3.mm-dark body .weekStrip button{background:var(--d-card)!important;border:1px solid var(--d-line)!important;border-radius:10px!important;color:var(--d-sub)!important;box-shadow:none!important}\nhtml.v3.mm-dark body .weekStrip button:hover{background:var(--d-bg)!important}\nhtml.v3.mm-dark body .weekStrip button.selected{background:var(--d-line)!important;border-color:var(--d-faint)!important;color:var(--d-text)!important}\nhtml.v3.mm-dark body .weekStrip span,html.v3.mm-dark body .weekStrip small{color:var(--d-muted)!important}\nhtml.v3.mm-dark body .weekStrip b{color:var(--d-text)!important}\nhtml.v3.mm-dark body .task{border-color:var(--d-line)!important}\nhtml.v3.mm-dark body .taskTitle{color:var(--d-text)!important}\nhtml.v3.mm-dark body .taskMeta,html.v3.mm-dark body .taskNote{color:var(--d-muted)!important}\nhtml.v3.mm-dark body .taskCheck{background:var(--d-card)!important;border:1.5px solid var(--d-faint)!important;color:var(--d-card)!important}\nhtml.v3.mm-dark body .task.done .taskCheck{background:var(--d-text)!important;border-color:var(--d-text)!important}\nhtml.v3.mm-dark body .task.done .taskTitle{color:var(--d-muted)!important}\nhtml.v3.mm-dark body .important,html.v3.mm-dark body .neg,html.v3.mm-dark body .loss,html.v3.mm-dark body .positive,html.v3.mm-dark body .negative{color:var(--d-sub)!important}\nhtml.v3.mm-dark body .empty strong{color:var(--d-sub)!important}\nhtml.v3.mm-dark body .empty p,html.v3.mm-dark body .emptyIcon{color:var(--d-muted)!important}\nhtml.v3.mm-dark body .progressCircle{background:conic-gradient(var(--d-text) var(--p),var(--d-line) 0)!important}\nhtml.v3.mm-dark body .progressCircle>div{background:var(--d-card)!important}\nhtml.v3.mm-dark body .progressCircle b{color:var(--d-text)!important}\nhtml.v3.mm-dark body .progressCircle small{color:var(--d-muted)!important}\nhtml.v3.mm-dark body .track{background:var(--d-line)!important}\nhtml.v3.mm-dark body .track i{background:var(--d-text)!important}\nhtml.v3.mm-dark body .miniGoal{border-color:var(--d-line)!important;color:var(--d-text)!important}\nhtml.v3.mm-dark body .miniGoal small{color:var(--d-muted)!important}\nhtml.v3.mm-dark body .tag{background:var(--d-bg)!important;border:1px solid var(--d-line)!important;color:var(--d-sub)!important}\nhtml.v3.mm-dark body .cal button{background:var(--d-card)!important;border:1px solid var(--d-line)!important;color:var(--d-sub)!important;border-radius:9px!important}\nhtml.v3.mm-dark body .cal button:hover{background:var(--d-tile)!important}\nhtml.v3.mm-dark body .cal button.today{border-color:var(--d-text)!important}\nhtml.v3.mm-dark body .cal button.selected{background:var(--d-text)!important;border-color:var(--d-text)!important;color:var(--d-card)!important}\nhtml.v3.mm-dark body .calHead span{color:var(--d-muted)!important}\nhtml.v3.mm-dark body .overlay{background:var(--mm-shadow)!important;backdrop-filter:blur(8px)}\nhtml.v3.mm-dark body .dialog{background:var(--d-card)!important;border:1px solid var(--d-line)!important;color:var(--d-text)!important;border-radius:16px!important;box-shadow:0 24px 70px -20px var(--mm-shadow)!important}\nhtml.v3.mm-dark body .dialog label{color:var(--d-sub)!important}\nhtml.v3.mm-dark body .dialog p{color:var(--d-muted)!important}\nhtml.v3.mm-dark body #toast:not(:empty){background:var(--d-text)!important;color:var(--d-card)!important;border:1px solid var(--d-text)!important}\nhtml.v3.mm-dark body footer{color:var(--d-muted)!important;border-color:var(--d-line)!important}\nhtml.v3.mm-dark body table th{padding:10px 14px!important;background:var(--d-card2)!important;color:var(--d-muted)!important;border-color:var(--d-line)!important}\nhtml.v3.mm-dark body table td{padding:10px 14px!important;border-color:var(--d-line)!important;color:var(--d-sub)!important}\nhtml.v3.mm-dark body .offlinePill{background:var(--d-bg)!important;border:1px solid var(--d-line)!important;color:var(--d-sub)!important}\n\n/* Planner timeline */\nhtml.v3.mm-dark body .schPanel{margin-bottom:16px!important}\nhtml.v3.mm-dark body .schPanel .panelTitle{padding:16px 18px 12px!important}\nhtml.v3.mm-dark body .schHead{color:var(--d-muted)!important}\nhtml.v3.mm-dark body .schHead>div:first-child{border-color:var(--d-line)!important}\nhtml.v3.mm-dark body .schRow{border-color:var(--d-line)!important}\nhtml.v3.mm-dark body .schRow>.schWho,html.v3.mm-dark body .schHead>div:first-child{background:var(--d-card)!important}\nhtml.v3.mm-dark body .schRow>.schWho.cur{background:var(--d-card2)!important}\nhtml.v3.mm-dark body .schHours span{border-color:var(--d-line)!important}\nhtml.v3.mm-dark body .schTrack{background-image:repeating-linear-gradient(to right,var(--d-line) 0 1px,transparent 1px calc(100% / var(--cols)))!important}\nhtml.v3.mm-dark body .schTrack:hover{background-color:var(--d-card2)!important}\nhtml.v3.mm-dark body .schTrack.cur{background-color:var(--d-card2)!important}\nhtml.v3.mm-dark body .schBlock{background:var(--d-tile)!important;border:1px solid var(--d-line2)!important;color:var(--d-text)!important;border-radius:7px!important}\nhtml.v3.mm-dark body .schBlock:hover{border-color:var(--d-muted)!important}\nhtml.v3.mm-dark body .schBlock small{color:var(--d-muted)!important}\nhtml.v3.mm-dark body .schBlock.hi{box-shadow:inset 3px 0 0 var(--d-sub)!important}\nhtml.v3.mm-dark body .schBlock.s-now{background:var(--d-text)!important;border-color:var(--d-text)!important;color:var(--d-card)!important}\nhtml.v3.mm-dark body .schBlock.s-now small{color:var(--d-line2)!important}\nhtml.v3.mm-dark body .schBlock.s-done{background:var(--d-card2)!important;border-color:var(--d-line)!important;color:var(--d-muted)!important}\nhtml.v3.mm-dark body .schBlock.s-missed{background:var(--d-card2)!important;border:1px dashed var(--d-muted)!important;color:var(--d-sub)!important}\nhtml.v3.mm-dark body .schBlock.s-missed small{color:var(--d-muted)!important}\nhtml.v3.mm-dark body .schGap{border-color:var(--d-faint)!important}\nhtml.v3.mm-dark body .schGap span{background:var(--d-card)!important;color:var(--d-muted)!important}\nhtml.v3.mm-dark body .schNow,html.v3.mm-dark body .schNow::before{background:var(--d-text)!important}\nhtml.v3.mm-dark body .schNowBadge{background:var(--d-text)!important;color:var(--d-card)!important}\nhtml.v3.mm-dark body .schMsg{background:var(--d-card2)!important;border-color:var(--d-line2)!important;color:var(--d-sub)!important}\nhtml.v3.mm-dark body .schMsg button{color:var(--d-text)!important}\nhtml.v3.mm-dark body .schPop{background:var(--d-card)!important;border:1px solid var(--d-line2)!important;box-shadow:0 20px 50px -16px var(--mm-shadow)!important;color:var(--d-text)!important}\nhtml.v3.mm-dark body .schPop dl div{border-color:var(--d-line)!important}\nhtml.v3.mm-dark body .schPop dt,html.v3.mm-dark body .schPop dd em{color:var(--d-muted)!important}\nhtml.v3.mm-dark body .schPop dd{color:var(--d-text)!important}\n\n@media(max-width:700px){\n  html.v3.mm-dark.emb body aside{padding:8px 12px!important}\n  html.v3.mm-dark body .content{padding:16px 12px 70px!important}\n  html.v3.mm-dark body h1{font-size:23px!important}\n  html.v3.mm-dark body .stat{padding:14px!important}\n  html.v3.mm-dark body .panelTitle{padding:14px!important}\n}\n\n/* Monetary values and title glyphs stay monochrome too */\nhtml.v3.mm-dark body .stat h2.profit,html.v3.mm-dark body .profit,html.v3.mm-dark body .titleRow h1 span,html.v3.mm-dark body .dot{color:var(--d-text)!important}\nhtml.v3.mm-dark body .stat h2.loss,html.v3.mm-dark body .loss{color:var(--d-sub)!important}\nhtml.v3.mm-dark body .logo{background:var(--d-text)!important;color:var(--d-card)!important}\nhtml.v3.mm-dark body nav button span{color:inherit!important}\n";
-if(window.__EXT__)Object.keys(window.__EXT__).forEach(function(k){window.__EXT__[k]=window.__EXT__[k].replace('<script id="mm-ai-context-js">/* Read-only finance snapshot for the signed-in AI assistant. Never includes auth or MetaApi credentials. */
-(function () {
-  function json(key, fallback) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
-  function scan(prefix) { var out = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(prefix) === 0) { var v = json(k, null); if (v) out.push(v); } } return out; }
-  function pickRecord(r) { return { date: r.date, type: r.type, amount: r.amount, category: r.category, note: r.note, creditor: r.creditor, payments: r.payments }; }
-  function trading() {
-    return new Promise(function (resolve) {
-      try {
-        var m = window.__EXT__.trading.match(/<script id="seed" type="application\/json">([\s\S]*?)<\/script>/), seed = JSON.parse(m[1]);
-        var req = indexedDB.open('my-trading-journal-' + seed.instance, 1);
-        req.onupgradeneeded = function () { req.result.createObjectStore('state'); };
-        req.onerror = function () { resolve(null); };
-        req.onsuccess = function () {
-          var db = req.result, get;
-          try { get = db.transaction('state').objectStore('state').get('journal'); } catch (e) { db.close(); resolve(null); return; }
-          get.onsuccess = function () { var v = get.result || null; db.close(); resolve(v); };
-          get.onerror = function () { db.close(); resolve(null); };
-        };
-      } catch (e) { resolve(null); }
-    });
-  }
-  window.__mmAiContext = async function () {
-    var sd = json('__never__', null);
-    try { sd = JSON.parse(document.getElementById('offline-data').textContent); } catch (e) { sd = { instance: '', records: [] }; }
-    var stored = json('minii-mungu-offline-v1:' + sd.instance, null), records = (stored && stored.records) || sd.records || [];
-    var planners = scan('my-personal-planner:'), tasks = [], goals = [];
-    planners.forEach(function (p) { (p.tasks || []).forEach(function (t) { tasks.push({ date: t.date, time: t.time, title: t.title, done: t.done, important: t.important }); }); (p.goals || []).forEach(function (g) { goals.push({ title: g.title, category: g.category, done: g.done }); }); });
-    var journal = await trading(), trades = journal && journal.trades ? journal.trades.slice(-150).map(function (t) { return { date: t.date, symbol: t.symbol, side: t.side, status: t.status, pnlUsd: t.pnl / 100, note: t.note, plan: t.plan }; }) : [];
-    var lend = json('mm-lend', { recv: [], terms: {} });
-    return {
-      generatedAt: new Date().toISOString(), timezone: 'Asia/Ulaanbaatar',
-      financeRecords: records.slice(-250).map(pickRecord),
-      salary: json('mm-salary', null), receivables: lend.recv || [], debtTerms: lend.terms || {},
-      planner: { tasks: tasks.slice(-150), goals: goals.slice(-50) },
-      trading: { trades: trades, goals: journal && journal.goals ? journal.goals : [] },
-      note: 'Эдгээр нь хэрэглэгчийн браузерт байгаа бодит бүртгэлийн товч. MetaApi token, нууц үг, нэвтрэх мэдээлэл ороогүй.'
-    };
-  };
-})();
-</script>
-<style id="mm-mt5-css">.mmMt5{box-sizing:border-box;width:min(560px,calc(100vw - 24px));max-height:90dvh;overflow:auto;padding:24px;border:1px solid #777;border-radius:16px;background:#171717;color:#eee;font:14px/1.6 system-ui,sans-serif}.mmMt5::backdrop{background:#0009}.mmMt5 *{box-sizing:border-box}.mmMt5 h2{margin-top:0}.mmMt5 a{color:inherit;text-underline-offset:3px}.mmMt5 label{display:block;margin:12px 0}.mmMt5 input:not([type=checkbox]){display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #777;border-radius:6px;background:#222;color:#fff}.mmMt5 input[type=checkbox]{accent-color:#aaa;margin-right:8px}.mmMt5 footer{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.mmMt5 button{padding:10px 16px;border:1px solid #888;border-radius:6px;background:#eee;color:#111;cursor:pointer}.mmMt5 output{display:block}.mmMt5 :focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(max-width:480px){.mmMt5{padding:16px}.mmMt5 footer button{flex:1}}
-</style>
-<script id="mm-mt5-js">(function (root) {
-  'use strict';
-  const KEY = 'mm-mt5';
-  const isTrade = d => d.type === 'DEAL_TYPE_BUY' || d.type === 'DEAL_TYPE_SELL';
-  function convert(accountId, account, deals) {
-    if (String(account.currency).toUpperCase() !== 'USD') throw new Error('Одоогоор зөвхөн USD данс дэмжинэ. Валют хөрвүүлэхгүй.');
-    if (!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(accountId)) throw new Error('Дансны ID буруу байна.');
-    const groups = new Map(), seen = new Set();
-    for (const d of deals) {
-      if (!isTrade(d) || !d.positionId || seen.has(String(d.id))) continue;
-      seen.add(String(d.id));
-      const id = String(d.positionId);
-      if (!groups.has(id)) groups.set(id, []);
-      groups.get(id).push(d);
-    }
-    const result = [];
-    for (const [position, group] of groups) {
-      // MetaTrader position tickets are decimal strings; avoid lossy ID hashing.
-      if (!/^\d{1,40}$/.test(position)) continue;
-      group.sort((a, b) => Date.parse(a.time) - Date.parse(b.time) || String(a.id).localeCompare(String(b.id)));
-      const entry = group.find(d => d.entryType === 'DEAL_ENTRY_IN');
-      const exits = group.filter(d => d.entryType === 'DEAL_ENTRY_OUT' || d.entryType === 'DEAL_ENTRY_OUT_BY');
-      // Reversals need volume allocation; do not silently misclassify them.
-      if (!entry || !exits.length || group.some(d => d.entryType === 'DEAL_ENTRY_INOUT')) continue;
-      const closed = new Date(exits[exits.length - 1].time);
-      if (!Number.isFinite(closed.getTime())) continue;
-      const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Ulaanbaatar', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(closed);
-      const part = name => parts.find(p => p.type === name).value;
-      const net = group.reduce((sum, d) => sum + ['profit', 'commission', 'swap', 'fee'].reduce((n, k) => n + (Number.isFinite(d[k]) ? d[k] : 0), 0), 0);
-      result.push({ id: `mt5:${accountId.toLowerCase()}:${position}`, date: `${part('year')}-${part('month')}-${part('day')}`, symbol: entry.symbol || '', side: entry.type === 'DEAL_TYPE_BUY' ? 'long' : 'short', bias: 'neutral', status: 'closed', pnl: Math.sign(net) * Math.round((Math.abs(net) + Number.EPSILON) * 100), plan: '', note: '', checks: [], images: [] });
-    }
-    return result.sort((a, b) => a.id.localeCompare(b.id));
-  }
-  function merge(journal, accountId, account, deals) {
-    if (!journal || !Array.isArray(journal.trades) || !Number.isSafeInteger(journal.rev)) throw new Error('Тэмдэглэлийн өгөгдлийг шалгана уу.');
-    const incoming = convert(accountId, account, deals), byId = new Map(incoming.map(t => [t.id, t]));
-    const seen = new Set(), trades = [];
-    for (const old of journal.trades) {
-      const fresh = byId.get(old.id);
-      if (!fresh) { trades.push(old); continue; } // Never remove manual or unrelated data.
-      if (seen.has(old.id)) continue;
-      seen.add(old.id);
-      const next = { ...old, ...fresh };
-      for (const key of ['note', 'plan', 'checks', 'images', 'bias']) if (Object.prototype.hasOwnProperty.call(old, key)) next[key] = old[key];
-      trades.push(next);
-    }
-    for (const trade of incoming) if (!seen.has(trade.id)) trades.push(trade);
-    return { ...journal, trades, rev: journal.rev + 1 };
-  }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { convert, merge }; return; }
-  if (!root || !root.document) return;
-  root.__mmMt5Addon = { convert, merge };
-  let busy = false, pendingReload = false;
-  function settings() {
-    try { return JSON.parse(root.localStorage.getItem(KEY) || '{}'); } catch { return {}; }
-  }
-  function token() { return root.sessionStorage.getItem(KEY + '-token') || root.localStorage.getItem(KEY + '-token') || ''; }
-  function persist(form) {
-    const values = Object.fromEntries(new FormData(form));
-    const remember = form.elements.remember.checked;
-    // Remove any previously remembered credential before changing storage mode.
-    root.localStorage.removeItem(KEY + '-token'); root.sessionStorage.removeItem(KEY + '-token');
-    (remember ? root.localStorage : root.sessionStorage).setItem(KEY + '-token', values.token);
-    root.localStorage.setItem(KEY, JSON.stringify({ accountId: values.accountId, region: values.region, enabled: form.elements.enabled.checked, remember }));
-  }
-  function writeJournal(accountId, account, deals) {
-    return new Promise((resolve, reject) => {
-      const request = root.indexedDB.open('my-trading-journal-592ce504-939f-4091-a473-24206c1bd946');
-      request.onupgradeneeded = () => { request.transaction.abort(); };
-      request.onerror = () => reject(new Error('Тэмдэглэлээ эхлээд нээнэ үү.'));
-      request.onsuccess = () => {
-        const db = request.result;
-        if (!db.objectStoreNames.contains('state')) { db.close(); reject(new Error('Тэмдэглэл олдсонгүй.')); return; }
-        const tx = db.transaction('state', 'readwrite'), store = tx.objectStore('state');
-        let changed = false;
-        const read = store.get('journal');
-        read.onsuccess = () => {
-          try {
-            const old = read.result, next = merge(old, accountId, account, deals);
-            changed = JSON.stringify(old.trades) !== JSON.stringify(next.trades);
-            if (changed) store.put(next, 'journal');
-          } catch { tx.abort(); }
-        };
-        tx.oncomplete = () => { db.close(); resolve(changed); };
-        tx.onabort = tx.onerror = () => { db.close(); reject(new Error('Тэмдэглэл хадгалагдсангүй. Өгөгдлийг өөрчлөөгүй.')); };
-      };
-    });
-  }
-  function reloadIfSafe() {
-    const frame = root.document.getElementById('fr_trading'), doc = frame && frame.contentDocument;
-    if (!pendingReload || !doc || root.document.querySelector('.mmMt5') || doc.querySelector('[aria-modal="true"],dialog[open],[role="dialog"],.modal,.overlay')) return;
-    pendingReload = false; frame.contentWindow.location.reload();
-  }
-  async function sync() {
-    const cfg = settings();
-    if (busy || !cfg.enabled || !token()) return;
-    busy = true;
-    const output = root.document.querySelector('.mmMt5 output');
-    try {
-      if (!root.parent.__mmMt5 || typeof root.parent.__mmMt5.sync !== 'function') throw new Error('MT5 холболтын гүүр хараахан идэвхжээгүй байна.');
-      const response = await root.parent.__mmMt5.sync({ accountId: cfg.accountId, region: cfg.region, token: token() });
-      if (!response.ok) throw new Error(response.error);
-      pendingReload = (await writeJournal(cfg.accountId, response.account, response.deals)) || pendingReload;
-      if (output) output.textContent = response.truncated ? 'Хэсэгчилсэн түүх татлаа. Бүх түүх багтаагүй байж болно.' : 'Синк хийгдлээ.';
-      reloadIfSafe();
-    } catch { if (output) output.textContent = 'Синк хийгдсэнгүй. USD данс, токен, бүс болон холболтоо шалгана уу. Холболтын гүүр идэвхжсэн байх шаардлагатай.'; }
-    finally { busy = false; }
-  }
-  function open() {
-    if (root.document.querySelector('.mmMt5')) return;
-    const panel = root.document.createElement('dialog'); panel.className = 'mmMt5';
-    panel.innerHTML = '<form><h2>MT5 автомат синк</h2><ol><li><a href="https://app.metaapi.cloud/" target="_blank" rel="noopener noreferrer">MetaApi</a>-д өөрийн бүртгэл үүсгэнэ. Үйлчилгээний үнэ, нөхцөлийг шалгана уу.</li><li>MT5 дансаа нэмж брокерын сервер, дансны дугаар, унших эрхтэй нууц үгээ оруулна. Эдгээрийг энэ аппд бүү оруул.</li><li>Дансаа deploy хийж connected болтол хүлээнэ. Account ID, region болон API токеноо MetaApi самбараас хуулна.</li><li>Доор оруулаад синк асаана. Зөвхөн USD данс дэмжинэ. Токен серверт зөвхөн хүсэлтийн хугацаанд дамжина.</li></ol><label>Account ID<input name="accountId" required placeholder="UUID"></label><label>Region<input name="region" required pattern="[a-z][a-z0-9-]{0,31}" placeholder="new-york"></label><label>API токен<input name="token" type="password" required autocomplete="off"></label><label><input name="remember" type="checkbox">Токеныг энэ төхөөрөмжид санах (localStorage; зөвхөн итгэлтэй төхөөрөмж)</label><label><input name="enabled" type="checkbox">5 минут тутам автоматаар синк хийх</label><p>Санахгүй бол токен зөвхөн энэ табын sessionStorage-д хадгалагдана. Апп нээлттэй үед синк ажиллана. Синкээс өмнө тэмдэглэлээ хадгалж, засварлах цонхоо хаана уу.</p><output aria-live="polite"></output><footer><button type="submit">Хадгалах, синк</button><button type="button" data-close>Хаах</button></footer></form>';
-    root.document.body.appendChild(panel);
-    const cfg = settings(), form = panel.querySelector('form');
-    form.elements.accountId.value = cfg.accountId || ''; form.elements.region.value = cfg.region || ''; form.elements.token.value = token();
-    form.elements.remember.checked = !!cfg.remember; form.elements.enabled.checked = !!cfg.enabled;
-    form.onsubmit = event => { event.preventDefault(); try { persist(form); void sync(); } catch { panel.querySelector('output').textContent = 'Тохиргоог хадгалж чадсангүй.'; } };
-    panel.querySelector('[data-close]').onclick = () => panel.close();
-    panel.onclose = () => { panel.remove(); reloadIfSafe(); }; panel.showModal();
-  }
-  function attach() {
-    try {
-      const frame = root.document.getElementById('fr_trading'), doc = frame && frame.contentDocument, nav = doc && doc.querySelector('nav');
-      if (nav && !nav.querySelector('[data-mm-mt5]')) {
-        const button = doc.createElement('button'); button.type = 'button'; button.dataset.mmMt5 = ''; button.textContent = 'MT5'; button.onclick = open; nav.appendChild(button);
-      }
-      reloadIfSafe();
-    } catch { /* Frame not ready or not same-origin. */ }
-  }
-  root.setInterval(attach, 2000); root.setInterval(() => { void sync(); }, 300000); attach();
-})(typeof window !== 'undefined' ? window : null);
-</script>
-</body>','<style id="mm-dark-embedded">'+css+'</style><script id="mm-ai-context-js">/* Read-only finance snapshot for the signed-in AI assistant. Never includes auth or MetaApi credentials. */
-(function () {
-  function json(key, fallback) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
-  function scan(prefix) { var out = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(prefix) === 0) { var v = json(k, null); if (v) out.push(v); } } return out; }
-  function pickRecord(r) { return { date: r.date, type: r.type, amount: r.amount, category: r.category, note: r.note, creditor: r.creditor, payments: r.payments }; }
-  function trading() {
-    return new Promise(function (resolve) {
-      try {
-        var m = window.__EXT__.trading.match(/<script id="seed" type="application\/json">([\s\S]*?)<\/script>/), seed = JSON.parse(m[1]);
-        var req = indexedDB.open('my-trading-journal-' + seed.instance, 1);
-        req.onupgradeneeded = function () { req.result.createObjectStore('state'); };
-        req.onerror = function () { resolve(null); };
-        req.onsuccess = function () {
-          var db = req.result, get;
-          try { get = db.transaction('state').objectStore('state').get('journal'); } catch (e) { db.close(); resolve(null); return; }
-          get.onsuccess = function () { var v = get.result || null; db.close(); resolve(v); };
-          get.onerror = function () { db.close(); resolve(null); };
-        };
-      } catch (e) { resolve(null); }
-    });
-  }
-  window.__mmAiContext = async function () {
-    var sd = json('__never__', null);
-    try { sd = JSON.parse(document.getElementById('offline-data').textContent); } catch (e) { sd = { instance: '', records: [] }; }
-    var stored = json('minii-mungu-offline-v1:' + sd.instance, null), records = (stored && stored.records) || sd.records || [];
-    var planners = scan('my-personal-planner:'), tasks = [], goals = [];
-    planners.forEach(function (p) { (p.tasks || []).forEach(function (t) { tasks.push({ date: t.date, time: t.time, title: t.title, done: t.done, important: t.important }); }); (p.goals || []).forEach(function (g) { goals.push({ title: g.title, category: g.category, done: g.done }); }); });
-    var journal = await trading(), trades = journal && journal.trades ? journal.trades.slice(-150).map(function (t) { return { date: t.date, symbol: t.symbol, side: t.side, status: t.status, pnlUsd: t.pnl / 100, note: t.note, plan: t.plan }; }) : [];
-    var lend = json('mm-lend', { recv: [], terms: {} });
-    return {
-      generatedAt: new Date().toISOString(), timezone: 'Asia/Ulaanbaatar',
-      financeRecords: records.slice(-250).map(pickRecord),
-      salary: json('mm-salary', null), receivables: lend.recv || [], debtTerms: lend.terms || {},
-      planner: { tasks: tasks.slice(-150), goals: goals.slice(-50) },
-      trading: { trades: trades, goals: journal && journal.goals ? journal.goals : [] },
-      note: 'Эдгээр нь хэрэглэгчийн браузерт байгаа бодит бүртгэлийн товч. MetaApi token, нууц үг, нэвтрэх мэдээлэл ороогүй.'
-    };
-  };
-})();
-</script>
-<style id="mm-mt5-css">.mmMt5{box-sizing:border-box;width:min(560px,calc(100vw - 24px));max-height:90dvh;overflow:auto;padding:24px;border:1px solid #777;border-radius:16px;background:#171717;color:#eee;font:14px/1.6 system-ui,sans-serif}.mmMt5::backdrop{background:#0009}.mmMt5 *{box-sizing:border-box}.mmMt5 h2{margin-top:0}.mmMt5 a{color:inherit;text-underline-offset:3px}.mmMt5 label{display:block;margin:12px 0}.mmMt5 input:not([type=checkbox]){display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #777;border-radius:6px;background:#222;color:#fff}.mmMt5 input[type=checkbox]{accent-color:#aaa;margin-right:8px}.mmMt5 footer{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.mmMt5 button{padding:10px 16px;border:1px solid #888;border-radius:6px;background:#eee;color:#111;cursor:pointer}.mmMt5 output{display:block}.mmMt5 :focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(max-width:480px){.mmMt5{padding:16px}.mmMt5 footer button{flex:1}}
-</style>
-<script id="mm-mt5-js">(function (root) {
-  'use strict';
-  const KEY = 'mm-mt5';
-  const isTrade = d => d.type === 'DEAL_TYPE_BUY' || d.type === 'DEAL_TYPE_SELL';
-  function convert(accountId, account, deals) {
-    if (String(account.currency).toUpperCase() !== 'USD') throw new Error('Одоогоор зөвхөн USD данс дэмжинэ. Валют хөрвүүлэхгүй.');
-    if (!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(accountId)) throw new Error('Дансны ID буруу байна.');
-    const groups = new Map(), seen = new Set();
-    for (const d of deals) {
-      if (!isTrade(d) || !d.positionId || seen.has(String(d.id))) continue;
-      seen.add(String(d.id));
-      const id = String(d.positionId);
-      if (!groups.has(id)) groups.set(id, []);
-      groups.get(id).push(d);
-    }
-    const result = [];
-    for (const [position, group] of groups) {
-      // MetaTrader position tickets are decimal strings; avoid lossy ID hashing.
-      if (!/^\d{1,40}$/.test(position)) continue;
-      group.sort((a, b) => Date.parse(a.time) - Date.parse(b.time) || String(a.id).localeCompare(String(b.id)));
-      const entry = group.find(d => d.entryType === 'DEAL_ENTRY_IN');
-      const exits = group.filter(d => d.entryType === 'DEAL_ENTRY_OUT' || d.entryType === 'DEAL_ENTRY_OUT_BY');
-      // Reversals need volume allocation; do not silently misclassify them.
-      if (!entry || !exits.length || group.some(d => d.entryType === 'DEAL_ENTRY_INOUT')) continue;
-      const closed = new Date(exits[exits.length - 1].time);
-      if (!Number.isFinite(closed.getTime())) continue;
-      const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Ulaanbaatar', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(closed);
-      const part = name => parts.find(p => p.type === name).value;
-      const net = group.reduce((sum, d) => sum + ['profit', 'commission', 'swap', 'fee'].reduce((n, k) => n + (Number.isFinite(d[k]) ? d[k] : 0), 0), 0);
-      result.push({ id: `mt5:${accountId.toLowerCase()}:${position}`, date: `${part('year')}-${part('month')}-${part('day')}`, symbol: entry.symbol || '', side: entry.type === 'DEAL_TYPE_BUY' ? 'long' : 'short', bias: 'neutral', status: 'closed', pnl: Math.sign(net) * Math.round((Math.abs(net) + Number.EPSILON) * 100), plan: '', note: '', checks: [], images: [] });
-    }
-    return result.sort((a, b) => a.id.localeCompare(b.id));
-  }
-  function merge(journal, accountId, account, deals) {
-    if (!journal || !Array.isArray(journal.trades) || !Number.isSafeInteger(journal.rev)) throw new Error('Тэмдэглэлийн өгөгдлийг шалгана уу.');
-    const incoming = convert(accountId, account, deals), byId = new Map(incoming.map(t => [t.id, t]));
-    const seen = new Set(), trades = [];
-    for (const old of journal.trades) {
-      const fresh = byId.get(old.id);
-      if (!fresh) { trades.push(old); continue; } // Never remove manual or unrelated data.
-      if (seen.has(old.id)) continue;
-      seen.add(old.id);
-      const next = { ...old, ...fresh };
-      for (const key of ['note', 'plan', 'checks', 'images', 'bias']) if (Object.prototype.hasOwnProperty.call(old, key)) next[key] = old[key];
-      trades.push(next);
-    }
-    for (const trade of incoming) if (!seen.has(trade.id)) trades.push(trade);
-    return { ...journal, trades, rev: journal.rev + 1 };
-  }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { convert, merge }; return; }
-  if (!root || !root.document) return;
-  root.__mmMt5Addon = { convert, merge };
-  let busy = false, pendingReload = false;
-  function settings() {
-    try { return JSON.parse(root.localStorage.getItem(KEY) || '{}'); } catch { return {}; }
-  }
-  function token() { return root.sessionStorage.getItem(KEY + '-token') || root.localStorage.getItem(KEY + '-token') || ''; }
-  function persist(form) {
-    const values = Object.fromEntries(new FormData(form));
-    const remember = form.elements.remember.checked;
-    // Remove any previously remembered credential before changing storage mode.
-    root.localStorage.removeItem(KEY + '-token'); root.sessionStorage.removeItem(KEY + '-token');
-    (remember ? root.localStorage : root.sessionStorage).setItem(KEY + '-token', values.token);
-    root.localStorage.setItem(KEY, JSON.stringify({ accountId: values.accountId, region: values.region, enabled: form.elements.enabled.checked, remember }));
-  }
-  function writeJournal(accountId, account, deals) {
-    return new Promise((resolve, reject) => {
-      const request = root.indexedDB.open('my-trading-journal-592ce504-939f-4091-a473-24206c1bd946');
-      request.onupgradeneeded = () => { request.transaction.abort(); };
-      request.onerror = () => reject(new Error('Тэмдэглэлээ эхлээд нээнэ үү.'));
-      request.onsuccess = () => {
-        const db = request.result;
-        if (!db.objectStoreNames.contains('state')) { db.close(); reject(new Error('Тэмдэглэл олдсонгүй.')); return; }
-        const tx = db.transaction('state', 'readwrite'), store = tx.objectStore('state');
-        let changed = false;
-        const read = store.get('journal');
-        read.onsuccess = () => {
-          try {
-            const old = read.result, next = merge(old, accountId, account, deals);
-            changed = JSON.stringify(old.trades) !== JSON.stringify(next.trades);
-            if (changed) store.put(next, 'journal');
-          } catch { tx.abort(); }
-        };
-        tx.oncomplete = () => { db.close(); resolve(changed); };
-        tx.onabort = tx.onerror = () => { db.close(); reject(new Error('Тэмдэглэл хадгалагдсангүй. Өгөгдлийг өөрчлөөгүй.')); };
-      };
-    });
-  }
-  function reloadIfSafe() {
-    const frame = root.document.getElementById('fr_trading'), doc = frame && frame.contentDocument;
-    if (!pendingReload || !doc || root.document.querySelector('.mmMt5') || doc.querySelector('[aria-modal="true"],dialog[open],[role="dialog"],.modal,.overlay')) return;
-    pendingReload = false; frame.contentWindow.location.reload();
-  }
-  async function sync() {
-    const cfg = settings();
-    if (busy || !cfg.enabled || !token()) return;
-    busy = true;
-    const output = root.document.querySelector('.mmMt5 output');
-    try {
-      if (!root.parent.__mmMt5 || typeof root.parent.__mmMt5.sync !== 'function') throw new Error('MT5 холболтын гүүр хараахан идэвхжээгүй байна.');
-      const response = await root.parent.__mmMt5.sync({ accountId: cfg.accountId, region: cfg.region, token: token() });
-      if (!response.ok) throw new Error(response.error);
-      pendingReload = (await writeJournal(cfg.accountId, response.account, response.deals)) || pendingReload;
-      if (output) output.textContent = response.truncated ? 'Хэсэгчилсэн түүх татлаа. Бүх түүх багтаагүй байж болно.' : 'Синк хийгдлээ.';
-      reloadIfSafe();
-    } catch { if (output) output.textContent = 'Синк хийгдсэнгүй. USD данс, токен, бүс болон холболтоо шалгана уу. Холболтын гүүр идэвхжсэн байх шаардлагатай.'; }
-    finally { busy = false; }
-  }
-  function open() {
-    if (root.document.querySelector('.mmMt5')) return;
-    const panel = root.document.createElement('dialog'); panel.className = 'mmMt5';
-    panel.innerHTML = '<form><h2>MT5 автомат синк</h2><ol><li><a href="https://app.metaapi.cloud/" target="_blank" rel="noopener noreferrer">MetaApi</a>-д өөрийн бүртгэл үүсгэнэ. Үйлчилгээний үнэ, нөхцөлийг шалгана уу.</li><li>MT5 дансаа нэмж брокерын сервер, дансны дугаар, унших эрхтэй нууц үгээ оруулна. Эдгээрийг энэ аппд бүү оруул.</li><li>Дансаа deploy хийж connected болтол хүлээнэ. Account ID, region болон API токеноо MetaApi самбараас хуулна.</li><li>Доор оруулаад синк асаана. Зөвхөн USD данс дэмжинэ. Токен серверт зөвхөн хүсэлтийн хугацаанд дамжина.</li></ol><label>Account ID<input name="accountId" required placeholder="UUID"></label><label>Region<input name="region" required pattern="[a-z][a-z0-9-]{0,31}" placeholder="new-york"></label><label>API токен<input name="token" type="password" required autocomplete="off"></label><label><input name="remember" type="checkbox">Токеныг энэ төхөөрөмжид санах (localStorage; зөвхөн итгэлтэй төхөөрөмж)</label><label><input name="enabled" type="checkbox">5 минут тутам автоматаар синк хийх</label><p>Санахгүй бол токен зөвхөн энэ табын sessionStorage-д хадгалагдана. Апп нээлттэй үед синк ажиллана. Синкээс өмнө тэмдэглэлээ хадгалж, засварлах цонхоо хаана уу.</p><output aria-live="polite"></output><footer><button type="submit">Хадгалах, синк</button><button type="button" data-close>Хаах</button></footer></form>';
-    root.document.body.appendChild(panel);
-    const cfg = settings(), form = panel.querySelector('form');
-    form.elements.accountId.value = cfg.accountId || ''; form.elements.region.value = cfg.region || ''; form.elements.token.value = token();
-    form.elements.remember.checked = !!cfg.remember; form.elements.enabled.checked = !!cfg.enabled;
-    form.onsubmit = event => { event.preventDefault(); try { persist(form); void sync(); } catch { panel.querySelector('output').textContent = 'Тохиргоог хадгалж чадсангүй.'; } };
-    panel.querySelector('[data-close]').onclick = () => panel.close();
-    panel.onclose = () => { panel.remove(); reloadIfSafe(); }; panel.showModal();
-  }
-  function attach() {
-    try {
-      const frame = root.document.getElementById('fr_trading'), doc = frame && frame.contentDocument, nav = doc && doc.querySelector('nav');
-      if (nav && !nav.querySelector('[data-mm-mt5]')) {
-        const button = doc.createElement('button'); button.type = 'button'; button.dataset.mmMt5 = ''; button.textContent = 'MT5'; button.onclick = open; nav.appendChild(button);
-      }
-      reloadIfSafe();
-    } catch { /* Frame not ready or not same-origin. */ }
-  }
-  root.setInterval(attach, 2000); root.setInterval(() => { void sync(); }, 300000); attach();
-})(typeof window !== 'undefined' ? window : null);
-</script>
-</body>')});
+if(window.__EXT__)Object.keys(window.__EXT__).forEach(function(k){window.__EXT__[k]=window.__EXT__[k].replace('</body>','<style id="mm-dark-embedded">'+css+'</style>')});
 sync();new MutationObserver(sync).observe(H,{attributes:true,attributeFilter:['class']});setInterval(sync,500);
 D.addEventListener('click',function(e){var b=e.target.closest('[data-mode]');if(!b)return;try{localStorage.setItem('mm-mode',b.dataset.mode)}catch(x){}sync()});
 })();
@@ -2276,56 +1928,222 @@ html.v3.mm-dark body #authGate .gc .btn.pri{background:var(--login-green)!import
 html.v3.mm-dark body #authGate .gc .btn:not(.pri){background:transparent!important;border:1px solid var(--d-line2)!important;color:var(--d-text)!important}
 @media(max-width:480px){html.v3 body #authGate .gc{padding:26px 20px 22px!important}html.v3 body #authGate .gc .gsub{font-size:12px!important;gap:8px}}
 </style>
+
+
+
 <script id="mm-ai-context-js">/* Read-only finance snapshot for the signed-in AI assistant. Never includes auth or MetaApi credentials. */
 (function () {
-  function json(key, fallback) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
-  function scan(prefix) { var out = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(prefix) === 0) { var v = json(k, null); if (v) out.push(v); } } return out; }
-  function pickRecord(r) { return { date: r.date, type: r.type, amount: r.amount, category: r.category, note: r.note, creditor: r.creditor, payments: r.payments }; }
+  function json(key, fallback) {
+    try {
+      var v = localStorage.getItem(key);
+      return v ? JSON.parse(v) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function scan(prefix) {
+    var out = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf(prefix) === 0) {
+        var v = json(k, null);
+        if (v) out.push(v);
+      }
+    }
+    return out;
+  }
+  function pickRecord(r) {
+    return {
+      date: r.date,
+      type: r.type,
+      amount: r.amount,
+      category: r.category,
+      note: r.note,
+      creditor: r.creditor,
+      payments: r.payments,
+    };
+  }
   function trading() {
     return new Promise(function (resolve) {
       try {
-        var m = window.__EXT__.trading.match(/<script id="seed" type="application\/json">([\s\S]*?)<\/script>/), seed = JSON.parse(m[1]);
-        var req = indexedDB.open('my-trading-journal-' + seed.instance, 1);
-        req.onupgradeneeded = function () { req.result.createObjectStore('state'); };
-        req.onerror = function () { resolve(null); };
-        req.onsuccess = function () {
-          var db = req.result, get;
-          try { get = db.transaction('state').objectStore('state').get('journal'); } catch (e) { db.close(); resolve(null); return; }
-          get.onsuccess = function () { var v = get.result || null; db.close(); resolve(v); };
-          get.onerror = function () { db.close(); resolve(null); };
+        var m = window.__EXT__.trading.match(
+            /<script id="seed" type="application\/json">([\s\S]*?)<\/script>/,
+          ),
+          seed = JSON.parse(m[1]);
+        var req = indexedDB.open("my-trading-journal-" + seed.instance, 1);
+        req.onupgradeneeded = function () {
+          req.result.createObjectStore("state");
         };
-      } catch (e) { resolve(null); }
+        req.onerror = function () {
+          resolve(null);
+        };
+        req.onsuccess = function () {
+          var db = req.result,
+            get;
+          try {
+            get = db.transaction("state").objectStore("state").get("journal");
+          } catch (e) {
+            db.close();
+            resolve(null);
+            return;
+          }
+          get.onsuccess = function () {
+            var v = get.result || null;
+            db.close();
+            resolve(v);
+          };
+          get.onerror = function () {
+            db.close();
+            resolve(null);
+          };
+        };
+      } catch (e) {
+        resolve(null);
+      }
     });
   }
   window.__mmAiContext = async function () {
-    var sd = json('__never__', null);
-    try { sd = JSON.parse(document.getElementById('offline-data').textContent); } catch (e) { sd = { instance: '', records: [] }; }
-    var stored = json('minii-mungu-offline-v1:' + sd.instance, null), records = (stored && stored.records) || sd.records || [];
-    var planners = scan('my-personal-planner:'), tasks = [], goals = [];
-    planners.forEach(function (p) { (p.tasks || []).forEach(function (t) { tasks.push({ date: t.date, time: t.time, title: t.title, done: t.done, important: t.important }); }); (p.goals || []).forEach(function (g) { goals.push({ title: g.title, category: g.category, done: g.done }); }); });
-    var journal = await trading(), trades = journal && journal.trades ? journal.trades.slice(-150).map(function (t) { return { date: t.date, symbol: t.symbol, side: t.side, status: t.status, pnlUsd: t.pnl / 100, note: t.note, plan: t.plan }; }) : [];
-    var lend = json('mm-lend', { recv: [], terms: {} });
+    var sd = json("__never__", null);
+    try {
+      sd = JSON.parse(document.getElementById("offline-data").textContent);
+    } catch (e) {
+      sd = { instance: "", records: [] };
+    }
+    var stored = json("minii-mungu-offline-v1:" + sd.instance, null),
+      records = (stored && stored.records) || sd.records || [];
+    var planners = scan("my-personal-planner:"),
+      tasks = [],
+      goals = [];
+    planners.forEach(function (p) {
+      (p.tasks || []).forEach(function (t) {
+        tasks.push({
+          date: t.date,
+          time: t.time,
+          title: t.title,
+          done: t.done,
+          important: t.important,
+        });
+      });
+      (p.goals || []).forEach(function (g) {
+        goals.push({ title: g.title, category: g.category, done: g.done });
+      });
+    });
+    var journal = await trading(),
+      trades =
+        journal && journal.trades
+          ? journal.trades.slice(-150).map(function (t) {
+              return {
+                date: t.date,
+                symbol: t.symbol,
+                side: t.side,
+                status: t.status,
+                pnlUsd: t.pnl / 100,
+                note: t.note,
+                plan: t.plan,
+              };
+            })
+          : [];
+    var lend = json("mm-lend", { recv: [], terms: {} });
     return {
-      generatedAt: new Date().toISOString(), timezone: 'Asia/Ulaanbaatar',
+      generatedAt: new Date().toISOString(),
+      timezone: "Asia/Ulaanbaatar",
       financeRecords: records.slice(-250).map(pickRecord),
-      salary: json('mm-salary', null), receivables: lend.recv || [], debtTerms: lend.terms || {},
+      salary: json("mm-salary", null),
+      receivables: lend.recv || [],
+      debtTerms: lend.terms || {},
       planner: { tasks: tasks.slice(-150), goals: goals.slice(-50) },
       trading: { trades: trades, goals: journal && journal.goals ? journal.goals : [] },
-      note: 'Эдгээр нь хэрэглэгчийн браузерт байгаа бодит бүртгэлийн товч. MetaApi token, нууц үг, нэвтрэх мэдээлэл ороогүй.'
+      note: "Эдгээр нь хэрэглэгчийн браузерт байгаа бодит бүртгэлийн товч. MetaApi token, нууц үг, нэвтрэх мэдээлэл ороогүй.",
     };
   };
 })();
 </script>
-<style id="mm-mt5-css">.mmMt5{box-sizing:border-box;width:min(560px,calc(100vw - 24px));max-height:90dvh;overflow:auto;padding:24px;border:1px solid #777;border-radius:16px;background:#171717;color:#eee;font:14px/1.6 system-ui,sans-serif}.mmMt5::backdrop{background:#0009}.mmMt5 *{box-sizing:border-box}.mmMt5 h2{margin-top:0}.mmMt5 a{color:inherit;text-underline-offset:3px}.mmMt5 label{display:block;margin:12px 0}.mmMt5 input:not([type=checkbox]){display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #777;border-radius:6px;background:#222;color:#fff}.mmMt5 input[type=checkbox]{accent-color:#aaa;margin-right:8px}.mmMt5 footer{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.mmMt5 button{padding:10px 16px;border:1px solid #888;border-radius:6px;background:#eee;color:#111;cursor:pointer}.mmMt5 output{display:block}.mmMt5 :focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(max-width:480px){.mmMt5{padding:16px}.mmMt5 footer button{flex:1}}
+<style id="mm-mt5-css">.mmMt5 {
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 24px));
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 24px;
+  border: 1px solid #777;
+  border-radius: 16px;
+  background: #171717;
+  color: #eee;
+  font:
+    14px/1.6 system-ui,
+    sans-serif;
+}
+.mmMt5::backdrop {
+  background: #0009;
+}
+.mmMt5 * {
+  box-sizing: border-box;
+}
+.mmMt5 h2 {
+  margin-top: 0;
+}
+.mmMt5 a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.mmMt5 label {
+  display: block;
+  margin: 12px 0;
+}
+.mmMt5 input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px;
+  border: 1px solid #777;
+  border-radius: 6px;
+  background: #222;
+  color: #fff;
+}
+.mmMt5 input[type="checkbox"] {
+  accent-color: #aaa;
+  margin-right: 8px;
+}
+.mmMt5 footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.mmMt5 button {
+  padding: 10px 16px;
+  border: 1px solid #888;
+  border-radius: 6px;
+  background: #eee;
+  color: #111;
+  cursor: pointer;
+}
+.mmMt5 output {
+  display: block;
+}
+.mmMt5 :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .mmMt5 {
+    padding: 16px;
+  }
+  .mmMt5 footer button {
+    flex: 1;
+  }
+}
 </style>
 <script id="mm-mt5-js">(function (root) {
-  'use strict';
-  const KEY = 'mm-mt5';
-  const isTrade = d => d.type === 'DEAL_TYPE_BUY' || d.type === 'DEAL_TYPE_SELL';
+  "use strict";
+  const KEY = "mm-mt5";
+  const isTrade = (d) => d.type === "DEAL_TYPE_BUY" || d.type === "DEAL_TYPE_SELL";
   function convert(accountId, account, deals) {
-    if (String(account.currency).toUpperCase() !== 'USD') throw new Error('Одоогоор зөвхөн USD данс дэмжинэ. Валют хөрвүүлэхгүй.');
-    if (!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(accountId)) throw new Error('Дансны ID буруу байна.');
-    const groups = new Map(), seen = new Set();
+    if (String(account.currency).toUpperCase() !== "USD")
+      throw new Error("Одоогоор зөвхөн USD данс дэмжинэ. Валют хөрвүүлэхгүй.");
+    if (!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(accountId))
+      throw new Error("Дансны ID буруу байна.");
+    const groups = new Map(),
+      seen = new Set();
     for (const d of deals) {
       if (!isTrade(d) || !d.positionId || seen.has(String(d.id))) continue;
       seen.add(String(d.id));
@@ -2337,117 +2155,247 @@ html.v3.mm-dark body #authGate .gc .btn:not(.pri){background:transparent!importa
     for (const [position, group] of groups) {
       // MetaTrader position tickets are decimal strings; avoid lossy ID hashing.
       if (!/^\d{1,40}$/.test(position)) continue;
-      group.sort((a, b) => Date.parse(a.time) - Date.parse(b.time) || String(a.id).localeCompare(String(b.id)));
-      const entry = group.find(d => d.entryType === 'DEAL_ENTRY_IN');
-      const exits = group.filter(d => d.entryType === 'DEAL_ENTRY_OUT' || d.entryType === 'DEAL_ENTRY_OUT_BY');
+      group.sort(
+        (a, b) =>
+          Date.parse(a.time) - Date.parse(b.time) || String(a.id).localeCompare(String(b.id)),
+      );
+      const entry = group.find((d) => d.entryType === "DEAL_ENTRY_IN");
+      const exits = group.filter(
+        (d) => d.entryType === "DEAL_ENTRY_OUT" || d.entryType === "DEAL_ENTRY_OUT_BY",
+      );
       // Reversals need volume allocation; do not silently misclassify them.
-      if (!entry || !exits.length || group.some(d => d.entryType === 'DEAL_ENTRY_INOUT')) continue;
+      if (!entry || !exits.length || group.some((d) => d.entryType === "DEAL_ENTRY_INOUT"))
+        continue;
       const closed = new Date(exits[exits.length - 1].time);
       if (!Number.isFinite(closed.getTime())) continue;
-      const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Ulaanbaatar', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(closed);
-      const part = name => parts.find(p => p.type === name).value;
-      const net = group.reduce((sum, d) => sum + ['profit', 'commission', 'swap', 'fee'].reduce((n, k) => n + (Number.isFinite(d[k]) ? d[k] : 0), 0), 0);
-      result.push({ id: `mt5:${accountId.toLowerCase()}:${position}`, date: `${part('year')}-${part('month')}-${part('day')}`, symbol: entry.symbol || '', side: entry.type === 'DEAL_TYPE_BUY' ? 'long' : 'short', bias: 'neutral', status: 'closed', pnl: Math.sign(net) * Math.round((Math.abs(net) + Number.EPSILON) * 100), plan: '', note: '', checks: [], images: [] });
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Ulaanbaatar",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).formatToParts(closed);
+      const part = (name) => parts.find((p) => p.type === name).value;
+      const net = group.reduce(
+        (sum, d) =>
+          sum +
+          ["profit", "commission", "swap", "fee"].reduce(
+            (n, k) => n + (Number.isFinite(d[k]) ? d[k] : 0),
+            0,
+          ),
+        0,
+      );
+      result.push({
+        id: `mt5:${accountId.toLowerCase()}:${position}`,
+        date: `${part("year")}-${part("month")}-${part("day")}`,
+        symbol: entry.symbol || "",
+        side: entry.type === "DEAL_TYPE_BUY" ? "long" : "short",
+        bias: "neutral",
+        status: "closed",
+        pnl: Math.sign(net) * Math.round((Math.abs(net) + Number.EPSILON) * 100),
+        plan: "",
+        note: "",
+        checks: [],
+        images: [],
+      });
     }
     return result.sort((a, b) => a.id.localeCompare(b.id));
   }
   function merge(journal, accountId, account, deals) {
-    if (!journal || !Array.isArray(journal.trades) || !Number.isSafeInteger(journal.rev)) throw new Error('Тэмдэглэлийн өгөгдлийг шалгана уу.');
-    const incoming = convert(accountId, account, deals), byId = new Map(incoming.map(t => [t.id, t]));
-    const seen = new Set(), trades = [];
+    if (!journal || !Array.isArray(journal.trades) || !Number.isSafeInteger(journal.rev))
+      throw new Error("Тэмдэглэлийн өгөгдлийг шалгана уу.");
+    const incoming = convert(accountId, account, deals),
+      byId = new Map(incoming.map((t) => [t.id, t]));
+    const seen = new Set(),
+      trades = [];
     for (const old of journal.trades) {
       const fresh = byId.get(old.id);
-      if (!fresh) { trades.push(old); continue; } // Never remove manual or unrelated data.
+      if (!fresh) {
+        trades.push(old);
+        continue;
+      } // Never remove manual or unrelated data.
       if (seen.has(old.id)) continue;
       seen.add(old.id);
       const next = { ...old, ...fresh };
-      for (const key of ['note', 'plan', 'checks', 'images', 'bias']) if (Object.prototype.hasOwnProperty.call(old, key)) next[key] = old[key];
+      for (const key of ["note", "plan", "checks", "images", "bias"])
+        if (Object.prototype.hasOwnProperty.call(old, key)) next[key] = old[key];
       trades.push(next);
     }
     for (const trade of incoming) if (!seen.has(trade.id)) trades.push(trade);
     return { ...journal, trades, rev: journal.rev + 1 };
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { convert, merge }; return; }
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { convert, merge };
+    return;
+  }
   if (!root || !root.document) return;
   root.__mmMt5Addon = { convert, merge };
-  let busy = false, pendingReload = false;
+  let busy = false,
+    pendingReload = false;
   function settings() {
-    try { return JSON.parse(root.localStorage.getItem(KEY) || '{}'); } catch { return {}; }
+    try {
+      return JSON.parse(root.localStorage.getItem(KEY) || "{}");
+    } catch {
+      return {};
+    }
   }
-  function token() { return root.sessionStorage.getItem(KEY + '-token') || root.localStorage.getItem(KEY + '-token') || ''; }
+  function token() {
+    return (
+      root.sessionStorage.getItem(KEY + "-token") || root.localStorage.getItem(KEY + "-token") || ""
+    );
+  }
   function persist(form) {
     const values = Object.fromEntries(new FormData(form));
     const remember = form.elements.remember.checked;
     // Remove any previously remembered credential before changing storage mode.
-    root.localStorage.removeItem(KEY + '-token'); root.sessionStorage.removeItem(KEY + '-token');
-    (remember ? root.localStorage : root.sessionStorage).setItem(KEY + '-token', values.token);
-    root.localStorage.setItem(KEY, JSON.stringify({ accountId: values.accountId, region: values.region, enabled: form.elements.enabled.checked, remember }));
+    root.localStorage.removeItem(KEY + "-token");
+    root.sessionStorage.removeItem(KEY + "-token");
+    (remember ? root.localStorage : root.sessionStorage).setItem(KEY + "-token", values.token);
+    root.localStorage.setItem(
+      KEY,
+      JSON.stringify({
+        accountId: values.accountId,
+        region: values.region,
+        enabled: form.elements.enabled.checked,
+        remember,
+      }),
+    );
   }
   function writeJournal(accountId, account, deals) {
     return new Promise((resolve, reject) => {
-      const request = root.indexedDB.open('my-trading-journal-592ce504-939f-4091-a473-24206c1bd946');
-      request.onupgradeneeded = () => { request.transaction.abort(); };
-      request.onerror = () => reject(new Error('Тэмдэглэлээ эхлээд нээнэ үү.'));
+      const request = root.indexedDB.open(
+        "my-trading-journal-592ce504-939f-4091-a473-24206c1bd946",
+      );
+      request.onupgradeneeded = () => {
+        request.transaction.abort();
+      };
+      request.onerror = () => reject(new Error("Тэмдэглэлээ эхлээд нээнэ үү."));
       request.onsuccess = () => {
         const db = request.result;
-        if (!db.objectStoreNames.contains('state')) { db.close(); reject(new Error('Тэмдэглэл олдсонгүй.')); return; }
-        const tx = db.transaction('state', 'readwrite'), store = tx.objectStore('state');
+        if (!db.objectStoreNames.contains("state")) {
+          db.close();
+          reject(new Error("Тэмдэглэл олдсонгүй."));
+          return;
+        }
+        const tx = db.transaction("state", "readwrite"),
+          store = tx.objectStore("state");
         let changed = false;
-        const read = store.get('journal');
+        const read = store.get("journal");
         read.onsuccess = () => {
           try {
-            const old = read.result, next = merge(old, accountId, account, deals);
+            const old = read.result,
+              next = merge(old, accountId, account, deals);
             changed = JSON.stringify(old.trades) !== JSON.stringify(next.trades);
-            if (changed) store.put(next, 'journal');
-          } catch { tx.abort(); }
+            if (changed) store.put(next, "journal");
+          } catch {
+            tx.abort();
+          }
         };
-        tx.oncomplete = () => { db.close(); resolve(changed); };
-        tx.onabort = tx.onerror = () => { db.close(); reject(new Error('Тэмдэглэл хадгалагдсангүй. Өгөгдлийг өөрчлөөгүй.')); };
+        tx.oncomplete = () => {
+          db.close();
+          resolve(changed);
+        };
+        tx.onabort = tx.onerror = () => {
+          db.close();
+          reject(new Error("Тэмдэглэл хадгалагдсангүй. Өгөгдлийг өөрчлөөгүй."));
+        };
       };
     });
   }
   function reloadIfSafe() {
-    const frame = root.document.getElementById('fr_trading'), doc = frame && frame.contentDocument;
-    if (!pendingReload || !doc || root.document.querySelector('.mmMt5') || doc.querySelector('[aria-modal="true"],dialog[open],[role="dialog"],.modal,.overlay')) return;
-    pendingReload = false; frame.contentWindow.location.reload();
+    const frame = root.document.getElementById("fr_trading"),
+      doc = frame && frame.contentDocument;
+    if (
+      !pendingReload ||
+      !doc ||
+      root.document.querySelector(".mmMt5") ||
+      doc.querySelector('[aria-modal="true"],dialog[open],[role="dialog"],.modal,.overlay')
+    )
+      return;
+    pendingReload = false;
+    frame.contentWindow.location.reload();
   }
   async function sync() {
     const cfg = settings();
     if (busy || !cfg.enabled || !token()) return;
     busy = true;
-    const output = root.document.querySelector('.mmMt5 output');
+    const output = root.document.querySelector(".mmMt5 output");
     try {
-      if (!root.parent.__mmMt5 || typeof root.parent.__mmMt5.sync !== 'function') throw new Error('MT5 холболтын гүүр хараахан идэвхжээгүй байна.');
-      const response = await root.parent.__mmMt5.sync({ accountId: cfg.accountId, region: cfg.region, token: token() });
+      if (!root.parent.__mmMt5 || typeof root.parent.__mmMt5.sync !== "function")
+        throw new Error("MT5 холболтын гүүр хараахан идэвхжээгүй байна.");
+      const response = await root.parent.__mmMt5.sync({
+        accountId: cfg.accountId,
+        region: cfg.region,
+        token: token(),
+      });
       if (!response.ok) throw new Error(response.error);
-      pendingReload = (await writeJournal(cfg.accountId, response.account, response.deals)) || pendingReload;
-      if (output) output.textContent = response.truncated ? 'Хэсэгчилсэн түүх татлаа. Бүх түүх багтаагүй байж болно.' : 'Синк хийгдлээ.';
+      pendingReload =
+        (await writeJournal(cfg.accountId, response.account, response.deals)) || pendingReload;
+      if (output)
+        output.textContent = response.truncated
+          ? "Хэсэгчилсэн түүх татлаа. Бүх түүх багтаагүй байж болно."
+          : "Синк хийгдлээ.";
       reloadIfSafe();
-    } catch { if (output) output.textContent = 'Синк хийгдсэнгүй. USD данс, токен, бүс болон холболтоо шалгана уу. Холболтын гүүр идэвхжсэн байх шаардлагатай.'; }
-    finally { busy = false; }
+    } catch {
+      if (output)
+        output.textContent =
+          "Синк хийгдсэнгүй. USD данс, токен, бүс болон холболтоо шалгана уу. Холболтын гүүр идэвхжсэн байх шаардлагатай.";
+    } finally {
+      busy = false;
+    }
   }
   function open() {
-    if (root.document.querySelector('.mmMt5')) return;
-    const panel = root.document.createElement('dialog'); panel.className = 'mmMt5';
-    panel.innerHTML = '<form><h2>MT5 автомат синк</h2><ol><li><a href="https://app.metaapi.cloud/" target="_blank" rel="noopener noreferrer">MetaApi</a>-д өөрийн бүртгэл үүсгэнэ. Үйлчилгээний үнэ, нөхцөлийг шалгана уу.</li><li>MT5 дансаа нэмж брокерын сервер, дансны дугаар, унших эрхтэй нууц үгээ оруулна. Эдгээрийг энэ аппд бүү оруул.</li><li>Дансаа deploy хийж connected болтол хүлээнэ. Account ID, region болон API токеноо MetaApi самбараас хуулна.</li><li>Доор оруулаад синк асаана. Зөвхөн USD данс дэмжинэ. Токен серверт зөвхөн хүсэлтийн хугацаанд дамжина.</li></ol><label>Account ID<input name="accountId" required placeholder="UUID"></label><label>Region<input name="region" required pattern="[a-z][a-z0-9-]{0,31}" placeholder="new-york"></label><label>API токен<input name="token" type="password" required autocomplete="off"></label><label><input name="remember" type="checkbox">Токеныг энэ төхөөрөмжид санах (localStorage; зөвхөн итгэлтэй төхөөрөмж)</label><label><input name="enabled" type="checkbox">5 минут тутам автоматаар синк хийх</label><p>Санахгүй бол токен зөвхөн энэ табын sessionStorage-д хадгалагдана. Апп нээлттэй үед синк ажиллана. Синкээс өмнө тэмдэглэлээ хадгалж, засварлах цонхоо хаана уу.</p><output aria-live="polite"></output><footer><button type="submit">Хадгалах, синк</button><button type="button" data-close>Хаах</button></footer></form>';
+    if (root.document.querySelector(".mmMt5")) return;
+    const panel = root.document.createElement("dialog");
+    panel.className = "mmMt5";
+    panel.innerHTML =
+      '<form><h2>MT5 автомат синк</h2><ol><li><a href="https://app.metaapi.cloud/" target="_blank" rel="noopener noreferrer">MetaApi</a>-д өөрийн бүртгэл үүсгэнэ. Үйлчилгээний үнэ, нөхцөлийг шалгана уу.</li><li>MT5 дансаа нэмж брокерын сервер, дансны дугаар, унших эрхтэй нууц үгээ оруулна. Эдгээрийг энэ аппд бүү оруул.</li><li>Дансаа deploy хийж connected болтол хүлээнэ. Account ID, region болон API токеноо MetaApi самбараас хуулна.</li><li>Доор оруулаад синк асаана. Зөвхөн USD данс дэмжинэ. Токен серверт зөвхөн хүсэлтийн хугацаанд дамжина.</li></ol><label>Account ID<input name="accountId" required placeholder="UUID"></label><label>Region<input name="region" required pattern="[a-z][a-z0-9-]{0,31}" placeholder="new-york"></label><label>API токен<input name="token" type="password" required autocomplete="off"></label><label><input name="remember" type="checkbox">Токеныг энэ төхөөрөмжид санах (localStorage; зөвхөн итгэлтэй төхөөрөмж)</label><label><input name="enabled" type="checkbox">5 минут тутам автоматаар синк хийх</label><p>Санахгүй бол токен зөвхөн энэ табын sessionStorage-д хадгалагдана. Апп нээлттэй үед синк ажиллана. Синкээс өмнө тэмдэглэлээ хадгалж, засварлах цонхоо хаана уу.</p><output aria-live="polite"></output><footer><button type="submit">Хадгалах, синк</button><button type="button" data-close>Хаах</button></footer></form>';
     root.document.body.appendChild(panel);
-    const cfg = settings(), form = panel.querySelector('form');
-    form.elements.accountId.value = cfg.accountId || ''; form.elements.region.value = cfg.region || ''; form.elements.token.value = token();
-    form.elements.remember.checked = !!cfg.remember; form.elements.enabled.checked = !!cfg.enabled;
-    form.onsubmit = event => { event.preventDefault(); try { persist(form); void sync(); } catch { panel.querySelector('output').textContent = 'Тохиргоог хадгалж чадсангүй.'; } };
-    panel.querySelector('[data-close]').onclick = () => panel.close();
-    panel.onclose = () => { panel.remove(); reloadIfSafe(); }; panel.showModal();
+    const cfg = settings(),
+      form = panel.querySelector("form");
+    form.elements.accountId.value = cfg.accountId || "";
+    form.elements.region.value = cfg.region || "";
+    form.elements.token.value = token();
+    form.elements.remember.checked = !!cfg.remember;
+    form.elements.enabled.checked = !!cfg.enabled;
+    form.onsubmit = (event) => {
+      event.preventDefault();
+      try {
+        persist(form);
+        void sync();
+      } catch {
+        panel.querySelector("output").textContent = "Тохиргоог хадгалж чадсангүй.";
+      }
+    };
+    panel.querySelector("[data-close]").onclick = () => panel.close();
+    panel.onclose = () => {
+      panel.remove();
+      reloadIfSafe();
+    };
+    panel.showModal();
   }
   function attach() {
     try {
-      const frame = root.document.getElementById('fr_trading'), doc = frame && frame.contentDocument, nav = doc && doc.querySelector('nav');
-      if (nav && !nav.querySelector('[data-mm-mt5]')) {
-        const button = doc.createElement('button'); button.type = 'button'; button.dataset.mmMt5 = ''; button.textContent = 'MT5'; button.onclick = open; nav.appendChild(button);
+      const frame = root.document.getElementById("fr_trading"),
+        doc = frame && frame.contentDocument,
+        nav = doc && doc.querySelector("nav");
+      if (nav && !nav.querySelector("[data-mm-mt5]")) {
+        const button = doc.createElement("button");
+        button.type = "button";
+        button.dataset.mmMt5 = "";
+        button.textContent = "MT5";
+        button.onclick = open;
+        nav.appendChild(button);
       }
       reloadIfSafe();
-    } catch { /* Frame not ready or not same-origin. */ }
+    } catch {
+      /* Frame not ready or not same-origin. */
+    }
   }
-  root.setInterval(attach, 2000); root.setInterval(() => { void sync(); }, 300000); attach();
-})(typeof window !== 'undefined' ? window : null);
+  root.setInterval(attach, 2000);
+  root.setInterval(() => {
+    void sync();
+  }, 300000);
+  attach();
+})(typeof window !== "undefined" ? window : null);
 </script>
 </body></html>

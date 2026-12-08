@@ -18,10 +18,20 @@ declare global {
     __mmMembership?: {
       get: () => Promise<Membership>;
       list: (data: { search: string; page: number }) => ReturnType<typeof listMembers>;
-      update: (data: { userId: string; plan: "free" | "pro"; trialEndsAt: string; expiresAt: string | null }) => ReturnType<typeof updateMembership>;
+      update: (data: {
+        userId: string;
+        plan: "free" | "pro";
+        trialEndsAt: string;
+        expiresAt: string | null;
+      }) => ReturnType<typeof updateMembership>;
     };
     __mmMt5?: {
-      sync: (data: { accountId: string; token: string; region: string; startTime?: string }) => ReturnType<typeof syncMt5>;
+      sync: (data: {
+        accountId: string;
+        token: string;
+        region: string;
+        startTime?: string;
+      }) => ReturnType<typeof syncMt5>;
     };
     __mmAuth?: {
       signIn: (e: string, p: string) => Promise<Res>;
@@ -36,10 +46,14 @@ declare global {
 function mn(msg: string): string {
   const m = msg.toLowerCase();
   if (m.includes("invalid login")) return "Имэйл эсвэл нууц үг буруу байна.";
-  if (m.includes("not confirmed")) return "Имэйлээ баталгаажуулаагүй байна. Ирсэн холбоос дээр дарна уу.";
-  if (m.includes("already registered")) return "Энэ имэйлээр бүртгэл аль хэдийн үүссэн байна. Нэвтэрнэ үү.";
-  if (m.includes("pwned") || m.includes("weak") || m.includes("compromised")) return "Энэ нууц үг хэт сул эсвэл алдагдсан байна. Өөр нууц үг сонгоно уу.";
-  if (m.includes("rate") || m.includes("too many")) return "Хэт олон оролдлого хийлээ. Түр хүлээгээд дахин оролдоно уу.";
+  if (m.includes("not confirmed"))
+    return "Имэйлээ баталгаажуулаагүй байна. Ирсэн холбоос дээр дарна уу.";
+  if (m.includes("already registered"))
+    return "Энэ имэйлээр бүртгэл аль хэдийн үүссэн байна. Нэвтэрнэ үү.";
+  if (m.includes("pwned") || m.includes("weak") || m.includes("compromised"))
+    return "Энэ нууц үг хэт сул эсвэл алдагдсан байна. Өөр нууц үг сонгоно уу.";
+  if (m.includes("rate") || m.includes("too many"))
+    return "Хэт олон оролдлого хийлээ. Түр хүлээгээд дахин оролдоно уу.";
   return "Алдаа гарлаа. Дахин оролдоно уу.";
 }
 
@@ -55,55 +69,122 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
 
   useEffect(() => {
     window.__mmMt5 = {
-      sync: (data) => runMt5Sync({ data: {
-        accountId: String(data.accountId), token: String(data.token), region: String(data.region),
-        ...(data.startTime ? { startTime: String(data.startTime) } : {}),
-      } }),
+      sync: (data) =>
+        runMt5Sync({
+          data: {
+            accountId: String(data.accountId),
+            token: String(data.token),
+            region: String(data.region),
+            ...(data.startTime ? { startTime: String(data.startTime) } : {}),
+          },
+        }),
     };
-    return () => { delete window.__mmMt5; };
+    return () => {
+      delete window.__mmMt5;
+    };
   }, [runMt5Sync]);
 
   useEffect(() => {
     window.__mmMembership = {
       get: () => getPlan(),
-      list: (data) => getMembers({ data: { search: String(data.search), page: Number(data.page) } }),
+      list: (data) =>
+        getMembers({ data: { search: String(data.search), page: Number(data.page) } }),
       update: async (data) => {
-        const result = await saveMembership({ data: {
-          userId: String(data.userId), plan: data.plan,
-          trialEndsAt: String(data.trialEndsAt), expiresAt: data.expiresAt === null ? null : String(data.expiresAt),
-        } });
-        const next = await getPlan(); setMembership(next);
+        const result = await saveMembership({
+          data: {
+            userId: String(data.userId),
+            plan: data.plan,
+            trialEndsAt: String(data.trialEndsAt),
+            expiresAt: data.expiresAt === null ? null : String(data.expiresAt),
+          },
+        });
+        const next = await getPlan();
+        setMembership(next);
         (frame.current?.contentWindow as FrameWin | null)?.__mmMembershipSync?.(next);
         return result;
       },
     };
-    return () => { delete window.__mmMembership; };
+    return () => {
+      delete window.__mmMembership;
+    };
   }, [getPlan, getMembers, saveMembership]);
 
   useEffect(() => {
     window.__mmAuth = {
-      async signIn(e, p) { const { error } = await supabase.auth.signInWithPassword({ email: e, password: p }); return error ? { error: mn(error.message) } : {}; },
-      async signUp(e, p) {
-        const { data, error } = await supabase.auth.signUp({ email: e, password: p, options: { emailRedirectTo: window.location.origin } });
-        if (error) return { error: mn(error.message) }; return { confirm: !data.session };
+      async signIn(e, p) {
+        const { error } = await supabase.auth.signInWithPassword({ email: e, password: p });
+        return error ? { error: mn(error.message) } : {};
       },
-      async google() { const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin }); return r.error ? { error: "Google-ээр нэвтэрч чадсангүй." } : {}; },
-      async reset(e) { const { error } = await supabase.auth.resetPasswordForEmail(e, { redirectTo: window.location.origin }); return error ? { error: mn(error.message) } : {}; },
-      async signOut() { await supabase.auth.signOut(); },
+      async signUp(e, p) {
+        const { data, error } = await supabase.auth.signUp({
+          email: e,
+          password: p,
+          options: { emailRedirectTo: window.location.origin },
+        });
+        if (error) return { error: mn(error.message) };
+        return { confirm: !data.session };
+      },
+      async google() {
+        const r = await lovable.auth.signInWithOAuth("google", {
+          redirect_uri: window.location.origin,
+        });
+        return r.error ? { error: "Google-ээр нэвтэрч чадсангүй." } : {};
+      },
+      async reset(e) {
+        const { error } = await supabase.auth.resetPasswordForEmail(e, {
+          redirectTo: window.location.origin,
+        });
+        return error ? { error: mn(error.message) } : {};
+      },
+      async signOut() {
+        await supabase.auth.signOut();
+      },
     };
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => setEmail(session?.user.email ?? null));
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) =>
+      setEmail(session?.user.email ?? null),
+    );
     supabase.auth.getSession().then(({ data }) => setEmail(data.session?.user.email ?? null));
-    return () => { sub.subscription.unsubscribe(); delete window.__mmAuth; };
+    return () => {
+      sub.subscription.unsubscribe();
+      delete window.__mmAuth;
+    };
   }, []);
 
   useEffect(() => {
     if (!loaded || email === undefined) return;
-    (frame.current?.contentWindow as FrameWin | null)?.__mmSync?.(email);
-    setMembership(null); (frame.current?.contentWindow as FrameWin | null)?.__mmMembershipSync?.(null);
-    if (!email) return;
-    let active = true;
-    getPlan().then((next) => { if (!active) return; setMembership(next); (frame.current?.contentWindow as FrameWin | null)?.__mmMembershipSync?.(next); }).catch(() => { if (active) setMembership(null); });
-    return () => { active = false; };
+    let active = true,
+      attempts = 0;
+    const syncSession = () => {
+      const target = frame.current?.contentWindow as FrameWin | null;
+      if (!target?.__mmSync) return false;
+      target.__mmSync(email);
+      return true;
+    };
+    syncSession();
+    const retry = window.setInterval(() => {
+      attempts += 1;
+      if (syncSession() || attempts >= 20) window.clearInterval(retry);
+    }, 100);
+    setMembership(null);
+    (frame.current?.contentWindow as FrameWin | null)?.__mmMembershipSync?.(null);
+    if (!email)
+      return () => {
+        active = false;
+        window.clearInterval(retry);
+      };
+    getPlan()
+      .then((next) => {
+        if (!active) return;
+        setMembership(next);
+        (frame.current?.contentWindow as FrameWin | null)?.__mmMembershipSync?.(next);
+      })
+      .catch(() => {
+        if (active) setMembership(null);
+      });
+    return () => {
+      active = false;
+      window.clearInterval(retry);
+    };
   }, [loaded, email, getPlan]);
 
   const readContext = useCallback(async (): Promise<unknown> => {
@@ -113,11 +194,26 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
     return JSON.parse(JSON.stringify(value)) as unknown;
   }, []);
 
-  return <div className="relative h-screen w-screen bg-background">
-    <iframe ref={frame} onLoad={() => setLoaded(true)} src="/minii-mungu.html" title="Миний мөнгө" className="block h-full w-full border-0" />
-    {email && membership !== null && <div className="pointer-events-none fixed bottom-3 right-3 rounded-full border border-border bg-card/90 px-3 py-1.5 text-muted-foreground text-xs backdrop-blur">
-      {membership.status === "active" ? "Pro" : membership.status === "trial" ? "Үнэгүй эрх" : "Free"}{membership.daysLeft > 0 ? `: ${membership.daysLeft} хоног` : ""}
-    </div>}
-    {email && <AiAssistant {...(threadId ? { threadId } : {})} readContext={readContext} />}
-  </div>;
+  return (
+    <div className="relative h-screen w-screen bg-background">
+      <iframe
+        ref={frame}
+        onLoad={() => setLoaded(true)}
+        src="/minii-mungu.html"
+        title="Миний мөнгө"
+        className="block h-full w-full border-0"
+      />
+      {email && membership !== null && (
+        <div className="pointer-events-none fixed bottom-3 right-3 rounded-full border border-border bg-card/90 px-3 py-1.5 text-muted-foreground text-xs backdrop-blur">
+          {membership.status === "active"
+            ? "Pro"
+            : membership.status === "trial"
+              ? "Үнэгүй эрх"
+              : "Free"}
+          {membership.daysLeft > 0 ? `: ${membership.daysLeft} хоног` : ""}
+        </div>
+      )}
+      {email && <AiAssistant {...(threadId ? { threadId } : {})} readContext={readContext} />}
+    </div>
+  );
 }
