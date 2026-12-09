@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as ChatThreadIdRouteImport } from './routes/chat.$threadId'
+import { Route as ChatNewRouteImport } from './routes/chat.new'
 import { Route as ApiAiChatRouteImport } from './routes/api/ai/chat'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const ChatThreadIdRoute = ChatThreadIdRouteImport.update({
   path: '/chat/$threadId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChatNewRoute = ChatNewRouteImport.update({
+  id: '/chat/new',
+  path: '/chat/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAiChatRoute = ApiAiChatRouteImport.update({
   id: '/api/ai/chat',
   path: '/api/ai/chat',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRoute
   '/chat/$threadId': typeof ChatThreadIdRoute
+  '/chat/new': typeof ChatNewRoute
   '/api/ai/chat': typeof ApiAiChatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/app': typeof AppRoute
   '/chat/$threadId': typeof ChatThreadIdRoute
+  '/chat/new': typeof ChatNewRoute
   '/api/ai/chat': typeof ApiAiChatRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,23 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/app': typeof AppRoute
   '/chat/$threadId': typeof ChatThreadIdRoute
+  '/chat/new': typeof ChatNewRoute
   '/api/ai/chat': typeof ApiAiChatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/app' | '/chat/$threadId' | '/api/ai/chat'
+  fullPaths: '/' | '/app' | '/chat/$threadId' | '/chat/new' | '/api/ai/chat'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/app' | '/chat/$threadId' | '/api/ai/chat'
-  id: '__root__' | '/' | '/app' | '/chat/$threadId' | '/api/ai/chat'
+  to: '/' | '/app' | '/chat/$threadId' | '/chat/new' | '/api/ai/chat'
+  id:
+    '__root__' | '/' | '/app' | '/chat/$threadId' | '/chat/new' | '/api/ai/chat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRoute
   ChatThreadIdRoute: typeof ChatThreadIdRoute
+  ChatNewRoute: typeof ChatNewRoute
   ApiAiChatRoute: typeof ApiAiChatRoute
 }
 
@@ -92,6 +103,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChatThreadIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/chat/new': {
+      id: '/chat/new'
+      path: '/chat/new'
+      fullPath: '/chat/new'
+      preLoaderRoute: typeof ChatNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/ai/chat': {
       id: '/api/ai/chat'
       path: '/api/ai/chat'
@@ -106,6 +124,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRoute,
   ChatThreadIdRoute: ChatThreadIdRoute,
+  ChatNewRoute: ChatNewRoute,
   ApiAiChatRoute: ApiAiChatRoute,
 }
 export const routeTree = rootRouteImport

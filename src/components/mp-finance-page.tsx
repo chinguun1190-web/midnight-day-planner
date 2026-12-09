@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
+import { useNavigate, useParams } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { getMembership, listMembers, updateMembership } from "@/lib/membership.functions";
 import { syncMt5 } from "@/lib/mt5.functions";
 import { AiAssistant } from "@/components/ai-assistant";
+import { VPet } from "@/components/vpet/vpet";
 import { startCloudSync } from "@/lib/cloud-sync";
 
 type Res = { error?: string; confirm?: boolean };
@@ -63,10 +65,12 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
   const [email, setEmail] = useState<string | null | undefined>(undefined);
   const [loaded, setLoaded] = useState(false);
   const [membership, setMembership] = useState<Membership | null>(null);
+  const [financeContext, setFinanceContext] = useState<unknown>(null);
   const getPlan = useServerFn(getMembership);
   const getMembers = useServerFn(listMembers);
   const saveMembership = useServerFn(updateMembership);
   const runMt5Sync = useServerFn(syncMt5);
+  const navigate = useNavigate();
 
   useEffect(() => {
     window.__mmMt5 = {
@@ -209,6 +213,26 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
     return JSON.parse(JSON.stringify(value)) as unknown;
   }, []);
 
+  // vPet-ийн санхүүгийн контекстг шийдэх
+  useEffect(() => {
+    if (!email || !loaded) return;
+    let active = true;
+    const fetchContext = async () => {
+      const ctx = await readContext();
+      if (active) setFinanceContext(ctx);
+    };
+    fetchContext();
+    const interval = window.setInterval(fetchContext, 30000); // 30 секунд бүр
+    return () => {
+      active = false;
+      window.clearInterval(interval);
+    };
+  }, [email, loaded, readContext]);
+
+  const handleOpenChat = useCallback(() => {
+    navigate({ to: "/chat/new" });
+  }, [navigate]);
+
   return (
     <div className="relative h-screen w-screen bg-background">
       <iframe
@@ -229,6 +253,7 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
         </div>
       )}
       {email && <AiAssistant {...(threadId ? { threadId } : {})} readContext={readContext} />}
+      {email && <VPet financeContext={financeContext} onOpenChat={handleOpenChat} onClose={() => {}} />}
     </div>
   );
 }
