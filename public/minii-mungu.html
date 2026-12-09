@@ -334,7 +334,7 @@ var EM=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,UN=/^[a-z0-9_.]{3,20}$/i;
 function setSession(u){S={user:u,at:Date.now()};sv('mm-session',S);var g=q('#authGate');if(g)g.remove();D.querySelectorAll('.mo').forEach(function(m){m.remove()});toast('Тавтай морил, '+u+'');upd()}
 function login(){modal('Нэвтрэх','<p class="sub">Өөрийн бүртгэлээр нэвтэрнэ үү.</p>'+fl('lid','Email','email','name@email.com')+pw('lpw','Нууц үг')+'<div class="row"><label class="ck"><input type="checkbox" id="lrm" checked> Намайг сана</label><a href="#" id="lfg">Нууц үгээ мартсан?</a></div><div class="er" id="er"></div><button class="btn pri" id="ok">Нэвтрэх</button><div class="or"><span>эсвэл</span></div><div class="soc" style="grid-template-columns:1fr"><button class="btn" id="lgg">Google-ээр үргэлжлүүлэх</button></div><p class="sw2">Бүртгэлгүй юу? <a href="#" id="go">Бүртгүүлэх</a></p>',function(o,c){wire(o,'');q('#ok',o).onclick=function(){var a=q('#lid',o).value.trim(),p=q('#lpw',o).value;if(!a||!p)return er(o,'Email/username болон нууц үгээ оруулна уу.');if(!EM.test(a))return er(o,'Бүртгэлтэй email хаягаа оруулна уу.');var A=parent.__mmAuth;if(!A)return er(o,"Нэвтрэх үйлчилгээ олдсонгүй.");er(o,'Түр хүлээнэ үү…');A.signIn(a,p).then(function(r){if(r.error)return er(o,r.error);P.email=a;sv('mm-profile',P);setSession(P.user||a.split('@')[0])})};q('#lgg',o).onclick=function(){var A=parent.__mmAuth;if(!A)return er(o,"Нэвтрэх үйлчилгээ олдсонгүй.");A.google().then(function(r){if(r&&r.error)er(o,r.error)})};q('#lfg',o).onclick=function(e){e.preventDefault();var a=q('#lid',o).value.trim();if(!EM.test(a))return er(o,'Эхлээд email хаягаа оруулна уу.');var A=parent.__mmAuth;if(!A)return er(o,"Нэвтрэх үйлчилгээ олдсонгүй.");A.reset(a).then(function(r){er(o,r.error||'Нууц үг сэргээх холбоосыг имэйл рүү тань илгээлээ.')})};q('#go',o).onclick=function(e){e.preventDefault();c();register()};o.addEventListener('keydown',function(e){if(e.key==='Enter')q('#ok',o).click()})})}
 function register(){modal('Бүртгүүлэх','<p class="sub">Шинэ бүртгэл үүсгэнэ үү.</p>'+fl('ru','Username','text','жишээ: bold_99')+fl('re','Email','email','name@email.com')+pw('rp','Нууц үг')+meter()+pw('rc','Нууц үг давтах')+'<div class="sr"><span><i class=mi-trend></i> Би арилжаа хийдэг</span><label class="sw"><input type="checkbox" id="rt" checked><i></i></label></div><label class="ck"><input type="checkbox" id="rg"> Үйлчилгээний нөхцөл, нууцлалын бодлогыг зөвшөөрч байна</label><div class="er" id="er"></div><button class="btn pri" id="ok">Бүртгүүлэх</button><p class="sw2">Бүртгэлтэй юу? <a href="#" id="go">Нэвтрэх</a></p>',function(o,c){wire(o,'rp');q('#ok',o).onclick=function(){var u=q('#ru',o).value.trim(),e=q('#re',o).value.trim(),p=q('#rp',o).value;if(!UN.test(u))return er(o,'Username 3–20 тэмдэгт: латин үсэг, тоо, _ эсвэл .');if(!EM.test(e))return er(o,'Email хаяг буруу байна.');if(p.length<8||str(p)<2)return er(o,'Нууц үг хамгийн багадаа 8 тэмдэгт, үсэг ба тоотой байх ёстой.');if(p!==q('#rc',o).value)return er(o,'Нууц үг таарахгүй байна.');if(!q('#rg',o).checked)return er(o,'Нөхцөлийг зөвшөөрнө үү.');P.user=u;P.email=e;P.emailOk=false;sv('mm-profile',P);PR.trading=q('#rt',o).checked;sv('mm-prefs',PR);var A=parent.__mmAuth;if(!A)return er(o,"Нэвтрэх үйлчилгээ олдсонгүй.");er(o,'Түр хүлээнэ үү…');A.signUp(e,p).then(function(r){if(r.error)return er(o,r.error);if(r.confirm)return er(o,'Баталгаажуулах холбоосыг '+e+' хаяг руу илгээлээ. Имэйлээ шалгаад нэвтэрнэ үү.');setSession(u)})};q('#go',o).onclick=function(ev){ev.preventDefault();c();login()}})}
-function gate(){if(S||q('#authGate'))return;var g=D.createElement('div');g.id='authGate';g.innerHTML='<div class="gc"><svg class="gw" viewBox="0 0 240 98"><text x="120" y="36" text-anchor="middle" textLength="240" lengthAdjust="spacing" font-size="38" font-weight="800" fill="#fff" font-family="Manrope,Arial,sans-serif">My Personal</text><text x="120" y="88" text-anchor="middle" textLength="240" lengthAdjust="spacing" font-size="48" font-weight="800" fill="#5ccf8a" font-family="Manrope,Arial,sans-serif">FINANCE</text></svg><p class="gsub">Мөнгөний урсгалын хяналтын самбар</p><div class="gb"><button class="btn pri" id="gl">Нэвтрэх<span class="garr">→</span></button><button class="btn" id="gr">Бүртгүүлэх</button></div><small>Ирээдүйгээ өнөөдрөөс удирдаарай</small></div>';D.body.appendChild(g);q('#gl',g).onclick=login;q('#gr',g).onclick=register}
+function gate(){if(S||q('#authGate'))return;var g=D.createElement('div');g.id='authGate';g.innerHTML='<div class="gc"><div class="auth-left"><div class="auth-left-bg" style="background-image:url(https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80)"></div><div class="auth-left-content"><h1>Design your future,<br>one blueprint at a time</h1><p>Join thousands managing their finances with precision</p></div></div><div class="auth-right"><div class="auth-right-inner"><svg class="gw" viewBox="0 0 240 98"><text x="120" y="36" text-anchor="middle" textLength="240" lengthAdjust="spacing" font-size="38" font-weight="800" fill="#fff" font-family="Manrope,Arial,sans-serif">My Personal</text><text x="120" y="88" text-anchor="middle" textLength="240" lengthAdjust="spacing" font-size="48" font-weight="800" fill="#5ccf8a" font-family="Manrope,Arial,sans-serif">FINANCE</text></svg><p class="gsub">Мөнгөний урсгалын хяналтын самбар</p><div class="gb"><button class="btn pri" id="gl">Нэвтрэх</button><button class="btn" id="gr">Бүртгүүлэх</button></div><small>Ирээдүйгээ өнөөдрөөс удирдаарай</small></div></div></div>';D.body.appendChild(g);q('#gl',g).onclick=login;q('#gr',g).onclick=register}
 function logout(){try{parent.__mmAuth&&parent.__mmAuth.signOut()}catch(e){}S=null;try{localStorage.removeItem('mm-session')}catch(e){}gate()}
 window.__mmSync=function(u){if(u){if(!S)setSession(P.user||u.split('@')[0])}else if(S){S=null;try{localStorage.removeItem('mm-session')}catch(e){}gate()}else gate()};
 D.addEventListener('change',function(e){if(e.target&&e.target.id==='pver'){var v=e.target.value;try{localStorage.setItem('mm-version',v)}catch(x){}document.documentElement.classList.toggle('v2',v==='v2');document.documentElement.classList.toggle('v3',v==='v3');toast(v==='v3'?'MPFinance v3 идэвхжлээ':v==='v2'?'MPFinance v2.0 идэвхжлээ':'beta v1.0 идэвхжлээ')}});
@@ -623,6 +623,32 @@ html.v3 body .mo{background:#18181b66!important;backdrop-filter:blur(6px)}
 html.v3 body #authGate{background:#e9e9eb!important}
 html.v3 body #authGate .gc{background:#fff!important;color:#18181b!important;border:1px solid #e4e4e7!important;border-radius:20px!important;box-shadow:0 30px 80px -20px #0000002e!important}
 html.v3 body #authGate .gc text{fill:#18181b!important}
+
+/* Split-panel auth gate styles */
+html.v3 body #authGate .gc{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0!important;max-width:940px!important;width:calc(100% - 40px)!important;min-height:560px!important;padding:0!important;border-radius:24px!important;overflow:hidden!important;box-shadow:0 40px 120px -20px #00000033!important}
+html.v3 body #authGate .auth-left{position:relative!important;background:#0f0f0f!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;padding:48px!important;color:#fff!important}
+html.v3 body #authGate .auth-left-bg{position:absolute!important;inset:0!important;background-size:cover!important;background-position:center!important;opacity:0.35!important;filter:grayscale(20%)!important}
+html.v3 body #authGate .auth-left-content{position:relative!important;z-index:1!important;max-width:360px!important}
+html.v3 body #authGate .auth-left h1{font-size:clamp(28px,4vw,40px)!important;font-weight:700!important;line-height:1.15!important;margin:0 0 16px!important;letter-spacing:-0.5px!important}
+html.v3 body #authGate .auth-left p{font-size:16px!important;color:#b0b0b0!important;line-height:1.6!important;margin:0!important}
+html.v3 body #authGate .auth-right{background:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:48px!important}
+html.v3 body #authGate .auth-right-inner{width:100%!important;max-width:380px!important;text-align:center!important}
+html.v3 body #authGate .gw{width:200px!important;height:auto!important;margin:0 auto 16px!important}
+html.v3 body #authGate .gsub{color:#71717a!important;font-size:15px!important;margin:0 0 24px!important;font-weight:500!important}
+html.v3 body #authGate .gb{display:flex!important;flex-direction:column!important;gap:12px!important;margin:0 0 20px!important}
+html.v3 body #authGate .gb .btn{min-height:48px!important;font-size:15px!important;font-weight:600!important;border-radius:12px!important}
+html.v3 body #authGate .gb .btn.pri{background:#18181b!important;border-color:#18181b!important;color:#fff!important}
+html.v3 body #authGate .gb .btn.pri:hover{background:#2a2a2d!important}
+html.v3 body #authGate .gb .btn:not(.pri){background:#f1f1f2!important;border-color:#dcdcdf!important;color:#18181b!important}
+html.v3 body #authGate .gb .btn:not(.pri):hover{background:#e7e7e9!important}
+html.v3 body #authGate small{color:#a1a1aa!important;font-size:13px!important;display:block!important;text-align:center!important}
+html.v3 body #authGate .gc text{fill:#18181b!important}
+
+@media(max-width:760px){
+  html.v3 body #authGate .gc{grid-template-columns:1fr!important;min-height:auto!important;max-width:calc(100% - 24px)!important}
+  html.v3 body #authGate .auth-left{padding:40px 24px!important;min-height:280px!important}
+  html.v3 body #authGate .auth-right{padding:32px 24px!important}
+}
 html.v3 body ::selection{background:#18181b26}
 html.v3 body a{color:#18181b!important;text-decoration:underline}
 
@@ -1773,14 +1799,30 @@ html.v3.mm-dark #mmSetBtn:hover,html.v3.mm-dark #mmSetBtn.on{background:var(--d-
 
 /* Sign-in remains usable and intentional in v3 too */
 html.v3.mm-dark body #authGate{padding:20px!important;background:radial-gradient(900px 520px at 50% -10%,var(--d-card),transparent 65%),var(--d-bg)!important}
-html.v3.mm-dark body #authGate .gc{display:block!important;width:min(420px,100%)!important;max-width:420px!important;min-height:0!important;padding:28px!important;background:var(--d-card)!important;border:1px solid var(--d-line2)!important;border-radius:20px!important;box-shadow:0 24px 70px -28px var(--mm-shadow)!important;text-align:center!important}
-html.v3.mm-dark body #authGate .gc::before{display:none!important}
-html.v3.mm-dark body #authGate .gw{width:190px!important;max-height:86px!important;margin:0 auto 10px!important}
-html.v3.mm-dark body #authGate .gc p{margin:10px 0 18px!important;color:var(--d-sub)!important;line-height:1.55!important}
-html.v3.mm-dark body #authGate .gc small{margin-top:16px!important;color:var(--d-muted)!important}
-html.v3.mm-dark body #authGate .gc input{width:100%!important;min-height:42px!important;margin:6px 0 10px!important}
-html.v3.mm-dark body #authGate .gc .btn{min-height:42px!important;justify-content:center!important}
+html.v3.mm-dark body #authGate .gc{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0!important;max-width:940px!important;width:calc(100% - 40px)!important;min-height:560px!important;padding:0!important;border-radius:24px!important;overflow:hidden!important;box-shadow:0 40px 120px -20px var(--mm-shadow)!important;background:var(--d-card)!important;border:1px solid var(--d-line2)!important;text-align:left!important}
+html.v3.mm-dark body #authGate .auth-left{position:relative!important;background:var(--d-bg)!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;padding:48px!important;color:var(--d-text)!important}
+html.v3.mm-dark body #authGate .auth-left-bg{position:absolute!important;inset:0!important;background-size:cover!important;background-position:center!important;opacity:0.25!important;filter:grayscale(30%)!important}
+html.v3.mm-dark body #authGate .auth-left-content{position:relative!important;z-index:1!important;max-width:360px!important}
+html.v3.mm-dark body #authGate .auth-left h1{font-size:clamp(28px,4vw,40px)!important;font-weight:700!important;line-height:1.15!important;margin:0 0 16px!important;letter-spacing:-0.5px!important;color:var(--d-text)!important}
+html.v3.mm-dark body #authGate .auth-left p{font-size:16px!important;color:var(--d-muted)!important;line-height:1.6!important;margin:0!important}
+html.v3.mm-dark body #authGate .auth-right{background:var(--d-card)!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:48px!important}
+html.v3.mm-dark body #authGate .auth-right-inner{width:100%!important;max-width:380px!important;text-align:center!important}
+html.v3.mm-dark body #authGate .gw{width:200px!important;height:auto!important;margin:0 auto 16px!important}
+html.v3.mm-dark body #authGate .gsub{color:var(--d-muted)!important;font-size:15px!important;margin:0 0 24px!important;font-weight:500!important}
+html.v3.mm-dark body #authGate .gb{display:flex!important;flex-direction:column!important;gap:12px!important;margin:0 0 20px!important}
+html.v3.mm-dark body #authGate .gb .btn{min-height:48px!important;font-size:15px!important;font-weight:600!important;border-radius:12px!important}
+html.v3.mm-dark body #authGate .gb .btn.pri{background:var(--d-text)!important;border-color:var(--d-text)!important;color:var(--d-card)!important}
+html.v3.mm-dark body #authGate .gb .btn.pri:hover{background:var(--d-sub)!important;border-color:var(--d-sub)!important}
+html.v3.mm-dark body #authGate .gb .btn:not(.pri){background:var(--d-btn)!important;border-color:var(--d-line2)!important;color:var(--d-text)!important}
+html.v3.mm-dark body #authGate .gb .btn:not(.pri):hover{background:var(--d-tile)!important}
+html.v3.mm-dark body #authGate small{color:var(--d-muted)!important;font-size:13px!important;display:block!important;text-align:center!important}
 html.v3.mm-dark body #authGate .gc text{fill:var(--d-text)!important}
+
+@media(max-width:760px){
+  html.v3.mm-dark body #authGate .gc{grid-template-columns:1fr!important;min-height:auto!important;max-width:calc(100% - 24px)!important}
+  html.v3.mm-dark body #authGate .auth-left{padding:40px 24px!important;min-height:280px!important}
+  html.v3.mm-dark body #authGate .auth-right{padding:32px 24px!important}
+}
 
 /* Custom wallpaper still works, with legible monochrome surfaces */
 html.v3.mm-dark.mm-bg body{background:var(--mm-bg) center/cover fixed no-repeat!important}
