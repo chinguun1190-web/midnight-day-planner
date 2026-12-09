@@ -5,6 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { getMembership, listMembers, updateMembership } from "@/lib/membership.functions";
 import { syncMt5 } from "@/lib/mt5.functions";
 import { AiAssistant } from "@/components/ai-assistant";
+import { startCloudSync } from "@/lib/cloud-sync";
 
 type Res = { error?: string; confirm?: boolean };
 type Membership = Awaited<ReturnType<typeof getMembership>>;
@@ -186,6 +187,20 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
       window.clearInterval(retry);
     };
   }, [loaded, email, getPlan]);
+
+  const [userId, setUserId] = useState<string | null>(null);
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => setUserId(data.session?.user.id ?? null));
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setUserId(s?.user.id ?? null));
+    return () => sub.subscription.unsubscribe();
+  }, []);
+  useEffect(() => {
+    if (!userId) return;
+    return startCloudSync(userId, () => {
+      const f = frame.current;
+      if (f) f.src = f.src;
+    });
+  }, [userId]);
 
   const readContext = useCallback(async (): Promise<unknown> => {
     const read = (frame.current?.contentWindow as FrameWin | null)?.__mmAiContext;

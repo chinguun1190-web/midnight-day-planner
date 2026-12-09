@@ -39,7 +39,7 @@ use the editor.
 - Rebuild iframe bridge inputs as parent-realm objects before calling server functions because Seroval rejects cross-realm object prototypes.
 - Roles live only in `user_roles`; admin membership RPCs verify auth.uid() against protected roles and atomically audit changes, while ordinary users can only read their own membership and edit their display name.
 - Membership labels do not gate existing offline features or imply payment processing; feature entitlements and prices require explicit product rules.
-- Monthly-salary mode lives in `tools/dash/salary.{cjs,css}` (inlined as `mm-salary-css`/`mm-salary-js`, keep in sync), stored in localStorage `mm-salary` separate from the compiled app data — avoids touching the compiled bundle; `.cjs` so vitest can require its pure `compute`.
+- Monthly-salary mode lives in `tools/dash/salary.{cjs,css}` (inlined as `mm-salary-css`/`mm-salary-js`, keep in sync), stored in localStorage `mm-salary` separate from the compiled app data; `.cjs` for vitest.
 - Receivables («Авлага») menu + debt interest terms live in `tools/dash/lend.{cjs,css}` (inlined as `mm-lend-css`/`mm-lend-js`); data in localStorage `mm-lend` (debt terms keyed by compiled debt id), receipt files in IndexedDB `mm-files` shown only inside a folder modal — keeps images out of the page design and localStorage quota.
 - Daily-plan browser notifications live in `tools/dash/notif.js` (inlined as `mm-notif-js`, keep in sync); reads planner tasks from `my-personal-planner:*` localStorage, sent-state in `mm-notif` — no compiled-bundle edits.
 - Installable app is manifest-only (`public/manifest.webmanifest`, icon PNGs, head tags in `__root.tsx`); no service worker so previews never cache stale HTML.
@@ -53,3 +53,4 @@ use the editor.
 
 - Keep the v3 welcome screen override in `mm-login-v3`, using the tracked mountain asset pointer and scoped login tokens; preserve the existing auth button handlers and browser data. The light v3 gate card is translucent frosted glass over the photo; the dark gate card stays solid (`--d-card`, no backdrop blur) because it has no photo behind it.
 - AI chat uses account-scoped DB threads; MT5 uses `tools/dash/mt5.*` inlined plus a protected per-user MetaApi bridge; never log tokens.
+- `src/lib/cloud-sync.ts` mirrors browser data to `user_snapshots`; newer cloud copy wins; tokens excluded.
