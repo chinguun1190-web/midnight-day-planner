@@ -49,6 +49,7 @@ export function MimiCharacter({
   const animationFrameRef = useRef<number | undefined>(undefined);
   const lastTimeRef = useRef<number>(0);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   // Initialize sprite sheet and animation controller
@@ -75,7 +76,12 @@ export function MimiCharacter({
       setIsLoaded(true);
       // Start with idle animation
       animationController.setAnimation('idle', true);
-    }).catch(console.error);
+    }).catch((err) => {
+      console.warn('Sprite sheet failed to load, using fallback rendering:', err);
+      setLoadFailed(true);
+      setIsLoaded(true); // Still set loaded to trigger fallback rendering
+      animationController.setAnimation('idle', true);
+    });
 
     return () => {
       if (animationFrameRef.current) {
@@ -122,7 +128,7 @@ export function MimiCharacter({
                            targetAnimation !== 'blinking' &&
                            targetAnimation !== 'surprised' &&
                            targetAnimation !== 'shy';
-          
+         
           controller.setAnimation(targetAnimation, isLooping, () => {
             // Animation ended, return to idle/emotion state
             if (!isInteracting) {
@@ -133,7 +139,7 @@ export function MimiCharacter({
         }
       }
 
-      // Draw character
+      // Draw character (sprite or fallback)
       drawCharacter(ctx);
 
       // Continue animation loop
@@ -152,7 +158,7 @@ export function MimiCharacter({
 
   const drawCharacter = useCallback((ctx: CanvasRenderingContext2D) => {
     const canvas = canvasRef.current;
-    if (!canvas || !spriteSheetRef.current?.isLoaded()) return;
+    if (!canvas) return;
 
     const controller = animationControllerRef.current;
     if (!controller) return;
@@ -160,8 +166,14 @@ export function MimiCharacter({
     const anim = controller.getCurrentAnimation();
     const frameIndex = controller.getCurrentFrame();
     const spriteAnim = DEFAULT_SPRITE_CONFIG[anim];
-    if (!spriteAnim || spriteAnim.frames.length === 0) return;
 
+    // Fallback rendering when sprites failed to load
+    if (loadFailed || !spriteAnim || spriteAnim.frames.length === 0) {
+      drawFallbackCharacter(ctx, canvas, anim, frameIndex, emotion, scale, position, direction);
+      return;
+    }
+
+    // Sprite-based rendering
     const frame = spriteAnim.frames[frameIndex % spriteAnim.frames.length];
     if (!frame) return;
     const frameWidth = frame.width;
@@ -175,27 +187,223 @@ export function MimiCharacter({
     const drawY = canvas.height - drawHeight + position.y;
 
     // Draw with flip for direction
+    const img = spriteSheetRef.current?.getImage();
+    if (!img) return;
+    
     ctx.save();
     
     if (direction === 'left') {
       ctx.scale(-1, 1);
       ctx.drawImage(
-        spriteSheetRef.current.getImage()!,
+        img,
         frame.x, frame.y, frameWidth, frameHeight,
         -drawX - drawWidth, drawY, drawWidth, drawHeight
       );
     } else {
       ctx.drawImage(
-        spriteSheetRef.current.getImage()!,
+        img,
         frame.x, frame.y, frameWidth, frameHeight,
         drawX, drawY, drawWidth, drawHeight
       );
     }
     
     ctx.restore();
-  }, [scale, position, direction]);
+  }, [scale, position, direction, loadFailed, emotion]);
 
-  // Handle canvas resize
+  // Fallback character drawing using canvas primitives
+  const drawFallbackCharacter = useCallback((
+    ctx: CanvasRenderingContext2D,
+    canvas: HTMLCanvasElement,
+    anim: keyof typeof DEFAULT_SPRITE_CONFIG,
+    frameIndex: number,
+    emotion: string,
+    scale: number,
+    position: { x: number; y: number },
+    direction: 'left' | 'right'
+  ) => {
+    const drawScale = scale;
+    const centerX = canvas.width / 2 + position.x;
+    const bottomY = canvas.height - 20;
+    
+    ctx.save();
+    
+    if (direction === 'left') {
+      ctx.scale(-1, 1);
+      ctx.translate(-canvas.width, 0);
+    }
+    
+    // Body color based on emotion
+    const bodyColors: Record<string, string> = {
+      happy: '#a88bfa',
+      very_happy: '#ec4899',
+      excited: '#fbbf24',
+      celebrating: '#ec4899',
+      sad: '#6366f1',
+      concerned: '#ef4444',
+      thinking: '#3b82f6',
+      talking: '#a88bfa',
+      neutral: '#a88bfa',
+      sleepy: '#6366f1',
+      wink: '#ec4899',
+      blush: '#ec4899',
+    };
+    
+    const bodyColor = bodyColors[emotion] || '#a88bfa';
+    const eyeColor = '#1a1a2e';
+    const blushColor = '#ec4899';
+    
+    const s = 40 * drawScale;
+    const cx = centerX;
+    const cy = bottomY - 60 * drawScale;
+    
+    // Breathing animation offset
+    const breathOffset = Math.sin(Date.now() * 0.003) * 2 * drawScale;
+    
+    // Body (rounded rectangle)
+    ctx.fillStyle = bodyColor;
+    ctx.beginPath();
+    ctx.roundRect(cx - 25 * drawScale, cy - 40 * drawScale + breathOffset, 50 * drawScale, 60 * drawScale, 15 * drawScale);
+    ctx.fill();
+    
+    // Head (circle)
+    ctx.fillStyle = bodyColor;
+    ctx.beginPath();
+    ctx.arc(cx, cy - 45 * drawScale + breathOffset, 28 * drawScale, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Hair (dark, long)
+    ctx.fillStyle = '#1a1a2e';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy - 55 * drawScale + breathOffset, 32 * drawScale, 40 * drawScale, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Bangs
+    ctx.fillStyle = '#1a1a2e';
+    ctx.beginPath();
+    ctx.moveTo(cx - 20 * drawScale, cy - 55 * drawScale + breathOffset);
+    ctx.bezierCurveTo(cx - 25 * drawScale, cy - 60 * drawScale, cx + 5 * drawScale, cy - 65 * drawScale, cx + 20 * drawScale, cy - 50 * drawScale);
+    ctx.bezierCurveTo(cx + 10 * drawScale, cy - 45 * drawScale, cx - 10 * drawScale, cy - 45 * drawScale, cx - 20 * drawScale, cy - 55 * drawScale);
+    ctx.fill();
+    
+    // Eyes
+    const eyeY = cy - 48 * drawScale + breathOffset;
+    const eyeSpacing = 10 * drawScale;
+    
+    // Eye whites
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.ellipse(cx - eyeSpacing, eyeY, 7 * drawScale, 9 * drawScale, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx + eyeSpacing, eyeY, 7 * drawScale, 9 * drawScale, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Pupils (animated based on emotion)
+    const pupilSize = emotion === 'surprised' ? 6 * drawScale : 
+                      emotion === 'wink' ? 0 : 
+                      emotion === 'sleepy' ? 2 * drawScale : 4 * drawScale;
+    
+    ctx.fillStyle = eyeColor;
+    if (emotion !== 'wink' && emotion !== 'sleepy') {
+      ctx.beginPath();
+      ctx.arc(cx - eyeSpacing, eyeY, pupilSize, 0, Math.PI * 2);
+      ctx.arc(cx + eyeSpacing, eyeY, pupilSize, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (emotion === 'wink') {
+      // Left eye closed, right eye open
+      ctx.beginPath();
+      ctx.moveTo(cx - eyeSpacing - 7 * drawScale, eyeY);
+      ctx.lineTo(cx - eyeSpacing + 7 * drawScale, eyeY);
+      ctx.strokeStyle = eyeColor;
+      ctx.lineWidth = 2 * drawScale;
+      ctx.stroke();
+      
+      ctx.beginPath();
+      ctx.arc(cx + eyeSpacing, eyeY, pupilSize, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (emotion === 'sleepy') {
+      // Both eyes closed lines
+      ctx.strokeStyle = eyeColor;
+      ctx.lineWidth = 2 * drawScale;
+      ctx.beginPath();
+      ctx.moveTo(cx - eyeSpacing - 7 * drawScale, eyeY);
+      ctx.lineTo(cx - eyeSpacing + 7 * drawScale, eyeY);
+      ctx.moveTo(cx + eyeSpacing - 7 * drawScale, eyeY);
+      ctx.lineTo(cx + eyeSpacing + 7 * drawScale, eyeY);
+      ctx.stroke();
+    }
+    
+    // Blush
+    if (['happy', 'very_happy', 'excited', 'celebrating', 'blush', 'wink'].includes(emotion)) {
+      ctx.fillStyle = blushColor;
+      ctx.globalAlpha = 0.4;
+      ctx.beginPath();
+      ctx.arc(cx - 22 * drawScale, eyeY + 8 * drawScale, 6 * drawScale, 0, Math.PI * 2);
+      ctx.arc(cx + 22 * drawScale, eyeY + 8 * drawScale, 6 * drawScale, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    
+    // Mouth
+    const mouthY = cy - 30 * drawScale + breathOffset;
+    ctx.strokeStyle = eyeColor;
+    ctx.lineWidth = 2 * drawScale;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    
+    if (['happy', 'very_happy', 'excited', 'celebrating'].includes(emotion)) {
+      // Big smile
+      ctx.moveTo(cx - 12 * drawScale, mouthY);
+      ctx.quadraticCurveTo(cx, mouthY - 8 * drawScale, cx + 12 * drawScale, mouthY);
+    } else if (['sad', 'concerned'].includes(emotion)) {
+      // Frown
+      ctx.moveTo(cx - 10 * drawScale, mouthY);
+      ctx.quadraticCurveTo(cx, mouthY + 6 * drawScale, cx + 10 * drawScale, mouthY);
+    } else if (emotion === 'surprised') {
+      // O shape
+      ctx.arc(cx, mouthY, 5 * drawScale, 0, Math.PI * 2);
+    } else if (emotion === 'talking') {
+      // Talking animation
+      const talkOpenness = Math.sin(Date.now() * 0.02) * 4 * drawScale + 4 * drawScale;
+      ctx.moveTo(cx - 6 * drawScale, mouthY);
+      ctx.quadraticCurveTo(cx, mouthY - talkOpenness, cx + 6 * drawScale, mouthY);
+    } else {
+      // Neutral small line
+      ctx.moveTo(cx - 6 * drawScale, mouthY);
+      ctx.lineTo(cx + 6 * drawScale, mouthY);
+    }
+    ctx.stroke();
+    
+    // Legs (simple)
+    ctx.fillStyle = '#1a1a2e';
+    const legY = cy + 20 * drawScale + breathOffset;
+    ctx.beginPath();
+    ctx.roundRect(cx - 15 * drawScale, legY, 12 * drawScale, 25 * drawScale, 5 * drawScale);
+    ctx.roundRect(cx + 3 * drawScale, legY, 12 * drawScale, 25 * drawScale, 5 * drawScale);
+    ctx.fill();
+    
+    // Arms (animated for certain emotions)
+    if (['celebrating', 'excited', 'very_happy', 'waving'].includes(anim)) {
+      const armAngle = Math.sin(Date.now() * 0.01) * 0.5;
+      ctx.fillStyle = bodyColor;
+      // Left arm up
+      ctx.save();
+      ctx.translate(cx - 25 * drawScale, cy - 30 * drawScale + breathOffset);
+      ctx.rotate(-0.8 - armAngle);
+      ctx.beginPath();
+      ctx.roundRect(-5 * drawScale, 0, 10 * drawScale, 35 * drawScale, 5 * drawScale);
+      ctx.fill();
+      ctx.restore();
+      // Right arm up
+      ctx.save();
+      ctx.translate(cx + 25 * drawScale, cy - 30 * drawScale + breathOffset);
+      ctx.rotate(0.8 + armAngle);
+      ctx.beginPath();
+      ctx.roundRect(-5 * drawScale, 0, 10 * drawScale, 35 * drawScale, 5 * drawScale);
+      ctx.fill();
+      ctx.restore();
+    }
+    
+    ctx.restore();
+  }, []);
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
