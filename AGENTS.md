@@ -52,5 +52,5 @@ use the editor.
 - Never add scripts that remove or reset user localStorage/IndexedDB data on load — users' records live only in the browser, so any such wipe deletes them on every update.
 
 - Keep the v3 welcome screen override in `mm-login-v3`, using the tracked mountain asset pointer and scoped login tokens; preserve the existing auth button handlers and browser data. The light v3 gate card is translucent frosted glass over the photo; the dark gate card stays solid (`--d-card`, no backdrop blur) because it has no photo behind it.
-- AI chat uses account-scoped DB threads; MT5 uses `tools/dash/mt5.*` inlined plus a protected per-user MetaApi bridge; never log tokens.
-- `src/lib/cloud-sync.ts` mirrors browser data to `user_snapshots`; newer cloud copy wins; tokens excluded.
+- AI chat: account DB threads, NVIDIA Nemotron via authed `/api/ai/chat`, limits in `src/lib/ai-limits.ts`. MT5: `tools/dash/mt5.*` + per-user MetaApi bridge.
+- `src/lib/cloud-sync.ts` mirrors browser data to `user_snapshots`; newer wins; no tokens.

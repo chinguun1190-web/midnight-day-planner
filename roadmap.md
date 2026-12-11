@@ -1,7 +1,7 @@
 # Roadmap
 
-- [ ] Test NVIDIA Nemotron connection using the approved official Ultra 550B A55B ID after the short alias returned 404
-- [ ] Integrate verified NVIDIA model into the existing assistant with authenticated proxy, multilingual replies, and per-user limits; preserve existing features and history
+- [x] Test NVIDIA Nemotron connection using the approved official Ultra 550B A55B ID after the short alias returned 404
+- [x] Integrate verified NVIDIA model into the existing assistant with authenticated proxy, multilingual replies, and per-user limits; preserve existing features and history
 
 - [x] Remove the CSV download button and its leftover empty row
 - [x] Remove the top breadcrumb/frame and dashboard edit button; move the month selector beside the profile icon
