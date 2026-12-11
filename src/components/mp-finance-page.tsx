@@ -5,7 +5,7 @@ import { useNavigate, useParams } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { getMembership, listMembers, updateMembership } from "@/lib/membership.functions";
 import { syncMt5 } from "@/lib/mt5.functions";
-import { MimiAssistant } from "@/components/mimi/MimiAssistant";
+// import { MimiAssistant } from "@/components/mimi/MimiAssistant"; // Temporarily disabled
 import { startCloudSync } from "@/lib/cloud-sync";
 import type { FinanceContext } from "@/lib/mimi/types";
 
@@ -252,7 +252,7 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
           {membership.daysLeft > 0 ? `: ${membership.daysLeft} хоног` : ""}
         </div>
       )}
-      {email && <MimiAssistant financeContext={financeContext as FinanceContext} readContext={readContext} onOpenFullChat={handleOpenChat} />}
+      {email && (/* <MimiAssistant financeContext={financeContext as FinanceContext} readContext={readContext} onOpenFullChat={handleOpenChat} /> */ null)}
     </div>
   );
 }
