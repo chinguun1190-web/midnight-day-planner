@@ -5,9 +5,9 @@ import { useNavigate, useParams } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { getMembership, listMembers, updateMembership } from "@/lib/membership.functions";
 import { syncMt5 } from "@/lib/mt5.functions";
-import { AiAssistant } from "@/components/ai-assistant";
-import { VPet } from "@/components/vpet/vpet";
+import { MimiAssistant } from "@/components/mimi/MimiAssistant";
 import { startCloudSync } from "@/lib/cloud-sync";
+import type { FinanceContext } from "@/lib/mimi/types";
 
 type Res = { error?: string; confirm?: boolean };
 type Membership = Awaited<ReturnType<typeof getMembership>>;
@@ -206,11 +206,11 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
     });
   }, [userId]);
 
-  const readContext = useCallback(async (): Promise<unknown> => {
+  const readContext = useCallback(async (): Promise<FinanceContext | null> => {
     const read = (frame.current?.contentWindow as FrameWin | null)?.__mmAiContext;
     if (!read) return { note: "Санхүүгийн iframe холболт бэлэн биш байна." };
     const value = await read();
-    return JSON.parse(JSON.stringify(value)) as unknown;
+    return JSON.parse(JSON.stringify(value)) as FinanceContext | null;
   }, []);
 
   // vPet-ийн санхүүгийн контекстг шийдэх
@@ -252,8 +252,7 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
           {membership.daysLeft > 0 ? `: ${membership.daysLeft} хоног` : ""}
         </div>
       )}
-      {email && <AiAssistant {...(threadId ? { threadId } : {})} readContext={readContext} />}
-      {email && <VPet financeContext={financeContext} onOpenChat={handleOpenChat} onClose={() => {}} />}
+      {email && <MimiAssistant financeContext={financeContext as FinanceContext} readContext={readContext} onOpenFullChat={handleOpenChat} />}
     </div>
   );
 }
