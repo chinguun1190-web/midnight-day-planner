@@ -31,7 +31,7 @@
     for (var i = 0; i < off; i++) cells += '<span class="e"></span>';
     for (var d = 1; d <= n; d++) {
       var k = ym + '-' + String(d).padStart(2, '0'), cls = (s.days[k] ? ' on' : '') + (k === r.payday ? ' pay' : '') + (k === t ? ' now' : '');
-      cells += '<button type="button" class="d' + cls + '" data-sal-day="' + k + '" aria-pressed="' + (!!s.days[k]) + '" aria-label="' + d + (k === r.payday ? ' · цалингийн өдөр' : '') + '">' + d + (k === r.payday ? '<i>₮</i>' : '') + '</button>';
+      cells += '<button type="button" class="d' + cls + '" data-sal-day="' + k + '" aria-pressed="' + (!!s.days[k]) + '" aria-label="' + d + (k === r.payday ? ' · цалингийн өдөр' : '') + '" title="Давхар дарж бүртгэл нэмэх">' + d + (k === r.payday ? '<i>₮</i>' : '') + '</button>';
     }
     var mealRow = s.meal === 'deduct' ? '<div><small>Хоолны мөнгө суутгал</small><b>− ' + money(r.deducted) + '</b></div>'
       : s.meal === 'daily' ? '<div><small>Хоолны мөнгө (өдөр бүр)</small><b>+ ' + money(r.allowance) + '</b></div>' : '';
@@ -52,10 +52,27 @@
   }
 
   function bind(card) {
+    var dayTimer = null;
     card.addEventListener('click', function (e) {
       var b = e.target.closest('[data-sal-day]'), m = e.target.closest('[data-sal-m]');
-      if (b) { var s = load(), k = b.dataset.salDay; if (s.days[k]) delete s.days[k]; else s.days[k] = 1; save(s); render(card); }
+      if (b) {
+        var k = b.dataset.salDay;
+        if (dayTimer) clearTimeout(dayTimer);
+        dayTimer = setTimeout(function () {
+          dayTimer = null;
+          var s = load();
+          if (s.days[k]) delete s.days[k]; else s.days[k] = 1;
+          save(s); render(card);
+        }, 240);
+      }
       if (m) { var p = ym.split('-').map(Number), d = new Date(Date.UTC(p[0], p[1] - 1 + Number(m.dataset.salM), 1)); ym = d.toISOString().slice(0, 7); render(card); }
+    });
+    card.addEventListener('dblclick', function (e) {
+      var b = e.target.closest('[data-sal-day]');
+      if (!b) return;
+      e.preventDefault();
+      if (dayTimer) { clearTimeout(dayTimer); dayTimer = null; }
+      if (typeof window.__mmOpenEntry === 'function') window.__mmOpenEntry('income', b.dataset.salDay);
     });
     card.addEventListener('change', function (e) {
       var f = e.target.dataset && e.target.dataset.sal; if (!f) return;

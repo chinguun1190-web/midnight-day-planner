@@ -6,6 +6,13 @@
     "vitest.config.ts",
     "eslint.config.js"
   ],
+  "exclude": [
+    "src/components/mimi",
+    "src/components/vpet",
+    "src/lib/mimi/functions.ts",
+    "src/lib/mimi/spine",
+    "src/lib/mimi/sprites.ts"
+  ],
   "compilerOptions": {
     "target": "ES2022",
     "jsx": "react-jsx",

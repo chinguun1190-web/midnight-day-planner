@@ -6,7 +6,7 @@
   function scan(pre){var o=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(pre)===0){try{o.push(JSON.parse(localStorage.getItem(k)))}catch(e){}}}return o}
   function short(n){var a=Math.abs(n);return(a>=1e6?(a/1e6).toFixed(1).replace('.0','')+'M':a>=1e3?Math.round(a/1e3)+'k':String(Math.round(a)))}
   function data(){var inc={},exp={},tr={};
-    scan('minii-mungu-offline-v1:').forEach(function(d){(d&&d.records||[]).forEach(function(r){if(!r||!r.date)return;var a=Number(r.amount)||0;if(r.type==='income')inc[r.date]=(inc[r.date]||0)+a;if(r.type==='expense')exp[r.date]=(exp[r.date]||0)+a})});
+    scan('minii-mungu-offline-v1:').forEach(function(d){(d&&d.records||[]).forEach(function(r){if(!r||!r.date)return;var a=Number(r.amount)||0;if(r.type==='income'||r.type==='payroll')inc[r.date]=(inc[r.date]||0)+a;if(r.type==='expense')exp[r.date]=(exp[r.date]||0)+a})});
     scan('my-trading-journal').forEach(function(d){(d&&d.trades||[]).forEach(function(t){if(t&&t.status==='closed'&&t.date)tr[t.date]=(tr[t.date]||0)+(Number(t.pnl)||0)})});
     var pay=null;try{var s=JSON.parse(localStorage.getItem('mm-salary')||'null');if(s&&s.enabled)pay=Number(s.payday)||25}catch(e){}
     var recv={};try{var lend=JSON.parse(localStorage.getItem('mm-lend')||'{}');if(window.__mmLend)recv=window.__mmLend.calendarReceivables(lend.recv)}catch(e){}

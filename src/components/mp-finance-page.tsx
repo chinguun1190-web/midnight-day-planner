@@ -208,7 +208,7 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
 
   const readContext = useCallback(async (): Promise<FinanceContext | null> => {
     const read = (frame.current?.contentWindow as FrameWin | null)?.__mmAiContext;
-    if (!read) return { note: "Санхүүгийн iframe холболт бэлэн биш байна." };
+    if (!read) return null;
     const value = await read();
     return JSON.parse(JSON.stringify(value)) as FinanceContext | null;
   }, []);
