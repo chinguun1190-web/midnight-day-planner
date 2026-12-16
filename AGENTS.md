@@ -54,3 +54,5 @@ use the editor.
 - Keep the v3 welcome screen override in `mm-login-v3`, using the tracked mountain asset pointer and scoped login tokens; preserve the existing auth button handlers and browser data. The light v3 gate card is translucent frosted glass over the photo; the dark gate card stays solid (`--d-card`, no backdrop blur) because it has no photo behind it.
 - AI chat: account DB threads, NVIDIA Nemotron via authed `/api/ai/chat`, limits in `src/lib/ai-limits.ts`. MT5: `tools/dash/mt5.*` + per-user MetaApi bridge.
 - `src/lib/cloud-sync.ts` mirrors browser data to `user_snapshots`; newer wins; no tokens.
+- Calendar add-ons call the HTML shell's `__mmOpenEntry(type, date)` bridge so dated entries use the existing validated record flow.
+- Keep the disabled Mimi/vPet prototypes outside TypeScript's root include until their missing schema and animation contracts are implemented; active chat uses existing AI threads.

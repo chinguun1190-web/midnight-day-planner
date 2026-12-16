@@ -21,4 +21,12 @@ describe("monthly salary mode", () => {
   it("moves payday to the last day in short months", () => {
     expect(paydayDate("2026-02", 31)).toBe("2026-02-28");
   });
+  it("deducts salary received in the selected month from monthly salary due", () => {
+    const r = compute({ ...base, meal: "none" }, "2026-12", [
+      { type: "payroll", date: "2026-12-14", amount: 400_000 },
+      { type: "payroll", date: "2026-11-14", amount: 300_000 },
+    ]);
+    expect(r.paid).toBe(400_000);
+    expect(r.net).toBe(1_600_000);
+  });
 });
