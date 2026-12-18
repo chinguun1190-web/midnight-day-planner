@@ -11,7 +11,9 @@ import type { FinanceContext } from "@/lib/mimi/types";
 
 type Res = { error?: string; confirm?: boolean };
 type Membership = Awaited<ReturnType<typeof getMembership>>;
+type Account = { email: string | null; confirmed: boolean; pending: string; hasPassword: boolean };
 type FrameWin = Window & {
+  __mmRecover?: () => void;
   __mmSync?: (email: string | null) => void;
   __mmMembershipSync?: (membership: Membership | null) => void;
   __mmAiContext?: () => Promise<unknown>;
@@ -42,6 +44,9 @@ declare global {
       google: () => Promise<Res>;
       reset: (e: string) => Promise<Res>;
       signOut: () => Promise<void>;
+      account: () => Promise<Account>;
+      changeEmail: (e: string) => Promise<Res>;
+      changePassword: (current: string, next: string, recovery: boolean) => Promise<Res>;
     };
   }
 }
@@ -51,6 +56,10 @@ function mn(msg: string): string {
   if (m.includes("invalid login")) return "Имэйл эсвэл нууц үг буруу байна.";
   if (m.includes("not confirmed"))
     return "Имэйлээ баталгаажуулаагүй байна. Ирсэн холбоос дээр дарна уу.";
+  if (m.includes("different from the old") || m.includes("same password"))
+    return "Шинэ нууц үг хуучнаасаа өөр байх ёстой.";
+  if (m.includes("already been registered") || m.includes("email_exists"))
+    return "Энэ имэйл өөр бүртгэлд ашиглагдаж байна.";
   if (m.includes("already registered"))
     return "Энэ имэйлээр бүртгэл аль хэдийн үүссэн байна. Нэвтэрнэ үү.";
   if (m.includes("pwned") || m.includes("weak") || m.includes("compromised"))
@@ -60,10 +69,15 @@ function mn(msg: string): string {
   return "Алдаа гарлаа. Дахин оролдоно уу.";
 }
 
+// Captured before the auth client consumes the link, so a late listener still knows.
+const recoveryAtLoad =
+  typeof window !== "undefined" && /type=recovery/.test(window.location.hash);
+
 export function MpFinancePage({ threadId }: { threadId?: string }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [email, setEmail] = useState<string | null | undefined>(undefined);
   const [loaded, setLoaded] = useState(false);
+  const [recovery, setRecovery] = useState(recoveryAtLoad);
   const [membership, setMembership] = useState<Membership | null>(null);
   const [financeContext, setFinanceContext] = useState<unknown>(null);
   const getPlan = useServerFn(getMembership);
@@ -144,10 +158,48 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
       async signOut() {
         await supabase.auth.signOut();
       },
+      async account() {
+        const { data } = await supabase.auth.getUser();
+        const u = data.user;
+        return {
+          email: u?.email ?? null,
+          confirmed: Boolean(u?.email_confirmed_at),
+          pending: u?.new_email ?? "",
+          hasPassword: Boolean(u?.identities?.some((i) => i.provider === "email")),
+        };
+      },
+      async changeEmail(e) {
+        const { error } = await supabase.auth.updateUser(
+          { email: String(e) },
+          { emailRedirectTo: window.location.origin },
+        );
+        return error ? { error: mn(error.message) } : {};
+      },
+      async changePassword(current, next, isRecovery) {
+        const { data } = await supabase.auth.getUser();
+        const u = data.user;
+        if (!u?.email) return { error: "Эхлээд нэвтэрнэ үү." };
+        const hasPassword = Boolean(u.identities?.some((i) => i.provider === "email"));
+        if (hasPassword && !isRecovery) {
+          const check = await supabase.auth.signInWithPassword({
+            email: u.email,
+            password: String(current),
+          });
+          if (check.error)
+            return {
+              error: check.error.message.toLowerCase().includes("invalid login")
+                ? "Одоогийн нууц үг буруу байна."
+                : mn(check.error.message),
+            };
+        }
+        const { error } = await supabase.auth.updateUser({ password: String(next) });
+        return error ? { error: mn(error.message) } : {};
+      },
     };
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) =>
-      setEmail(session?.user.email ?? null),
-    );
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY") setRecovery(true);
+      setEmail(session?.user.email ?? null);
+    });
     supabase.auth.getSession().then(({ data }) => setEmail(data.session?.user.email ?? null));
     return () => {
       sub.subscription.unsubscribe();
@@ -191,6 +243,24 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
       window.clearInterval(retry);
     };
   }, [loaded, email, getPlan]);
+
+  useEffect(() => {
+    if (!loaded || !recovery || !email) return;
+    let attempts = 0;
+    const open = () => {
+      const target = frame.current?.contentWindow as FrameWin | null;
+      if (!target?.__mmRecover) return false;
+      target.__mmRecover();
+      setRecovery(false);
+      return true;
+    };
+    if (open()) return;
+    const retry = window.setInterval(() => {
+      attempts += 1;
+      if (open() || attempts >= 20) window.clearInterval(retry);
+    }, 150);
+    return () => window.clearInterval(retry);
+  }, [loaded, recovery, email]);
 
   const [userId, setUserId] = useState<string | null>(null);
   useEffect(() => {
