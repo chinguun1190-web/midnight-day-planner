@@ -93,6 +93,107 @@ export type Database = {
           },
         ]
       }
+      couple_accounts: {
+        Row: {
+          code: string
+          money: string | null
+          name: string
+          share_money: boolean
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          code?: string
+          money?: string | null
+          name?: string
+          share_money?: boolean
+          user_id: string
+        }
+        Update: {
+          code?: string
+          money?: string | null
+          name?: string
+          share_money?: boolean
+          user_id?: string
+        }
+        Relationships: []
+      }
+      couple_entries: {
+        Row: {
+          amount: number
+          author: string
+          created_at: string
+          day: string
+          done: boolean
+          id: string
+          kind: string
+          link_id: string
+          place: string
+          saved: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount?: number
+          author: string
+          created_at?: string
+          day?: string
+          done?: boolean
+          id?: string
+          kind: string
+          link_id: string
+          place?: string
+          saved?: number
+          title: string
+        }
+        Update: {
+          amount?: number
+          author?: string
+          created_at?: string
+          day?: string
+          done?: boolean
+          id?: string
+          kind?: string
+          link_id?: string
+          place?: string
+          saved?: number
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "couple_entries_link_id_fkey"
+            columns: ["link_id"]
+            isOneToOne: false
+            referencedRelation: "couple_links"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      couple_links: {
+        Row: {
+          created_at: string
+          id: string
+          recipient: string
+          requester: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          recipient: string
+          requester: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          recipient?: string
+          requester?: string
+          status?: string
+        }
+        Relationships: []
+      }
       membership_changes: {
         Row: {
           actor_id: string
@@ -249,6 +350,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      couple_action: { Args: { _action: string; _input?: Json }; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

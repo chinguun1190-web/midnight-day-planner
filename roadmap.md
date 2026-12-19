@@ -22,3 +22,7 @@
 - [x] AI finance assistant with the uploaded character, user-scoped finance context, streaming answers, dedicated thread URLs and database-persisted conversations
 - [x] MT5 automatic-sync engine, duplicate-safe journal merge and in-app MetaApi setup guide
 - [ ] Verify live MT5 synchronization — blocked until the user creates a MetaApi account and links an MT5 account
+
+- [ ] Replace profile demo email/password actions with real Cloud Auth; verify password change and recovery and email-link flow
+
+- [ ] Connect Хосууд to real account-owned partner invitations and shared data, replacing demo linking

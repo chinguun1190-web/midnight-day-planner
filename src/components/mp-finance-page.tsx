@@ -5,6 +5,7 @@ import { useNavigate, useParams } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { getMembership, listMembers, updateMembership } from "@/lib/membership.functions";
 import { syncMt5 } from "@/lib/mt5.functions";
+import { coupleAction } from "@/lib/couple.functions";
 // import { MimiAssistant } from "@/components/mimi/MimiAssistant"; // Temporarily disabled
 import { startCloudSync } from "@/lib/cloud-sync";
 import type { FinanceContext } from "@/lib/mimi/types";
@@ -20,6 +21,7 @@ type FrameWin = Window & {
 };
 declare global {
   interface Window {
+    __mmCouple?: (action: string, input?: Record<string, unknown>) => ReturnType<typeof coupleAction>;
     __mmMembership?: {
       get: () => Promise<Membership>;
       list: (data: { search: string; page: number }) => ReturnType<typeof listMembers>;
@@ -64,6 +66,10 @@ function mn(msg: string): string {
     return "Энэ имэйлээр бүртгэл аль хэдийн үүссэн байна. Нэвтэрнэ үү.";
   if (m.includes("pwned") || m.includes("weak") || m.includes("compromised"))
     return "Энэ нууц үг хэт сул эсвэл алдагдсан байна. Өөр нууц үг сонгоно уу.";
+  if (m.includes("internal server") || m.includes("unexpected_failure"))
+    return "Бүртгэлийн үйлчилгээ түр алдаатай байна. Өөрчлөлт хадгалагдаагүй. Дахин оролдоно уу.";
+  if (m.includes("current password"))
+    return "Одоогийн нууц үг буруу байна.";
   if (m.includes("rate") || m.includes("too many"))
     return "Хэт олон оролдлого хийлээ. Түр хүлээгээд дахин оролдоно уу.";
   return "Алдаа гарлаа. Дахин оролдоно уу.";
@@ -84,6 +90,12 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
   const getMembers = useServerFn(listMembers);
   const saveMembership = useServerFn(updateMembership);
   const runMt5Sync = useServerFn(syncMt5);
+  const runCouple = useServerFn(coupleAction);
+  useEffect(() => {
+    window.__mmCouple = (action, input = {}) =>
+      runCouple({ data: { action, input: JSON.parse(JSON.stringify(input)) } as Parameters<typeof runCouple>[0]["data"] });
+    return () => { delete window.__mmCouple; };
+  }, [runCouple]);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -192,7 +204,10 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
                 : mn(check.error.message),
             };
         }
-        const { error } = await supabase.auth.updateUser({ password: String(next) });
+        const { error } = await supabase.auth.updateUser({
+          password: String(next),
+          ...(!isRecovery && hasPassword ? { current_password: String(current) } : {}),
+        });
         return error ? { error: mn(error.message) } : {};
       },
     };
