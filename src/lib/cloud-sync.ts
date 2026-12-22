@@ -75,11 +75,12 @@ async function apply(s: Snapshot) {
 export function startCloudSync(userId: string, onRestored: () => void): () => void {
   let stopped = false,
     last = "",
-    busy = false;
+    busy = false,
+    ready = false; // nothing is uploaded until the account's saved copy has been checked
   const markKey = MARK + userId;
 
   const push = async () => {
-    if (stopped || busy) return;
+    if (stopped || busy || !ready) return;
     busy = true;
     try {
       const snap = await collect();
@@ -99,23 +100,31 @@ export function startCloudSync(userId: string, onRestored: () => void): () => vo
     }
   };
 
-  (async () => {
-    const { data } = await supabase
+  const start = async () => {
+    const { data, error } = await supabase
       .from("user_snapshots")
       .select("data, updated_at")
       .eq("user_id", userId)
       .maybeSingle();
     if (stopped) return;
+    if (error) {
+      // Could not read the saved copy: retry instead of overwriting it with this browser's data.
+      window.setTimeout(() => void start(), 5000);
+      return;
+    }
     const mark = localStorage.getItem(markKey);
     if (data && (!mark || new Date(data.updated_at) > new Date(mark))) {
       await apply(data.data as unknown as Snapshot);
       localStorage.setItem(markKey, data.updated_at);
       last = JSON.stringify(await collect());
+      ready = true;
       onRestored();
     } else {
+      ready = true;
       await push();
     }
-  })();
+  };
+  void start();
 
   const t = window.setInterval(push, 8000);
   const onHide = () => {
