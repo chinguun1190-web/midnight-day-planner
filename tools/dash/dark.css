@@ -264,6 +264,17 @@ html.v3.mm-dark body .content:not(.v_overview):not(.v_history)>.quick{margin:28p
   html.v3.mm-dark body .content:not(.v_overview):not(.v_history)>.quick{margin:18px 0 22px!important}
 }
 
+/* Keep chart artwork legible in both v3 palettes, not just its legend. */
+html.v3.mm-dark body #icsvg > g > path[stroke-linecap="round"]{stroke:var(--d-text)!important}
+html.v3.mm-dark body #icsvg > g > path[stroke-dasharray="5 5"]{stroke:var(--d-sub)!important}
+html.v3.mm-dark body #icsvg > line:not(#icg){stroke:var(--d-line)!important}
+html.v3.mm-dark body #icsvg > text{fill:var(--d-muted)!important;stroke:none!important}
+html.v3.mm-dark body #icsvg #hatch line{stroke:var(--d-text)!important;opacity:.1}
+html.v3.mm-dark body #icsvg #fadeg stop{stop-color:var(--d-text)!important}
+html.v3.mm-dark body #icsvg #icg{stroke:var(--d-muted)!important}
+html.v3.mm-dark body #icsvg #icd1{fill:var(--d-text)!important;stroke:var(--d-card)!important}
+html.v3.mm-dark body #icsvg #icd2{fill:var(--d-sub)!important;stroke:var(--d-card)!important}
+
 html.v3.mm-dark body main :is(h1,h2,h3,b,strong){color:var(--d-text)!important}
 html.v3.mm-dark body aside{background:var(--mm-side)!important;color:var(--mm-side-text)!important;border-color:var(--mm-side-line)!important;color-scheme:light}
 html.v3.mm-dark body aside *{color:inherit}

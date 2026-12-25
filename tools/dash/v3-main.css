@@ -262,3 +262,14 @@ html.v3 body .content:not(.v_overview):not(.v_history)>.quick{margin:28px 0 36px
   html.v3 body .content:not(.v_overview):not(.v_history)>.sectionTop{margin:22px 0 18px!important}
   html.v3 body .content:not(.v_overview):not(.v_history)>.quick{margin:18px 0 22px!important}
 }
+
+/* Keep chart artwork legible in both v3 palettes, not just its legend. */
+html.v3 body #icsvg > g > path[stroke-linecap="round"]{stroke:var(--d-text)!important}
+html.v3 body #icsvg > g > path[stroke-dasharray="5 5"]{stroke:var(--d-sub)!important}
+html.v3 body #icsvg > line:not(#icg){stroke:var(--d-line)!important}
+html.v3 body #icsvg > text{fill:var(--d-muted)!important;stroke:none!important}
+html.v3 body #icsvg #hatch line{stroke:var(--d-text)!important;opacity:.1}
+html.v3 body #icsvg #fadeg stop{stop-color:var(--d-text)!important}
+html.v3 body #icsvg #icg{stroke:var(--d-muted)!important}
+html.v3 body #icsvg #icd1{fill:var(--d-text)!important;stroke:var(--d-card)!important}
+html.v3 body #icsvg #icd2{fill:var(--d-sub)!important;stroke:var(--d-card)!important}
