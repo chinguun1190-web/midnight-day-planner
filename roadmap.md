@@ -27,3 +27,5 @@
 - [ ] Verify successful password save and email delivery — Cloud Auth password updates return 500 with an internal panic; real mailbox delivery remains unchecked
 
 - [x] Connect Хосууд to real account-owned partner invitations and shared data, replacing demo linking — two-user browser check passed
+
+- [x] Clean up phone navigation, dashboard cards, forms and settings without changing saved data
