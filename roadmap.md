@@ -29,3 +29,6 @@
 - [x] Connect Хосууд to real account-owned partner invitations and shared data, replacing demo linking — two-user browser check passed
 
 - [x] Clean up phone navigation, dashboard cards, forms and settings without changing saved data
+
+- [ ] Email the project owner for new email/Google registrations; exclude passwords and duplicate alerts
+- [ ] Repair phone menu labels, narrow cards, page spacing and dialogs; verify light/dark and desktop
