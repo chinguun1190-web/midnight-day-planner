@@ -1,0 +1,32 @@
+/* Debt cards share the active palette instead of the compiled dark colors. */
+html body .debtPanel .debtCard{background:var(--d-card2)!important;color:var(--d-text)!important;border:1px solid var(--d-line2)!important;border-radius:14px!important;padding:20px!important;box-shadow:none!important}
+html body .debtPanel .debtCard h4{color:var(--d-text)!important;font-size:14px;line-height:1.4;margin-bottom:10px}
+html body .debtPanel .debtAmounts,html body .debtPanel .debtAmounts strong{color:var(--d-text)!important}
+html body .debtPanel .debtAmounts strong{font-size:24px!important;font-weight:650;line-height:1.2;font-variant-numeric:tabular-nums}
+html body .debtPanel .debtAmounts small,html body .debtPanel .debtAmounts>span{color:var(--d-sub)!important;font-size:11px!important;line-height:1.5}
+html body .debtPanel .debtBadge{background:var(--d-tile)!important;color:var(--d-sub)!important;border:1px solid var(--d-line2)!important;border-radius:6px;padding:4px 8px;font-size:10px!important}
+html body .debtPanel .debtBadge.overdue{border-color:var(--d-muted)!important;color:var(--d-text)!important}
+html body .debtPanel .debtBadge.paid{background:var(--d-btn)!important;color:var(--d-sub)!important}
+html body .debtPanel .track{height:5px;background:var(--d-track)!important;border-radius:999px;overflow:hidden}
+html body .debtPanel .track i{background:var(--d-fill)!important;border-radius:inherit}
+html body .debtPanel .debtCardBottom{gap:12px;flex-wrap:wrap}
+html body .debtPanel .debtCardBottom span,html body .debtPanel .debtCard>p{color:var(--d-sub)!important;font-size:11px!important;line-height:1.5}
+html body .debtPanel .debtCardBottom button{background:var(--d-btn)!important;color:var(--d-text)!important;border:1px solid var(--d-line2)!important;border-radius:9px!important;min-height:36px;padding:8px 12px!important;font-size:11px!important}
+html body .debtPanel .debtCardBottom button:hover{background:var(--d-btnh)!important}
+html body .debtPanel .debtCard details{border-color:var(--d-line2)!important;color:var(--d-sub)!important;margin-top:16px;padding-top:14px;font-size:11px!important}
+html body .debtPanel .paymentRow{color:var(--d-sub)!important;font-size:11px!important}
+html body .debtPanel .paymentRow strong{color:var(--d-text)!important}
+html body .debtPanel .paymentRow small{color:var(--d-muted)!important;font-size:10px!important}
+html body .debtPanel .paymentRow button{background:var(--d-btn)!important;color:var(--d-text)!important;border-radius:6px;padding:6px 8px}
+/* Action icons follow their control's color; chart artwork is deliberately excluded. */
+html body main .rowActions button{color:var(--d-sub)!important;border-radius:8px;min-width:32px;min-height:32px;display:inline-flex;align-items:center;justify-content:center}
+html body main .rowActions button:hover,html body main .rowActions button:focus-visible{color:var(--d-text)!important;background:var(--d-btnh)!important}
+html body main :is(button,.debtCardBottom span,.statLabel,.circleIcon)>svg.lucide{color:inherit!important;stroke:currentColor!important;opacity:1!important}
+html body main :is(.quick,.monthPicker,.panelTitle) button [class^="mi-"]{color:inherit!important}
+@media(max-width:760px){
+ html body .debtPanel .debtCard{padding:16px!important}
+ html body .debtPanel .debtAmounts{flex-wrap:wrap;gap:10px}
+ html body .debtPanel .debtAmounts>span{text-align:left}
+ html body .debtPanel .debtCardBottom button{min-height:44px}
+ html body .debtPanel .rowActions button{min-width:40px;min-height:40px}
+}
