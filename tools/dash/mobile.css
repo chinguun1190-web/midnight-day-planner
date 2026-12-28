@@ -59,6 +59,47 @@
  html:is(.v2,.v3) body #mmSheet .tb button{min-height:40px!important;white-space:nowrap}
  html:is(.v2,.v3) body #mmSheet .bd{padding:18px 16px calc(18px + env(safe-area-inset-bottom))!important}
  html:is(.v2,.v3) body footer{font-size:10px!important;line-height:1.6!important;padding:16px 2px!important}
+ /* Desktop rail rules must not hide the phone's brand or clip menu labels. */
+ html:is(.v2,.v3) body aside .brandName.brandName.brandName{display:block!important;font-size:12px!important;line-height:1.3!important;max-width:142px}
+ html:is(.v2,.v3).mm-ah:not(.mm-ah-open) body aside .brandName.brandName.brandName{display:block!important}
+ html:is(.v2,.v3) body aside .brandName.brandName.brandName::after{display:none!important}
+ html:is(.v2,.v3) body aside .brand{gap:9px!important}
+ html:is(.v2,.v3) body aside .brandIcon{flex-shrink:0!important}
+ html:is(.v2,.v3) body aside nav{border-radius:0!important;background:transparent!important}
+ html:is(.v2,.v3) body aside nav button{max-width:none!important;overflow:visible!important;text-overflow:clip!important;line-height:1.3!important}
+ html:is(.v2,.v3) body .content{animation:none!important;transform:none!important;filter:none!important}
+ html:is(.v2,.v3) body .content>.titleRow{padding:8px 0 16px!important;margin:0!important}
+ html:is(.v2,.v3) body .titleRow>div{min-width:0;max-width:100%}
+ html:is(.v2,.v3) body .titleRow p{font-size:12px!important;line-height:1.6!important}
+ html:is(.v2,.v3) body .statFoot{gap:8px!important;flex-wrap:wrap!important}
+ html:is(.v2,.v3) body .statFoot button{white-space:nowrap!important;min-height:36px;line-height:1.4!important}
+ html:is(.v2,.v3) body .extSummary .stat{display:flex!important;flex-direction:column;gap:0!important}
+ html:is(.v2,.v3) body .extSummary .stat .statFoot{margin-top:auto!important;padding-top:12px!important}
+ html:is(.v2,.v3) body .extSummary .stat .statSub{margin-bottom:12px!important}
+ html:is(.v2,.v3) body .panelTitle{align-items:flex-start!important}
+ html:is(.v2,.v3) body #mmSheet .rw{flex-wrap:wrap!important;gap:8px!important}
+ html:is(.v2,.v3) body #mmSheet .rw .nm{min-width:120px!important;flex:1 1 120px!important}
+ html:is(.v2,.v3) body #mmSheet .seg{flex-shrink:0!important}
+ html:is(.v2,.v3) body .mo .mc .row{flex-wrap:wrap!important;gap:10px!important}
+ html:is(.v2,.v3) body #authGate{min-height:100dvh!important;padding:20px 16px!important;overflow-y:auto!important}
+ html:is(.v2,.v3) body #authGate .gc{max-width:100%!important}
+ /* No faded or displaced content while tapping between phone pages. */
+ html:is(.v2,.v3) body main,html:is(.v2,.v3) body main .content.content.content,html:is(.v2,.v3) body .content>*{animation:none!important;transform:none!important;opacity:1!important}
+ html:is(.v2,.v3) body #mmSheet,html:is(.v2,.v3) body #mmSheet .sh,html:is(.v2,.v3) body .mo,html:is(.v2,.v3) body .mc{animation:none!important;transform:none!important;opacity:1!important}
+ html:is(.v2,.v3) body #mmSheet{align-items:flex-end!important;padding:0!important}
+ html:is(.v2,.v3) body #mmSheet .rw[data-id]{display:grid!important;grid-template-columns:12px minmax(0,1fr) 32px 42px!important;gap:10px 8px!important;padding:14px 12px!important}
+ html:is(.v2,.v3) body #mmSheet .rw[data-id] .hd{grid-column:1;grid-row:1}
+ html:is(.v2,.v3) body #mmSheet .rw[data-id] .nm{grid-column:2/4;grid-row:1;min-width:0!important;font-size:13px!important}
+ html:is(.v2,.v3) body #mmSheet .rw[data-id] .nm small{font-size:11px!important;line-height:1.5}
+ html:is(.v2,.v3) body #mmSheet .rw[data-id] .tg{grid-column:4;grid-row:1}
+ html:is(.v2,.v3) body #mmSheet .rw[data-id] .seg{grid-column:2;grid-row:2;justify-self:start}
+ html:is(.v2,.v3) body #mmSheet .ar[data-mv="-1"]{grid-column:3;grid-row:2}
+ html:is(.v2,.v3) body #mmSheet .ar[data-mv="1"]{grid-column:4;grid-row:2}
+ html:is(.v2,.v3) body #mmSheet .tg{width:42px!important;min-width:42px!important;max-width:42px!important;height:25px!important;min-height:25px!important;max-height:25px!important;padding:0!important;border-radius:999px!important}
+ html:is(.v2,.v3) body #mmSheet .ar{width:32px!important;min-width:32px!important;height:36px!important;min-height:36px!important;padding:0!important;font-size:16px!important}
+ html:is(.v2,.v3) body #mmSheet .seg button{min-width:0!important;min-height:32px!important;padding:5px 10px!important;font-size:12px!important}
+ html:is(.v2,.v3) body #mmSheet .x{width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important;top:16px!important;right:10px!important;padding:0!important;font-size:16px!important}
+ html:is(.v2,.v3) body #mmSheet .tb button{min-width:0!important;padding:8px 10px!important;font-size:12px!important}
 }
 @media(max-width:360px){
  html:is(.v2,.v3) body .stat{padding:12px!important}

@@ -30,5 +30,5 @@
 
 - [x] Clean up phone navigation, dashboard cards, forms and settings without changing saved data
 
-- [ ] Email the project owner for new email/Google registrations; exclude passwords and duplicate alerts
-- [ ] Repair phone menu labels, narrow cards, page spacing and dialogs; verify light/dark and desktop
+- [x] Email the project owner for new email/Google registrations; exclude passwords and duplicate alerts — live test sent event confirmed
+- [x] Repair phone menu labels, narrow cards, page spacing and dialogs; verify light/dark and desktop

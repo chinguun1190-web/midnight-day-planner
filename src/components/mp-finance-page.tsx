@@ -6,6 +6,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { getMembership, listMembers, updateMembership } from "@/lib/membership.functions";
 import { syncMt5 } from "@/lib/mt5.functions";
 import { coupleAction } from "@/lib/couple.functions";
+import { registerAccount, notifyNewAccount } from "@/lib/registration.functions";
 // import { MimiAssistant } from "@/components/mimi/MimiAssistant"; // Temporarily disabled
 import { startCloudSync } from "@/lib/cloud-sync";
 import type { FinanceContext } from "@/lib/mimi/types";
@@ -42,7 +43,7 @@ declare global {
     };
     __mmAuth?: {
       signIn: (e: string, p: string) => Promise<Res>;
-      signUp: (e: string, p: string) => Promise<Res>;
+      signUp: (e: string, p: string, name?: string, trap?: string) => Promise<Res>;
       google: () => Promise<Res>;
       reset: (e: string) => Promise<Res>;
       signOut: () => Promise<void>;
@@ -91,6 +92,8 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
   const saveMembership = useServerFn(updateMembership);
   const runMt5Sync = useServerFn(syncMt5);
   const runCouple = useServerFn(coupleAction);
+  const register = useServerFn(registerAccount);
+  const notifyRegistration = useServerFn(notifyNewAccount);
   useEffect(() => {
     window.__mmCouple = (action, input = {}) =>
       runCouple({ data: { action, input: JSON.parse(JSON.stringify(input)) } as Parameters<typeof runCouple>[0]["data"] });
@@ -146,14 +149,18 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
         const { error } = await supabase.auth.signInWithPassword({ email: e, password: p });
         return error ? { error: mn(error.message) } : {};
       },
-      async signUp(e, p) {
-        const { data, error } = await supabase.auth.signUp({
-          email: e,
-          password: p,
-          options: { emailRedirectTo: window.location.origin },
-        });
-        if (error) return { error: mn(error.message) };
-        return { confirm: !data.session };
+      async signUp(e, p, name = "", trap = "") {
+        try {
+          const result = await register({ data: { email: String(e), password: String(p), name: String(name), trap: String(trap) } });
+          if (result.error) return { error: mn(result.error) };
+          if (result.session) {
+            const { error } = await supabase.auth.setSession(result.session);
+            if (error) return { error: mn(error.message) };
+          }
+          return { confirm: result.confirm };
+        } catch {
+          return { error: "Бүртгүүлж чадсангүй. Холболтоо шалгаад дахин оролдоно уу." };
+        }
       },
       async google() {
         const r = await lovable.auth.signInWithOAuth("google", {
@@ -220,7 +227,7 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
       sub.subscription.unsubscribe();
       delete window.__mmAuth;
     };
-  }, []);
+  }, [register]);
 
   useEffect(() => {
     if (!loaded || email === undefined) return;
@@ -279,6 +286,9 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
 
   const [userId, setUserId] = useState<string | null>(null);
   useEffect(() => {
+    if (userId) void notifyRegistration().catch(() => {});
+  }, [userId, notifyRegistration]);
+  useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setUserId(data.session?.user.id ?? null));
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setUserId(s?.user.id ?? null));
     return () => sub.subscription.unsubscribe();
@@ -324,7 +334,7 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
   }, [navigate]);
 
   return (
-    <div className="relative h-screen w-screen bg-background">
+    <div className="relative h-dvh w-full bg-background">
       <iframe
         ref={frame}
         onLoad={() => setLoaded(true)}
