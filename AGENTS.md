@@ -51,7 +51,7 @@ use the editor.
 - Floating rounded sidebar frame lives in `tools/dash/rail.css` (inlined as `mm-rail-frame` before `</body>`, keep in sync); desktop only.
 - Never add scripts that remove or reset user localStorage/IndexedDB data on load — users' records live only in the browser, so any such wipe deletes them on every update.
 
-- Keep the v3 welcome screen override in `mm-login-v3`, using tracked asset pointers and scoped login tokens; its backdrop video is added by `mm-login-video-js` (plays once, holds the last frame, still image for reduced motion) so the compiled `gate()` and auth button handlers stay untouched. The light v3 gate card is translucent frosted glass over the backdrop; the dark gate card stays solid (`--d-card`, no backdrop blur) over a dimmed backdrop.
+- Keep v3 welcome styles in `mm-login-v3` with tracked assets and login tokens. `mm-login-video-js` plays once, holds its last frame and uses a still for reduced motion; leave `gate()` and auth handlers untouched. Light cards are frosted; dark cards use solid `--d-card` over a dimmed backdrop.
 - AI chat: account DB threads, NVIDIA Nemotron via authed `/api/ai/chat`, limits in `src/lib/ai-limits.ts`. MT5: `tools/dash/mt5.*` + per-user MetaApi bridge.
 - `src/lib/cloud-sync.ts` mirrors browser data to `user_snapshots`; newer wins; no tokens. It uploads only after the saved copy was read successfully — a failed read must never overwrite it.
 - Calendar add-ons call the HTML shell's `__mmOpenEntry(type, date)` bridge so dated entries use the existing validated record flow.
