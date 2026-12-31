@@ -40,3 +40,5 @@
 - [x] Баталсан цагаан/саарал Sonako загварыг оруулах, компьютер ба утсан дээр шалгах
 
 - [x] Hide the published Lovable badge and refine phone date controls, totals, tables and bottom spacing; verified 320/360/390px phones and desktop
+
+- [x] Give Sonako a character portrait in the sidebar and a compact portrait chat launcher; verified phone and desktop opening/closing

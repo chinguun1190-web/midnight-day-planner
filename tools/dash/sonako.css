@@ -21,3 +21,29 @@
 
 @media(min-width:761px){.so-grid{height:calc(100% - 88px);min-height:0}.so-stage{overflow:auto}.so-right,.so-chat{min-height:0}.so-messages{height:auto;flex:1 1 0}}
 #sonakoWindow .so-head{border-bottom:0}#sonakoWindow .so-compose input{box-shadow:none}
+
+/* Familiar character portraits, not a generic robot or text-only launcher. */
+html.v3 body aside nav [data-sonako-nav]{gap:10px!important}
+.so-nav-face,.so-launch-face{display:block;position:relative;overflow:hidden;flex-shrink:0;background:#f5f6f8;border:1px solid #e2e5eb;border-radius:50%;isolation:isolate}
+html.v3 body aside nav .so-nav-face{width:30px!important;height:30px!important}
+.so-nav-face .so-sprite{position:absolute;width:64px;height:64px;left:50%;top:0;transform:translateX(-50%);margin:0}
+html.v3 body #sonakoLaunch{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;min-height:72px;border-radius:24px;background:#fff;color:#262a33;border:1px solid #e2e5eb;box-shadow:0 8px 28px #202b4020;font-family:Nunito,system-ui,sans-serif;transition:box-shadow .18s,border-color .18s}
+html.v3 body #sonakoLaunch:hover{border-color:#a5abb6;box-shadow:0 10px 32px #202b4030}
+html.v3 body #sonakoLaunch:focus-visible,html.v3 body aside nav [data-sonako-nav]:focus-visible{outline:2px solid #737c8d;outline-offset:4px}
+.so-launch-face{width:56px;height:56px;background:#f1f3f6}
+.so-launch-face .so-sprite{position:absolute;width:112px;height:112px;left:50%;top:0;transform:translateX(-50%);margin:0}
+.so-launch-copy{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.35}
+.so-launch-copy strong{font-size:17px;font-weight:900;letter-spacing:-.3px}
+.so-launch-copy small{font-size:11px;font-weight:600;color:#737c8d}
+.so-launch-chat{width:32px;height:32px;display:grid;place-items:center;border-radius:12px;background:#f1f3f6;color:#525b6b}
+html.v3.so-visible body #sonakoLaunch{display:none!important}
+@media(max-width:760px){
+ html.v3 body #sonakoLaunch{bottom:calc(54px + env(safe-area-inset-bottom))!important;padding:6px 10px 6px 6px!important;gap:9px!important;min-height:60px!important;border-radius:21px!important;max-width:calc(100vw - 28px)}
+ .so-launch-face{width:46px;height:46px}
+ .so-launch-face .so-sprite{width:94px;height:94px}
+ .so-launch-copy strong{font-size:15px}
+ .so-launch-copy small{font-size:10px}
+ .so-launch-chat{width:28px;height:28px;border-radius:10px}
+ html.v3 body aside nav [data-sonako-nav]{padding:6px 12px!important}
+}
+@media(prefers-reduced-motion:reduce){html.v3 body #sonakoLaunch{transition:none}}
