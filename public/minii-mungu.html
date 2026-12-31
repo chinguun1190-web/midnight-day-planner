@@ -1678,6 +1678,17 @@ html.v3 .mmCalPop{background:#fff;color:#111;border-color:rgba(0,0,0,.1)}
 .v_overview>.quick{margin-top:0!important;padding:4px 0!important}
 }
 @media(max-width:760px){.v_overview>.welcome h1,.v_overview>.welcome h2{font-size:21px!important}}
+
+@media(min-width:1000px){
+.content.v_work{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.content.v_work>*{grid-column:1/-1;min-width:0}
+.content.v_work>.middle{grid-column:1;order:10;margin:0!important;display:grid!important;grid-template-columns:minmax(0,1fr)}
+.content.v_work>.history{grid-column:2;order:11;margin:0!important;align-self:stretch;overflow:hidden}
+.content.v_work>.mmSalary{order:12}
+.content.v_work>.quick{order:13}
+.content.v_work>footer{order:99}
+.content.v_work>.history .tableWrap{overflow-x:auto}
+}
 </style><style id="mm-dark-css">html.v3.mm-dark{--d-bg:oklch(.16 0 0);--d-card:oklch(.205 0 0);--d-card2:oklch(.23 0 0);--d-tile:oklch(.27 0 0);--d-line:oklch(.30 0 0);--d-line2:oklch(.38 0 0);--d-btn:var(--d-tile);--d-btnh:oklch(.33 0 0);--d-text:oklch(.96 0 0);--d-sub:oklch(.79 0 0);--d-muted:oklch(.68 0 0);--d-faint:oklch(.58 0 0);--d-track:var(--d-line);--d-fill:var(--d-text);--d-red:var(--d-sub);--d-amber:var(--d-muted);--mm-shadow:oklch(0 0 0 / .24);--mm-side:oklch(.99 0 0);--mm-side-text:oklch(.20 0 0);--mm-side-muted:oklch(.45 0 0);--mm-side-hover:oklch(.93 0 0);--mm-side-line:oklch(.88 0 0);color-scheme:dark}
 /* MPFinance v3 — strict monochrome, compact and calm. Scoped so v1/v2 never change. */
 
