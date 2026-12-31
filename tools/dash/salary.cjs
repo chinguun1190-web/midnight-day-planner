@@ -16,7 +16,8 @@
     return { worked: worked, mealTotal: meal, deducted: deducted, allowance: s.meal === 'daily' ? meal : 0,
       paid: paid, net: salary - deducted - paid, payday: paydayDate(ym, s.payday) };
   }
-  var api = { compute: compute, paydayDate: paydayDate, daysIn: daysIn };
+  function applyCalendarMode(section, state) { section.classList.toggle('mm-monthly-calendar', !!state.enabled); }
+  var api = { applyCalendarMode: applyCalendarMode, compute: compute, paydayDate: paydayDate, daysIn: daysIn };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   var D = document, ym = new Date().toISOString().slice(0, 7);
@@ -30,7 +31,9 @@
 
   function render(card) {
     var rows = records(); lastRecords = JSON.stringify(rows);
-    var s = load(), r = compute(s, ym, rows), n = daysIn(ym), off = (new Date(ym + '-01T00:00:00Z').getUTCDay() + 6) % 7, t = today();
+    var s = load();
+    var section = card.closest('section.v_work'); if (section) applyCalendarMode(section, s);
+    var r = compute(s, ym, rows), n = daysIn(ym), off = (new Date(ym + '-01T00:00:00Z').getUTCDay() + 6) % 7, t = today();
     var cells = '';
     for (var i = 0; i < off; i++) cells += '<span class="e"></span>';
     for (var d = 1; d <= n; d++) {
@@ -92,6 +95,7 @@
     var w = D.querySelector('section.v_work'), old = D.getElementById('mmSalary');
     if (!w) { if (old) old.remove(); return; }
     var anchor = w.querySelector(':scope > .middle');
+    applyCalendarMode(w, load());
     if (old && old.parentNode === w && (!anchor || old.previousElementSibling === anchor)) { if (lastRecords !== JSON.stringify(records())) render(old); return; }
     var card = old || D.createElement('article');
     if (!old) { card.id = 'mmSalary'; card.className = 'panel mmSalary'; bind(card); render(card); }

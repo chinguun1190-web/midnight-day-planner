@@ -25,3 +25,7 @@ html.v2 .mmSalary .d.on,html:not(.v2):not(.v3) .mmSalary .d.on{background:#f2f2f
 .mmSalary .sw input{appearance:auto!important;display:inline-block!important;opacity:1!important;position:static!important;width:16px!important;height:16px!important;margin:0!important;accent-color:currentColor}
 @media(max-width:600px){.mmSalary .d{height:40px}}
 .mmSalary .sw.sw{width:auto!important;max-width:none!important;flex:none!important;display:inline-flex!important;overflow:visible!important}
+
+.content.v_work.mm-monthly-calendar>.middle{display:none!important}
+@media(min-width:1000px){.content.v_work.mm-monthly-calendar>.mmSalary{grid-column:1;order:10;margin:0!important}}
+@media(max-width:999px){.content.v_work.mm-monthly-calendar{display:flex!important;flex-direction:column}.content.v_work.mm-monthly-calendar>.mmSalary{order:10}.content.v_work.mm-monthly-calendar>.history{order:11}.content.v_work.mm-monthly-calendar>.quick{order:12}.content.v_work.mm-monthly-calendar>footer{order:99}}
