@@ -140,7 +140,10 @@
     if (!w) { if (c) c.remove(); if (mode && !pending) off(); return; }
     pending = false;
     if (!c) { c = D.createElement('article'); c.id = 'mmSave'; c.className = 'panel mmLend mmSaveCard'; bind(c); }
-    if (!c.isConnected) { w.appendChild(c); draw(); }
+    var fresh = !c.isConnected, prev = D.getElementById('mmRecv');
+    if (!prev || prev.parentNode !== w) prev = w.querySelector(':scope > .debtPanel');
+    if (prev) { if (c.previousElementSibling !== prev) prev.after(c); } else if (fresh) w.appendChild(c);
+    if (fresh) draw();
   }
   var q = false;
   new MutationObserver(function () { if (q) return; q = true; requestAnimationFrame(function () { q = false; mount(); }); }).observe(D.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
