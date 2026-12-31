@@ -38,3 +38,5 @@
 
 - [x] Sonako цайвар дүртэй загварын чатны ягаан өнгийг хассан зураг үзүүлэх
 - [x] Баталсан цагаан/саарал Sonako загварыг оруулах, компьютер ба утсан дээр шалгах
+
+- [x] Hide the published Lovable badge and refine phone date controls, totals, tables and bottom spacing; verified 320/360/390px phones and desktop
