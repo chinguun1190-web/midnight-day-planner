@@ -32,3 +32,6 @@
 
 - [x] Email the project owner for new email/Google registrations; exclude passwords and duplicate alerts — live test sent event confirmed
 - [x] Repair phone menu labels, narrow cards, page spacing and dialogs; verify light/dark and desktop
+
+- [x] Sonako нэг цонх: найман хувцас, бодит яриа, аккаунтын төлөв; жижиг дэлгэц дээр шалгах
+- [x] Sonako хоол/хувцас нээх дүрэм — 0/5/10/20% босго, хэрэглэгч өөрчилж болно

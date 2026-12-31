@@ -43,6 +43,20 @@
       "when": 1796790010066,
       "tag": "0005_create_user_data_snapshots",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798733922333,
+      "tag": "0006_sonako_companion_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798734069631,
+      "tag": "0007_sonako_adjustable_thresholds",
+      "breakpoints": true
     }
   ]
 }

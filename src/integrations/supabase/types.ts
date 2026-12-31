@@ -294,6 +294,42 @@ export type Database = {
         }
         Relationships: []
       }
+      sonako_states: {
+        Row: {
+          fed_at: string | null
+          outfit: string
+          thread_id: string | null
+          thresholds: number[]
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          fed_at?: string | null
+          outfit?: string
+          thread_id?: string | null
+          thresholds?: number[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          fed_at?: string | null
+          outfit?: string
+          thread_id?: string | null
+          thresholds?: number[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sonako_states_thread_id_fkey"
+            columns: ["thread_id"]
+            isOneToOne: false
+            referencedRelation: "ai_threads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string

@@ -6,6 +6,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { getMembership, listMembers, updateMembership } from "@/lib/membership.functions";
 import { syncMt5 } from "@/lib/mt5.functions";
 import { coupleAction } from "@/lib/couple.functions";
+import { sonakoAction } from "@/lib/sonako.functions";
 import { registerAccount, notifyNewAccount } from "@/lib/registration.functions";
 // import { MimiAssistant } from "@/components/mimi/MimiAssistant"; // Temporarily disabled
 import { startCloudSync } from "@/lib/cloud-sync";
@@ -22,6 +23,11 @@ type FrameWin = Window & {
 };
 declare global {
   interface Window {
+    __mmSonako?: {
+      action: (action: string, outfit?: string) => ReturnType<typeof sonakoAction>;
+      thresholds: (values: number[]) => ReturnType<typeof sonakoAction>;
+      send: (threadId: string, text: string, context: unknown, onDelta: (delta: string) => void) => Promise<string>;
+    };
     __mmCouple?: (action: string, input?: Record<string, unknown>) => ReturnType<typeof coupleAction>;
     __mmMembership?: {
       get: () => Promise<Membership>;
@@ -92,6 +98,45 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
   const saveMembership = useServerFn(updateMembership);
   const runMt5Sync = useServerFn(syncMt5);
   const runCouple = useServerFn(coupleAction);
+  const runSonako = useServerFn(sonakoAction);
+  useEffect(() => {
+    window.__mmSonako = {
+      action: (action, outfit) => runSonako({ data: JSON.parse(JSON.stringify({ action, ...(outfit ? { outfit } : {}) })) }),
+      thresholds: (values) => runSonako({ data: { action: "thresholds", thresholds: [values[0] ?? 5, values[1] ?? 10, values[2] ?? 20] } }),
+      send: async (threadId, text, context, onDelta) => {
+        const { data } = await supabase.auth.getSession();
+        if (!data.session) throw new Error("Эхлээд нэвтэрнэ үү.");
+        const response = await fetch("/api/ai/chat", {
+          method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session.access_token}` },
+          body: JSON.stringify({ threadId, clientId: crypto.randomUUID(), message: text, financeContext: context, persona: "sonako" }),
+        });
+        if (!response.ok || !response.body) {
+          const error = await response.json().catch(() => null) as { error?: string } | null;
+          throw new Error(error?.error ?? "Sonako хариулж чадсангүй.");
+        }
+        const reader = response.body.getReader(), decoder = new TextDecoder();
+        let buffer = "", full = "", completed = false;
+        const consume = (line: string) => {
+          if (!line.trim()) return;
+          const event = JSON.parse(line) as { type: string; delta?: string; error?: string };
+          if (event.type === "error") throw new Error(event.error ?? "Хариулт хадгалагдсангүй.");
+          if (event.type === "done") completed = true;
+          if (event.type === "text-delta" && event.delta) { full += event.delta; onDelta(event.delta); }
+        };
+        try {
+          while (true) {
+            const chunk = await reader.read(); if (chunk.done) break;
+            buffer += decoder.decode(chunk.value, { stream: true });
+            const lines = buffer.split("\n"); buffer = lines.pop() ?? ""; lines.forEach(consume);
+          }
+          buffer += decoder.decode(); consume(buffer);
+          if (!completed) throw new Error("Хариулт бүрэн дуусаагүй, хадгалагдаагүй байж болно.");
+          return full;
+        } finally { reader.releaseLock(); }
+      },
+    };
+    return () => { delete window.__mmSonako; };
+  }, [runSonako]);
   const register = useServerFn(registerAccount);
   const notifyRegistration = useServerFn(notifyNewAccount);
   useEffect(() => {

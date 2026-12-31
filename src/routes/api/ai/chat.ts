@@ -15,6 +15,7 @@ const inputSchema = z
     clientId: z.string().trim().min(1).max(128),
     message: z.string().trim().min(1).max(8000),
     financeContext: z.unknown(),
+    persona: z.enum(["sonako"]).optional(),
   })
   .strict();
 const NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions";
@@ -249,7 +250,7 @@ async function post(request: Request): Promise<Response> {
       },
       body: JSON.stringify({
         model: NVIDIA_MODEL,
-        messages: [{ role: "system", content: instructions }, ...input],
+        messages: [{ role: "system", content: instructions + (parsed.data.persona === "sonako" ? "\nТа Sonako нэртэй халамжтай виртуал хамтрагч. Дулаан, энгийн яриа өрнүүл: 2–4 богино өгүүлбэр, төгсгөлд нэг асуулт. Санхүү нь муу байсан ч буруутгаж, өлсгөнө гэж сүрдүүлж болохгүй. Хэрэглэгчийн бодит бүртгэлд тулгуурлан нэг жижиг алхам санал болго. Хүний найз нөхөд, гэр бүлийг орлох эсвэл өөрийгөө бодит хүн гэж бүү хэл. Хоол, хувцас нь виртуал; бодит мөнгө зарцуулдаггүй." : "") }, ...input],
         max_tokens: 2000,
         temperature: 0.6,
         top_p: 0.95,

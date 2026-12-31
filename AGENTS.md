@@ -60,3 +60,4 @@ use the editor.
 - Real couple UI lives in `tools/dash/couple.js` and its inline HTML copy; keep them synchronized. `couple_action` authenticates callers and controls consent, invitations, and shared entries so browser state never grants partner access.
 - Never restore `public/minii-mungu.html` wholesale from an older commit: saved records of a type the older file lacks (e.g. `payroll`) fail validation and the app shows empty totals. Change only the needed lines; `src/test/record-types.test.ts` guards this.
 - Signup alerts use server Auth data and user-ID keys with notifyOwner, not browser bodies (prevents forgery).
+
