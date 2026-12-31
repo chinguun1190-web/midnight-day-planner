@@ -150,7 +150,7 @@
  html:is(.v2,.v3) body .dialog .close{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;top:8px!important;right:8px!important}
 }
 @media(max-width:760px){
- html:is(.v2,.v3) body #authGate{z-index:200!important}
+ html:is(.v2,.v3) body #authGate{z-index:200!important;animation:none!important;opacity:1!important}
  html:is(.v2,.v3) body .debtTotals{padding:0 0 14px!important;gap:8px!important}
  html:is(.v2,.v3) body .debtTotals>div{padding:12px!important}
  html:is(.v2,.v3) body .debtTotals strong{font-size:18px!important;line-height:1.4!important;overflow-wrap:anywhere}
