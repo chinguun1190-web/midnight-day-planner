@@ -106,3 +106,57 @@
  html:is(.v2,.v3) body .stat h2{font-size:21px!important}
  html:is(.v2,.v3) body aside{padding-left:10px!important;padding-right:10px!important}
 }
+/* Narrow-screen refinement: keep user-selected widget sizes and order. */
+@media(max-width:760px){
+ html:is(.v2,.v3) body aside{padding-top:calc(8px + env(safe-area-inset-top))!important}
+ html:is(.v2,.v3) body aside nav{scroll-padding-inline:12px}
+ html:is(.v2,.v3) body aside nav button{min-height:44px!important;height:44px!important}
+ html:is(.v2,.v3) body main>header{height:46px!important;padding-inline:14px!important}
+ html:is(.v2,.v3) body .content>.titleRow{padding:4px 0 12px!important}
+ html:is(.v2,.v3) body .titleRow h1{font-size:21px!important;overflow-wrap:anywhere}
+ html:is(.v2,.v3) body .content:not(.v_overview)>.sectionTop{margin:12px 0 16px!important}
+ html:is(.v2,.v3) body main .panel{padding:14px!important;min-width:0!important}
+ html:is(.v2,.v3) body main .panelTitle{padding:0 0 14px!important;align-items:center!important}
+ html:is(.v2,.v3) body main .panelTitle>div{min-width:0;flex:1 1 160px}
+ html:is(.v2,.v3) body main .panelTitle h3{overflow-wrap:anywhere}
+ html:is(.v2,.v3) body .quick button{gap:8px!important;line-height:1.4!important}
+ html:is(.v2,.v3) body .quick button svg{flex-shrink:0!important}
+ html:is(.v2,.v3) body .tableWrap{overscroll-behavior-x:contain}
+ html:is(.v2,.v3) body .mo{align-items:flex-start!important;padding:12px!important}
+ html:is(.v2,.v3) body .mo>.mc{margin-block:auto!important;max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;overscroll-behavior-y:contain}
+ html:is(.v2,.v3) body #mmSheet .ar{height:44px!important;min-height:44px!important}
+ html:is(.v2,.v3) body #mmSheet .x{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;top:10px!important;right:4px!important}
+ html.v3 body #authGate.login-editorial{padding:calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom))!important}
+ html.v3 body #authGate .login-layout{gap:10px!important}
+ html.v3 body #authGate .gc.login-card{padding:18px!important;border-radius:18px!important}
+ html.v3 body #authGate .login-head{margin-bottom:4px!important;gap:8px!important}
+ html.v3 body #authGate .login-head button{min-height:44px!important}
+ html.v3 body #authGate .login-inline h3{font-size:24px!important}
+ html.v3 body #authGate .login-inline .row{gap:4px 8px!important;margin:4px 0!important}
+ html.v3 body #authGate .login-inline .row>a,html.v3 body #authGate .login-inline .row>.ck{min-height:44px!important;display:inline-flex;align-items:center}
+ html.v3 body #authGate .login-cloud{padding:16px 18px!important;border-radius:18px!important}
+}
+@media(max-width:380px){
+ html:is(.v2,.v3) body main .debtPanel .panelTitle>div{flex-basis:100%}
+ html:is(.v2,.v3) body main .debtPanel .panelTitle>.btn{width:100%!important;justify-content:center!important}
+ html:is(.v2,.v3) body .quick{gap:8px!important}
+ html:is(.v2,.v3) body .quick button{padding:10px!important;font-size:11px!important}
+ html:is(.v2,.v3) body #mmSheet .tb button{padding-inline:8px!important;font-size:11px!important}
+}
+@media(max-width:760px){
+ /* The sticky phone menu must stay behind every entry/payment dialog. */
+ html:is(.v2,.v3) body .overlay{z-index:100!important;padding:12px!important;animation:none!important}
+ html:is(.v2,.v3) body .overlay>.dialog{width:100%!important;max-width:440px!important;margin:0!important;padding:20px!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;overscroll-behavior-y:contain;animation:none!important}
+ html:is(.v2,.v3) body .dialog .close{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;top:8px!important;right:8px!important}
+}
+@media(max-width:760px){
+ html:is(.v2,.v3) body #authGate{z-index:200!important}
+ html:is(.v2,.v3) body .debtTotals{padding:0 0 14px!important;gap:8px!important}
+ html:is(.v2,.v3) body .debtTotals>div{padding:12px!important}
+ html:is(.v2,.v3) body .debtTotals strong{font-size:18px!important;line-height:1.4!important;overflow-wrap:anywhere}
+ html:is(.v2,.v3) body .debtFilter{padding:0 0 14px!important;flex-wrap:wrap!important;gap:6px!important}
+}
+@media(max-width:380px){
+ html:is(.v2,.v3) body .debtTotals{grid-template-columns:minmax(0,1fr)!important}
+ html:is(.v2,.v3) body .debtPanel .panelTitle>button{width:100%!important;justify-content:center!important}
+}
