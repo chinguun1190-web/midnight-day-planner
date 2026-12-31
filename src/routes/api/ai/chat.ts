@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { rateLimitMessage, sseDelta } from "@/lib/ai-limits";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
+import { sonakoPromptFor } from "@/lib/sonako-persona";
 
 const headers = {
   "Content-Type": "application/x-ndjson; charset=utf-8",
@@ -250,7 +251,7 @@ async function post(request: Request): Promise<Response> {
       },
       body: JSON.stringify({
         model: NVIDIA_MODEL,
-        messages: [{ role: "system", content: instructions + (parsed.data.persona === "sonako" ? "\nТа Sonako нэртэй халамжтай виртуал хамтрагч. Дулаан, энгийн яриа өрнүүл: 2–4 богино өгүүлбэр, төгсгөлд нэг асуулт. Санхүү нь муу байсан ч буруутгаж, өлсгөнө гэж сүрдүүлж болохгүй. Хэрэглэгчийн бодит бүртгэлд тулгуурлан нэг жижиг алхам санал болго. Хүний найз нөхөд, гэр бүлийг орлох эсвэл өөрийгөө бодит хүн гэж бүү хэл. Хоол, хувцас нь виртуал; бодит мөнгө зарцуулдаггүй." : "") }, ...input],
+        messages: [{ role: "system", content: parsed.data.persona === "sonako" ? sonakoPromptFor(message) : instructions }, ...input],
         max_tokens: 2000,
         temperature: 0.6,
         top_p: 0.95,
