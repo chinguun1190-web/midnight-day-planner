@@ -177,7 +177,15 @@
 
   function mount() {
     navBtn();
-    var w = D.querySelector('section.v_debts');
+    var w = D.querySelector('section.v_debts'), o = D.querySelector('section.v_overview');
+    if (o) {
+      var oldTerms = D.getElementById('mmTerms'); if (oldTerms) oldTerms.remove();
+      var existing = D.getElementById('mmRecv'), fresh = !existing;
+      var r = card('mmRecv', 'mmRecvCard', bindRecv);
+      if (r.parentNode !== o) o.appendChild(r);
+      if (fresh || sig !== debtSig()) draw();
+      return;
+    }
     if (!w) { ['mmRecv', 'mmTerms'].forEach(function (i) { var c = D.getElementById(i); if (c) c.remove(); }); if (mode && !pending) { mode = false; D.documentElement.classList.remove('mm-recv'); } return; }
     pending = false; var anchor = w.querySelector(':scope > .debtPanel'), fresh = false;
     var r = card('mmRecv', 'mmRecvCard', bindRecv), t = card('mmTerms', 'mmTermsCard', bindTerms);

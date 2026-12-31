@@ -11,8 +11,11 @@ var W=[
 ['spending','.middle>.spending','Мөнгө хаашаа явсан бэ?','Зарлагын ангилал',6],
 ['quick','.quick','Шуурхай бүртгэл','Товч үйлдлүүд',12],
 ['debt','.debtPanel','Өр, зээлийн хяналт','Өр, зээл цэснээс',12],
-['history','.history','Гүйлгээний түүх','Орлого, зарлага цэснээс',12]];
-function defaults(){return MOB?{order:W.map(function(w){return w[0]}),size:{salary:12,balance:6,expense:6,plan:6,trade:6,calendar:12,spending:12},hide:{debt:1,history:1,chart:1}}:{layout:2,order:['welcome','balance','expense','plan','chart','calendar','trade','quick','salary','spending','debt','history'],size:{balance:4,expense:4,plan:4,chart:6,calendar:6,trade:12},hide:{salary:1,spending:1,debt:1,history:1}}}
+['history','.history','Гүйлгээний түүх','Орлого, зарлага цэснээс',12],
+['receivables','#mmRecv','Авлага','Бусдад зээлдүүлсэн мөнгө',12],
+['savings','#mmSave','Хадгаламж','Нэртэй, зорилготой хадгаламж',12],
+['sonako','#mmSonakoDash','Sonako · AI хамтрагч','Самбараас яриа нээх',6]];
+function defaults(){return MOB?{order:W.map(function(w){return w[0]}),size:{salary:12,balance:6,expense:6,plan:6,trade:6,calendar:12,spending:12,receivables:12,savings:12,sonako:12},hide:{debt:1,history:1,chart:1}}:{layout:2,order:['welcome','balance','expense','plan','chart','calendar','trade','receivables','savings','sonako','quick','salary','spending','debt','history'],size:{balance:4,expense:4,plan:4,chart:6,calendar:6,trade:12,receivables:12,savings:12,sonako:6},hide:{salary:1,spending:1,debt:1,history:1}}}
 var DEF=defaults();
 function ld(){var s;try{s=JSON.parse(localStorage.getItem(K))}catch(e){}if(!s||!Array.isArray(s.order))s=JSON.parse(JSON.stringify(DEF));if(!MOB&&s.layout!==2){s.order=DEF.order.slice();s.size=Object.assign({},DEF.size);s.hide=Object.assign({},DEF.hide);s.layout=2}W.forEach(function(w){if(s.order.indexOf(w[0])<0)s.order.push(w[0])});s.size=s.size||{};s.hide=s.hide||{};if(!MOB)try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}return s}
 var C=ld();function sv(){try{localStorage.setItem(K,JSON.stringify(C))}catch(e){}apply()}

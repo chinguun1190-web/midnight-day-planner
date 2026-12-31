@@ -136,7 +136,14 @@
 
   function mount() {
     navBtn();
-    var w = D.querySelector('section.v_debts'), c = D.getElementById('mmSave');
+    var w = D.querySelector('section.v_debts'), o = D.querySelector('section.v_overview'), c = D.getElementById('mmSave');
+    if (o) {
+      var fresh = !c;
+      if (!c) { c = D.createElement('article'); c.id = 'mmSave'; c.className = 'panel mmLend mmSaveCard'; bind(c); }
+      if (c.parentNode !== o) o.appendChild(c);
+      if (fresh) draw();
+      return;
+    }
     if (!w) { if (c) c.remove(); if (mode && !pending) off(); return; }
     pending = false;
     if (!c) { c = D.createElement('article'); c.id = 'mmSave'; c.className = 'panel mmLend mmSaveCard'; bind(c); }

@@ -804,8 +804,11 @@ var W=[
 ['spending','.middle>.spending','Мөнгө хаашаа явсан бэ?','Зарлагын ангилал',6],
 ['quick','.quick','Шуурхай бүртгэл','Товч үйлдлүүд',12],
 ['debt','.debtPanel','Өр, зээлийн хяналт','Өр, зээл цэснээс',12],
-['history','.history','Гүйлгээний түүх','Орлого, зарлага цэснээс',12]];
-function defaults(){return MOB?{order:W.map(function(w){return w[0]}),size:{salary:12,balance:6,expense:6,plan:6,trade:6,calendar:12,spending:12},hide:{debt:1,history:1,chart:1}}:{layout:2,order:['welcome','balance','expense','plan','chart','calendar','trade','quick','salary','spending','debt','history'],size:{balance:4,expense:4,plan:4,chart:6,calendar:6,trade:12},hide:{salary:1,spending:1,debt:1,history:1}}}
+['history','.history','Гүйлгээний түүх','Орлого, зарлага цэснээс',12],
+['receivables','#mmRecv','Авлага','Бусдад зээлдүүлсэн мөнгө',12],
+['savings','#mmSave','Хадгаламж','Нэртэй, зорилготой хадгаламж',12],
+['sonako','#mmSonakoDash','Sonako · AI хамтрагч','Самбараас яриа нээх',6]];
+function defaults(){return MOB?{order:W.map(function(w){return w[0]}),size:{salary:12,balance:6,expense:6,plan:6,trade:6,calendar:12,spending:12,receivables:12,savings:12,sonako:12},hide:{debt:1,history:1,chart:1}}:{layout:2,order:['welcome','balance','expense','plan','chart','calendar','trade','receivables','savings','sonako','quick','salary','spending','debt','history'],size:{balance:4,expense:4,plan:4,chart:6,calendar:6,trade:12,receivables:12,savings:12,sonako:6},hide:{salary:1,spending:1,debt:1,history:1}}}
 var DEF=defaults();
 function ld(){var s;try{s=JSON.parse(localStorage.getItem(K))}catch(e){}if(!s||!Array.isArray(s.order))s=JSON.parse(JSON.stringify(DEF));if(!MOB&&s.layout!==2){s.order=DEF.order.slice();s.size=Object.assign({},DEF.size);s.hide=Object.assign({},DEF.hide);s.layout=2}W.forEach(function(w){if(s.order.indexOf(w[0])<0)s.order.push(w[0])});s.size=s.size||{};s.hide=s.hide||{};if(!MOB)try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}return s}
 var C=ld();function sv(){try{localStorage.setItem(K,JSON.stringify(C))}catch(e){}apply()}
@@ -1572,7 +1575,15 @@ html.v3 .mmFold .box{background:#fff;color:#111;border-color:rgba(0,0,0,.1)}
 
   function mount() {
     navBtn();
-    var w = D.querySelector('section.v_debts');
+    var w = D.querySelector('section.v_debts'), o = D.querySelector('section.v_overview');
+    if (o) {
+      var oldTerms = D.getElementById('mmTerms'); if (oldTerms) oldTerms.remove();
+      var existing = D.getElementById('mmRecv'), fresh = !existing;
+      var r = card('mmRecv', 'mmRecvCard', bindRecv);
+      if (r.parentNode !== o) o.appendChild(r);
+      if (fresh || sig !== debtSig()) draw();
+      return;
+    }
     if (!w) { ['mmRecv', 'mmTerms'].forEach(function (i) { var c = D.getElementById(i); if (c) c.remove(); }); if (mode && !pending) { mode = false; D.documentElement.classList.remove('mm-recv'); } return; }
     pending = false; var anchor = w.querySelector(':scope > .debtPanel'), fresh = false;
     var r = card('mmRecv', 'mmRecvCard', bindRecv), t = card('mmTerms', 'mmTermsCard', bindTerms);
@@ -1735,7 +1746,14 @@ html:not(.mm-save) section.v_debts>#mmSave{display:none!important}
 
   function mount() {
     navBtn();
-    var w = D.querySelector('section.v_debts'), c = D.getElementById('mmSave');
+    var w = D.querySelector('section.v_debts'), o = D.querySelector('section.v_overview'), c = D.getElementById('mmSave');
+    if (o) {
+      var fresh = !c;
+      if (!c) { c = D.createElement('article'); c.id = 'mmSave'; c.className = 'panel mmLend mmSaveCard'; bind(c); }
+      if (c.parentNode !== o) o.appendChild(c);
+      if (fresh) draw();
+      return;
+    }
     if (!w) { if (c) c.remove(); if (mode && !pending) off(); return; }
     pending = false;
     if (!c) { c = D.createElement('article'); c.id = 'mmSave'; c.className = 'panel mmLend mmSaveCard'; bind(c); }
@@ -1851,6 +1869,13 @@ html.v3 body .v_overview>.incomeChart #icsvg{position:absolute;inset:0;display:b
 .v_overview .middle>.calendar .days{gap:5px!important}
 .v_overview .middle>.calendar .days button{min-height:30px!important}
 .v_overview>.quick{margin-top:0!important;padding:4px 0!important}
+}
+@media(min-width:761px){
+html.v3 body .v_overview>.incomeChart,html.v3 body .v_overview .middle>.calendar{height:320px!important;min-height:320px!important;box-sizing:border-box}
+html.v3 body .v_overview>.incomeChart .icw{min-height:170px!important}
+html.v3 body .v_overview>.incomeChart #icsvg{min-height:170px!important}
+html.v3 body .v_overview .middle>.calendar .days{gap:4px!important}
+html.v3 body .v_overview .middle>.calendar .days button{min-height:26px!important}
 }
 @media(max-width:760px){.v_overview>.welcome h1,.v_overview>.welcome h2{font-size:21px!important}}
 
@@ -3065,6 +3090,20 @@ html.v3.so-visible body #sonakoLaunch{display:none!important}
 .so-meter-track{height:6px;border-radius:999px;background:var(--so-border);overflow:hidden;margin-bottom:10px}
 .so-meter-track i{display:block;height:100%;width:0;background:#737c8d;border-radius:inherit}
 #sonakoWindow .so-meters p{font-size:11px;line-height:1.6;margin-bottom:4px}
+
+/* Compact dashboard entry; the full Sonako window stays unchanged. */
+#mmSonakoDash{display:flex;align-items:center;gap:16px;min-width:0;padding:18px 20px!important;background:#fff;color:#262a33;border:1px solid #e2e5eb;border-radius:20px;font-family:Nunito,system-ui,sans-serif}
+#mmSonakoDash .so-dash-face{position:relative;flex:0 0 64px;width:64px;height:64px;overflow:hidden;border-radius:18px;background:#f1f3f6;border:1px solid #e2e5eb}
+#mmSonakoDash .so-dash-face .so-sprite{position:absolute;width:128px;height:128px;left:50%;top:0;transform:translateX(-50%);margin:0}
+#mmSonakoDash .so-dash-copy{flex:1;min-width:0}
+#mmSonakoDash h3{margin:0;font-size:18px;line-height:1.3;color:#262a33}
+#mmSonakoDash h3 span{display:block;color:#737c8d;font-size:11px;font-weight:600}
+#mmSonakoDash p{margin:5px 0 0;font-size:13px;color:#262a33}
+#mmSonakoDash small{display:block;margin-top:3px;color:#737c8d;font-size:11px}
+#mmSonakoDash button{flex:0 0 auto;border:1px solid #e2e5eb;border-radius:12px;background:#f5f6f8;color:#262a33;padding:9px 13px;font:600 12px Nunito,system-ui,sans-serif;cursor:pointer}
+#mmSonakoDash button:hover{background:#eceef2}
+#mmSonakoDash button:focus-visible{outline:2px solid #737c8d;outline-offset:3px}
+@media(max-width:760px){#mmSonakoDash{padding:14px!important;gap:10px;flex-wrap:wrap}#mmSonakoDash .so-dash-face{flex-basis:52px;width:52px;height:52px}#mmSonakoDash .so-dash-face .so-sprite{width:104px;height:104px}#mmSonakoDash button{width:100%}}
 </style><script id="mm-sonako-math">(function () {
   function summary(records, month) {
     var income=0, expense=0, entries=0;
@@ -3188,7 +3227,8 @@ function end(){if(!s)return;el.classList.remove('mm-launch-drag');if(s.moved){el
 el.addEventListener('pointerup',end);el.addEventListener('pointercancel',function(){s=null;el.classList.remove('mm-launch-drag')});
 }
 addEventListener('resize',function(){var el=D.getElementById('sonakoLaunch');if(el)launchPlace(el)});
-function mount(){var nav=D.querySelector('aside nav');if(nav&&!nav.querySelector('[data-sonako-nav]')){var b=D.createElement('button');b.type='button';b.dataset.sonakoNav='1';b.innerHTML='<span class="so-nav-face" aria-hidden="true">'+sprite('home',0)+'</span><span class="so-nav-label">Sonako</span>';b.addEventListener('click',open);nav.appendChild(b)}if(parent.__mmAuth&&!D.querySelector('#authGate')&&!D.getElementById('sonakoLaunch')){var l=D.createElement('button');l.id='sonakoLaunch';l.setAttribute('aria-label','Sonako-тай ярилцах');l.innerHTML='<span class="so-launch-face" aria-hidden="true">'+sprite('home',0)+'</span><span class="so-launch-copy"><strong>Sonako</strong><small>Хамтдаа ярилцъя</small></span><span class="so-launch-chat" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11.5a8 8 0 0 1-8 8H4l1.8-3.6A8 8 0 1 1 20 11.5Z"/><path d="M8.5 10h7M8.5 13h4"/></svg></span>';l.addEventListener('click',function(){if(l.dataset.mmMoved)return;open()});launchDrag(l);D.body.appendChild(l);launchPlace(l)}}
+function dashMount(){var o=D.querySelector('section.v_overview'),c=D.getElementById('mmSonakoDash');if(!o){if(c)c.remove();return}if(!c){c=D.createElement('article');c.id='mmSonakoDash';c.className='panel so-dash';c.setAttribute('aria-labelledby','mmSonakoDashTitle');c.innerHTML='<div class="so-dash-face" aria-hidden="true">'+sprite('home',0)+'</div><div class="so-dash-copy"><h3 id="mmSonakoDashTitle">Sonako <span>AI хамтрагч</span></h3><p>Өнөөдөр хэр байна даа?</p><small>Таныг сонсох дотно хамтрагч</small></div><button type="button">Яриа нээх</button>';c.querySelector('button').addEventListener('click',open)}if(c.parentNode!==o)o.appendChild(c)}
+function mount(){dashMount();var nav=D.querySelector('aside nav');if(nav&&!nav.querySelector('[data-sonako-nav]')){var b=D.createElement('button');b.type='button';b.dataset.sonakoNav='1';b.innerHTML='<span class="so-nav-face" aria-hidden="true">'+sprite('home',0)+'</span><span class="so-nav-label">Sonako</span>';b.addEventListener('click',open);nav.appendChild(b)}if(parent.__mmAuth&&!D.querySelector('#authGate')&&!D.getElementById('sonakoLaunch')){var l=D.createElement('button');l.id='sonakoLaunch';l.setAttribute('aria-label','Sonako-тай ярилцах');l.innerHTML='<span class="so-launch-face" aria-hidden="true">'+sprite('home',0)+'</span><span class="so-launch-copy"><strong>Sonako</strong><small>Хамтдаа ярилцъя</small></span><span class="so-launch-chat" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11.5a8 8 0 0 1-8 8H4l1.8-3.6A8 8 0 1 1 20 11.5Z"/><path d="M8.5 10h7M8.5 13h4"/></svg></span>';l.addEventListener('click',function(){if(l.dataset.mmMoved)return;open()});launchDrag(l);D.body.appendChild(l);launchPlace(l)}}
 new MutationObserver(mount).observe(D.body,{childList:true,subtree:true});mount();
 })();
 </script></body></html>
