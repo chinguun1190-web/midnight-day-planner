@@ -391,16 +391,6 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
         title="Миний мөнгө"
         className="block h-full w-full border-0"
       />
-      {email && membership !== null && (
-        <div className="pointer-events-none fixed bottom-3 right-3 rounded-full border border-border bg-card/90 px-3 py-1.5 text-muted-foreground text-xs backdrop-blur">
-          {membership.status === "active"
-            ? "Pro"
-            : membership.status === "trial"
-              ? "Үнэгүй эрх"
-              : "Free"}
-          {membership.daysLeft > 0 ? `: ${membership.daysLeft} хоног` : ""}
-        </div>
-      )}
       {email && (/* <MimiAssistant financeContext={financeContext as FinanceContext} readContext={readContext} onOpenFullChat={handleOpenChat} /> */ null)}
     </div>
   );

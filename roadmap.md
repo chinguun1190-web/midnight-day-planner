@@ -48,3 +48,4 @@
 - [x] Sonako saved-conversation delete buttons, permanent-delete confirmation and owner-only removal; verified phone, desktop, cancel and reload
 
 - [x] «Хадгаламж» цэс: нэртэй, зорилготой хадгаламж; мөнгө хийхэд Мөнгөний үлдэгдлээс хасагдаж, буцааж авах/устгахад эргэн нэмэгдэнэ — компьютер, утсан дээр шалгасан
+- [x] Sonako launcher moved to the bottom-left so it no longer covers the "Системээс гарах" button; Pro days badge removed — verified 1403x849 desktop
