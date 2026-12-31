@@ -25,6 +25,7 @@ declare global {
   interface Window {
     __mmSonako?: {
       action: (action: string, outfit?: string) => ReturnType<typeof sonakoAction>;
+      conversation: (action: 'new' | 'select' | 'threads' | 'messages' | 'chat', input?: { threadId?: string; offset?: number }) => ReturnType<typeof sonakoAction>;
       thresholds: (values: number[]) => ReturnType<typeof sonakoAction>;
       send: (threadId: string, text: string, context: unknown, onDelta: (delta: string) => void, onRecords?: (records: unknown[]) => unknown) => Promise<string>;
     };
@@ -102,6 +103,7 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
   useEffect(() => {
     window.__mmSonako = {
       action: (action, outfit) => runSonako({ data: JSON.parse(JSON.stringify({ action, ...(outfit ? { outfit } : {}) })) }),
+      conversation: (action, input = {}) => runSonako({ data: { action, ...JSON.parse(JSON.stringify(input)) } }),
       thresholds: (values) => runSonako({ data: { action: "thresholds", thresholds: [values[0] ?? 5, values[1] ?? 10, values[2] ?? 20] } }),
       send: async (threadId, text, context, onDelta, onRecords) => {
         const { data } = await supabase.auth.getSession();

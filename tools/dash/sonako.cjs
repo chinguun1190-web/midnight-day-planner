@@ -17,7 +17,8 @@
   }
   function validThresholds(v){return Array.isArray(v)&&v.length===3&&v.every(function(n){return Number.isInteger(n)&&n>=0&&n<=100})&&v[0]<=v[1]&&v[1]<=v[2]}
   function unlocked(ratio,required){return ratio>=required}
-  var api={summary:summary,reaction:reaction,validThresholds:validThresholds,unlocked:unlocked};
+  function foodPercent(fedAt,now){var fed=Date.parse(fedAt);if(!Number.isFinite(fed))return 50;return Math.round(Math.max(50,100-Math.max(0,now-fed)/86400000*50))}
+  var api={summary:summary,reaction:reaction,validThresholds:validThresholds,unlocked:unlocked,foodPercent:foodPercent};
   if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
   window.__mmSonakoMath=api;
 })();

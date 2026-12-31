@@ -17,6 +17,15 @@ describe('Sonako read-only finance context', () => {
   });
 });
 const math = createRequire(import.meta.url)('../../tools/dash/sonako.cjs');
+it('shows food at 100% when fed and 50% after 24 hours, never below 50%', () => {
+  const fed = '2026-12-31T10:00:00Z', now = Date.parse(fed);
+  expect(math.foodPercent(fed, now)).toBe(100);
+  expect(math.foodPercent(fed, now + 12 * 3600000)).toBe(75);
+  expect(math.foodPercent(fed, now + 24 * 3600000)).toBe(50);
+  expect(math.foodPercent(fed, now + 48 * 3600000)).toBe(50);
+  expect(math.foodPercent(null, now)).toBe(50);
+  expect(math.foodPercent(fed, now - 3600000)).toBe(100);
+});
 it('opens financial rewards at the exact configured percentage, keeping basics open', () => {
   expect(math.unlocked(0,0)).toBe(true);
   expect(math.unlocked(4.99,5)).toBe(false);

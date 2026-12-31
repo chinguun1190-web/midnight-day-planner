@@ -42,3 +42,6 @@
 - [x] Hide the published Lovable badge and refine phone date controls, totals, tables and bottom spacing; verified 320/360/390px phones and desktop
 
 - [x] Give Sonako a character portrait in the sidebar and a compact portrait chat launcher; verified phone and desktop opening/closing
+
+- [x] Sonako topic chat list between wardrobe and settings, new chat and resume, account persistence; verified reload, mobile and cross-device selection
+- [x] Food by elapsed feeding time (100% to 50% in 24h); mood by conversation days (65% + 5% per day, last 7 days); unit and browser checks passed
