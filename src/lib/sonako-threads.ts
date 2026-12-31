@@ -1,14 +1,14 @@
 import { z } from 'zod';
 
 export const sonakoInput = z.object({
-  action: z.enum(['get', 'equip', 'feed', 'chat', 'thresholds', 'new', 'select', 'threads', 'messages']),
+  action: z.enum(['get', 'equip', 'feed', 'chat', 'thresholds', 'new', 'select', 'threads', 'messages', 'delete']),
   threadId: z.string().uuid().optional(),
   offset: z.number().int().min(0).max(1000000).optional(),
   thresholds: z.tuple([z.number().int().min(0).max(100), z.number().int().min(0).max(100), z.number().int().min(0).max(100)])
     .refine(v => v[0] <= v[1] && v[1] <= v[2]).optional(),
   outfit: z.enum(['home', 'cozy', 'work', 'glamour', 'winter', 'hoodie', 'pajama', 'sport']).optional(),
 }).strict().superRefine((data, ctx) => {
-  if (data.action === 'select' && !data.threadId)
+  if (['select', 'delete'].includes(data.action) && !data.threadId)
     ctx.addIssue({ code: 'custom', path: ['threadId'], message: 'Яриагаа сонгоно уу.' });
 });
 

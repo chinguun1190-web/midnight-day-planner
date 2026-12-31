@@ -45,3 +45,4 @@
 
 - [x] Sonako topic chat list between wardrobe and settings, new chat and resume, account persistence; verified reload, mobile and cross-device selection
 - [x] Food by elapsed feeding time (100% to 50% in 24h); mood by conversation days (65% + 5% per day, last 7 days); unit and browser checks passed
+- [x] Sonako saved-conversation delete buttons, permanent-delete confirmation and owner-only removal; verified phone, desktop, cancel and reload

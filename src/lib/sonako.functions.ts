@@ -12,12 +12,20 @@ export const sonakoAction = createServerFn({ method: 'POST' })
     const found = await db.from('sonako_states').select('outfit,fed_at,thread_id,thresholds').eq('user_id', context.userId).maybeSingle();
     if (found.error) throw new Error('Sonako-ийн мэдээллийг уншиж чадсангүй.');
     let state = found.data ?? { outfit: 'home', fed_at: null, thread_id: null, thresholds: [5,10,20] };
-    if (data.threadId && ['select', 'chat', 'messages'].includes(data.action)) {
+    if (data.threadId && ['select', 'chat', 'messages', 'delete'].includes(data.action)) {
       const selected = await db.from('ai_threads').select('id,user_id').eq('id', data.threadId).eq('user_id', context.userId).maybeSingle();
       if (selected.error) throw new Error('Чатыг уншиж чадсангүй.');
-      state = { ...state, thread_id: ownedSonakoThread(selected.data, context.userId) };
+      const ownedId = ownedSonakoThread(selected.data, context.userId);
+      if (data.action === 'delete') {
+        const removed = await db.from('ai_threads').delete().eq('id', ownedId).eq('user_id', context.userId).select('id').maybeSingle();
+        if (removed.error) throw new Error('Яриаг устгаж чадсангүй.');
+        if (!removed.data) throw new Error('Чат олдсонгүй.');
+        const refreshed = await db.from('sonako_states').select('outfit,fed_at,thread_id,thresholds').eq('user_id', context.userId).maybeSingle();
+        if (refreshed.error) throw new Error('Яриаг устгасан боловч жагсаалтыг шинэчилж чадсангүй. Дахин нээнэ үү.');
+        state = refreshed.data ?? { ...state, thread_id: null };
+      } else state = { ...state, thread_id: ownedId };
     }
-    if (!['get', 'threads', 'messages'].includes(data.action)) {
+    if (!['get', 'threads', 'messages', 'delete'].includes(data.action)) {
       let threadId = state.thread_id;
       if (data.action === 'new' || (data.action === 'chat' && !threadId)) {
         const thread = await db.from('ai_threads').insert({ user_id: context.userId, title: 'Sonako · Хамтдаа ярилцъя' }).select('id').single();
@@ -38,7 +46,7 @@ export const sonakoAction = createServerFn({ method: 'POST' })
       state = saved.data;
     }
     const messageOffset = data.action === 'messages' ? (data.offset ?? 0) : 0;
-    const messages = state.thread_id && ['get', 'chat', 'new', 'select', 'messages'].includes(data.action)
+    const messages = state.thread_id && ['get', 'chat', 'new', 'select', 'messages', 'delete'].includes(data.action)
       ? await db.from('ai_messages').select('id,role,parts').eq('user_id', context.userId).eq('thread_id', state.thread_id).order('created_at', { ascending: false }).order('id', { ascending: false }).range(messageOffset, messageOffset + 40)
       : null;
     if (messages?.error) throw new Error('Ярианы түүхийг уншиж чадсангүй.');

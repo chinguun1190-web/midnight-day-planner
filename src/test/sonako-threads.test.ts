@@ -27,6 +27,11 @@ describe('Sonako account conversations', () => {
     expect(() => ownedSonakoThread({ id: 'private-chat', user_id: 'other' }, 'owner')).toThrow('Чат олдсонгүй.');
     expect(() => ownedSonakoThread(null, 'owner')).toThrow('Чат олдсонгүй.');
   });
+  it('requires an explicit valid conversation id for deletion', () => {
+    expect(sonakoInput.safeParse({ action: 'delete' }).success).toBe(false);
+    expect(sonakoInput.safeParse({ action: 'delete', threadId: 'not-an-id' }).success).toBe(false);
+    expect(sonakoInput.safeParse({ action: 'delete', threadId: 'b7efec49-b439-4e77-9c62-6176f4dc0b9a' }).success).toBe(true);
+  });
   it('bounds conversation and older-message page requests', () => {
     expect(sonakoInput.safeParse({ action: 'messages', offset: 40 }).success).toBe(true);
     expect(sonakoInput.safeParse({ action: 'threads', offset: -1 }).success).toBe(false);

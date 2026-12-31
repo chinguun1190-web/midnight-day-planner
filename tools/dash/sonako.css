@@ -55,6 +55,11 @@ html.v3.so-visible body #sonakoLaunch{display:none!important}
 #sonakoWindow .so-thread-list button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;min-height:42px;padding:9px 10px;border-color:transparent;background:transparent;font-size:12px}
 #sonakoWindow .so-thread-list button[aria-pressed="true"]{background:var(--so-user);border-color:var(--so-border);font-weight:800}
 .so-thread-list button>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.so-thread-row{display:grid;grid-template-columns:minmax(0,1fr) 42px;align-items:center;gap:2px}
+#sonakoWindow .so-thread-row [data-thread]{min-width:0}
+#sonakoWindow .so-thread-row .so-thread-delete{width:42px;min-height:42px;padding:10px;justify-content:center;color:var(--so-muted)}
+#sonakoWindow .so-thread-row .so-thread-delete:hover{background:var(--so-user);color:var(--so-text)}
+#sonakoWindow .so-thread-delete svg{width:18px!important;height:18px!important;flex-shrink:0;display:block}
 .so-thread-icon{flex-shrink:0;color:var(--so-muted)}
 #sonakoWindow .so-thread-date{margin:10px 8px 4px;color:var(--so-muted);font-size:10px;font-weight:700}
 .so-thread-empty{font-size:12px;line-height:1.6;color:var(--so-muted)}

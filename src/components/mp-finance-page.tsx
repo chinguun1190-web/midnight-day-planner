@@ -25,7 +25,7 @@ declare global {
   interface Window {
     __mmSonako?: {
       action: (action: string, outfit?: string) => ReturnType<typeof sonakoAction>;
-      conversation: (action: 'new' | 'select' | 'threads' | 'messages' | 'chat', input?: { threadId?: string; offset?: number }) => ReturnType<typeof sonakoAction>;
+      conversation: (action: 'new' | 'select' | 'threads' | 'messages' | 'chat' | 'delete', input?: { threadId?: string; offset?: number }) => ReturnType<typeof sonakoAction>;
       thresholds: (values: number[]) => ReturnType<typeof sonakoAction>;
       send: (threadId: string, text: string, context: unknown, onDelta: (delta: string) => void, onRecords?: (records: unknown[]) => unknown) => Promise<string>;
     };
