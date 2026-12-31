@@ -52,7 +52,7 @@ aside nav{scrollbar-width:none}aside nav::-webkit-scrollbar{display:none}
 #mmSheet .tg::after{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:.2s}
 #mmSheet .tg.on{background:#34c759}
 #mmSheet .tg.on::after{left:19px}
-#mmSheet .th{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+#mmSheet .th{display:grid;grid-template-columns:minmax(0,220px);gap:12px;margin-bottom:18px}
 #mmSheet .th button{all:unset;cursor:pointer;border-radius:14px;border:2px solid var(--d-line);padding:8px;text-align:center;font-size:13px}
 #mmSheet .th button.on{border-color:var(--d-text)}
 #mmSheet .th i{display:block;height:70px;border-radius:9px;margin-bottom:8px;border:1px solid var(--d-line)}
