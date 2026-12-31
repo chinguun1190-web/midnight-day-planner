@@ -173,6 +173,7 @@
     b.classList.toggle('active', mode); if (mode) deb.classList.remove('active');
   }
   D.addEventListener('click', function (e) { var n = e.target.closest && e.target.closest('aside button[data-nav]'); if (n && mode && !n.matches('[data-mm-nav]') && !(e.isTrusted === false && n.dataset.nav === 'debts')) { mode = false; D.documentElement.classList.remove('mm-recv'); } }, true);
+  D.addEventListener('click', function (e) { var o = e.target.closest && e.target.closest('aside [data-mm-nav]'); if (o && mode && o.dataset.mmNav !== 'recv') { mode = false; D.documentElement.classList.remove('mm-recv'); } }, true);
 
   function mount() {
     navBtn();

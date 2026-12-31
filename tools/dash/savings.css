@@ -1,0 +1,11 @@
+html.mm-save section.v_debts>.debtPanel,html.mm-save section.v_debts>#mmTerms{display:none!important}
+html:not(.mm-save) section.v_debts>#mmSave{display:none!important}
+.mmSaveCard .row{grid-template-columns:minmax(140px,1.3fr) repeat(4,minmax(0,1fr)) auto}
+.mmSaveCard .act{flex-wrap:wrap}
+.mmSaveCard button:disabled{opacity:.45;cursor:not-allowed}
+.mmSaveCard .frm.mv{grid-template-columns:1fr;margin-top:-2px}
+.mmSaveCard .hint{margin:0;font-size:12px;opacity:.7}
+.mmSaveCard .err{margin:0 0 10px;padding:9px 12px;border-radius:10px;border:1px solid rgba(200,60,60,.45);background:rgba(200,60,60,.09);font-size:12.5px;font-weight:600}
+.mmSaveCard button:focus-visible,.mmSaveCard input:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:900px){.mmSaveCard .row{grid-template-columns:1fr 1fr}.mmSaveCard .act button{flex:1 1 auto}}
+@media(max-width:900px){.mmSaveCard .act button[data-rm]{flex:0 0 auto}}

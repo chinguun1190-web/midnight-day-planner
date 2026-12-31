@@ -111,12 +111,16 @@
             })
           : [];
     var lend = json("mm-lend", { recv: [], terms: {} });
+    var savings = (json("mm-savings", { goals: [] }).goals || []).map(function (g) {
+      return { name: g.name, target: g.target, due: g.due, saved: window.__mmSavings ? window.__mmSavings.saved(g) : 0 };
+    });
     return {
       generatedAt: new Date().toISOString(),
       timezone: "Asia/Ulaanbaatar",
       financeRecords: records.slice(-250).map(pickRecord),
       salary: json("mm-salary", null),
       receivables: lend.recv || [],
+      savings: savings, // money moved out of the cash balance into named goals
       debtTerms: lend.terms || {},
       planner: { tasks: tasks.slice(-150), goals: goals.slice(-50) },
       trading: { trades: trades, goals: journal && journal.goals ? journal.goals : [] },
