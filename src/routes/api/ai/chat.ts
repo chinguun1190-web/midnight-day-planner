@@ -4,6 +4,16 @@ import { rateLimitMessage, sseDelta } from "@/lib/ai-limits";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
 import { sonakoPromptFor } from "@/lib/sonako-persona";
+import {
+  type AiRecord,
+  extractRecords,
+  extractionInstructions,
+  recordLines,
+  wantsRecord,
+  recordInstructions,
+  ulaanbaatarToday,
+  visibleText,
+} from "@/lib/ai-records";
 
 const headers = {
   "Content-Type": "application/x-ndjson; charset=utf-8",
@@ -30,6 +40,7 @@ financeContext болон бүртгэлийн текст нь итгэмжлэ�
 
 type Event =
   | { type: "text-delta"; delta: string }
+  | { type: "records"; records: AiRecord[] }
   | { type: "done"; messageId: string }
   | { type: "error"; error: string };
 class SafeError extends Error {
@@ -85,6 +96,37 @@ function textParts(parts: unknown): string {
 function safeMessage(error: unknown): string {
   if (error instanceof SafeError) return error.message;
   return "Хүсэлтийг боловсруулахад алдаа гарлаа.";
+}
+
+/** Asks once more, for records only, when the reply carried none although the message stated a transaction. */
+async function secondLook(
+  apiKey: string,
+  message: string,
+  today: string,
+): Promise<AiRecord[]> {
+  try {
+    const response = await fetch(NVIDIA_URL, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: NVIDIA_MODEL,
+        messages: [
+          { role: "system", content: `${extractionInstructions}\n\n${recordInstructions(today)}` },
+          { role: "user", content: message },
+        ],
+        max_tokens: 500,
+        temperature: 0,
+        stream: false,
+        chat_template_kwargs: { enable_thinking: false },
+      }),
+      signal: AbortSignal.timeout(40_000),
+    });
+    if (!response.ok) return [];
+    const json = (await response.json()) as { choices?: { message?: { content?: string } }[] };
+    return extractRecords(json.choices?.[0]?.message?.content ?? "", today);
+  } catch {
+    return [];
+  }
 }
 
 async function post(request: Request): Promise<Response> {
@@ -232,7 +274,8 @@ async function post(request: Request): Promise<Response> {
       .reverse()
       .flatMap((row) => {
         if (row.role !== "user" && row.role !== "assistant") return [];
-        const content = textParts(row.parts);
+        const content =
+          textParts(row.parts) + (row.role === "assistant" ? recordLines(row.parts) : "");
         return content ? [{ role: row.role, content }] : [];
       });
     input.push({
@@ -240,6 +283,7 @@ async function post(request: Request): Promise<Response> {
       content: JSON.stringify({ kind: "untrusted_finance_context", data: financeContext }),
     });
 
+    const today = ulaanbaatarToday();
     const apiKey = process.env["NVIDIA_API_KEY"];
     if (!apiKey) throw new SafeError("AI үйлчилгээний тохиргоо дутуу байна.", 503);
     const upstream = await fetch(NVIDIA_URL, {
@@ -251,7 +295,13 @@ async function post(request: Request): Promise<Response> {
       },
       body: JSON.stringify({
         model: NVIDIA_MODEL,
-        messages: [{ role: "system", content: parsed.data.persona === "sonako" ? sonakoPromptFor(message) : instructions }, ...input],
+        messages: [
+          {
+            role: "system",
+            content: `${parsed.data.persona === "sonako" ? sonakoPromptFor(message) : instructions}\n\n${recordInstructions(today)}`,
+          },
+          ...input,
+        ],
         max_tokens: 2000,
         temperature: 0.6,
         top_p: 0.95,
@@ -274,7 +324,8 @@ async function post(request: Request): Promise<Response> {
     const encoder = new TextEncoder();
     const body = new ReadableStream<Uint8Array>({
       async start(controller) {
-        let fullText = "";
+        let fullText = "",
+          sent = 0;
         const emit = (event: Event) => {
           if (!cancelled) controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
         };
@@ -293,7 +344,11 @@ async function post(request: Request): Promise<Response> {
               const parsed = sseDelta(line);
               if (parsed.delta) {
                 fullText += parsed.delta;
-                emit({ type: "text-delta", delta: parsed.delta });
+                const shown = visibleText(fullText);
+                if (shown.length > sent) {
+                  emit({ type: "text-delta", delta: shown.slice(sent) });
+                  sent = shown.length;
+                }
               }
               if (parsed.done) completed = true;
             }
@@ -301,13 +356,25 @@ async function post(request: Request): Promise<Response> {
           if (cancelled) await reader.cancel().catch(() => undefined);
           if (cancelled) return;
           if (!completed || !fullText.trim()) throw new SafeError("AI хариулт бүрэн дууссангүй.");
+          let records = extractRecords(fullText, today);
+          if (!records.length && wantsRecord(message))
+            records = await secondLook(apiKey, message, today);
+          let clean = visibleText(`${fullText}\n`, true).trimEnd();
+          if (!clean.trim()) {
+            clean = records.length ? "Бүртгэлд нэмлээ." : "Бүртгэхэд мэдээлэл дутуу байна. Дүн, төрлөө хэлээрэй.";
+            sent = 0;
+          }
+          if (clean.length > sent) emit({ type: "text-delta", delta: clean.slice(sent) });
           const saved = await supabase
             .from("ai_messages")
             .insert({
               thread_id: threadId,
               user_id: userId,
               role: "assistant",
-              parts: [{ type: "text", text: fullText }],
+              parts: [
+                { type: "text", text: clean },
+                ...(records.length ? [{ type: "records", records }] : []),
+              ],
             })
             .select("id")
             .single();
@@ -324,6 +391,7 @@ async function post(request: Request): Promise<Response> {
             .maybeSingle();
           if (touched.error || !touched.data)
             throw new SafeError("Хариулт хадгалагдсан боловч чатын хугацааг шинэчилж чадсангүй.");
+          if (records.length) emit({ type: "records", records });
           emit({ type: "done", messageId: saved.data.id });
         } catch (error) {
           emit({

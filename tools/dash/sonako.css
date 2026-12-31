@@ -7,3 +7,6 @@
 
 html.so-visible #sonakoLaunch{display:none!important}
 @media(max-width:760px){.so-stage .so-sprite{width:190px;height:190px}.so-stage .so-bubble{padding:10px;font-size:13px}.so-stage .so-meters{margin-top:10px}.so-stage .so-fed{font-size:11px}.so-stage .so-actions{margin-top:10px}.so-head{margin-bottom:10px}.so-head small{font-size:11px}}
+
+.so-note{align-self:stretch;max-width:none;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;border-style:dashed}
+.so-note button{min-height:36px;padding:0 12px;border:1px solid var(--so-border);border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer;flex:none}

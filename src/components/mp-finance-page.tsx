@@ -26,7 +26,7 @@ declare global {
     __mmSonako?: {
       action: (action: string, outfit?: string) => ReturnType<typeof sonakoAction>;
       thresholds: (values: number[]) => ReturnType<typeof sonakoAction>;
-      send: (threadId: string, text: string, context: unknown, onDelta: (delta: string) => void) => Promise<string>;
+      send: (threadId: string, text: string, context: unknown, onDelta: (delta: string) => void, onRecords?: (records: unknown[]) => unknown) => Promise<string>;
     };
     __mmCouple?: (action: string, input?: Record<string, unknown>) => ReturnType<typeof coupleAction>;
     __mmMembership?: {
@@ -103,7 +103,7 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
     window.__mmSonako = {
       action: (action, outfit) => runSonako({ data: JSON.parse(JSON.stringify({ action, ...(outfit ? { outfit } : {}) })) }),
       thresholds: (values) => runSonako({ data: { action: "thresholds", thresholds: [values[0] ?? 5, values[1] ?? 10, values[2] ?? 20] } }),
-      send: async (threadId, text, context, onDelta) => {
+      send: async (threadId, text, context, onDelta, onRecords) => {
         const { data } = await supabase.auth.getSession();
         if (!data.session) throw new Error("Эхлээд нэвтэрнэ үү.");
         const response = await fetch("/api/ai/chat", {
@@ -115,10 +115,11 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
           throw new Error(error?.error ?? "Sonako хариулж чадсангүй.");
         }
         const reader = response.body.getReader(), decoder = new TextDecoder();
-        let buffer = "", full = "", completed = false;
+        let buffer = "", full = "", completed = false, records: unknown[] = [];
         const consume = (line: string) => {
           if (!line.trim()) return;
-          const event = JSON.parse(line) as { type: string; delta?: string; error?: string };
+          const event = JSON.parse(line) as { type: string; delta?: string; error?: string; records?: unknown[] };
+          if (event.type === "records" && Array.isArray(event.records)) records = event.records;
           if (event.type === "error") throw new Error(event.error ?? "Хариулт хадгалагдсангүй.");
           if (event.type === "done") completed = true;
           if (event.type === "text-delta" && event.delta) { full += event.delta; onDelta(event.delta); }
@@ -131,6 +132,7 @@ export function MpFinancePage({ threadId }: { threadId?: string }) {
           }
           buffer += decoder.decode(); consume(buffer);
           if (!completed) throw new Error("Хариулт бүрэн дуусаагүй, хадгалагдаагүй байж болно.");
+          if (records.length && onRecords) await onRecords(records);
           return full;
         } finally { reader.releaseLock(); }
       },

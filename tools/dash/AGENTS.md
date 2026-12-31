@@ -1,2 +1,2 @@
 # Sonako
-- Keep sonako.{js,css,cjs} synchronized with mm-sonako HTML blocks. Account state uses sonako_states and existing ai_threads; never mutate finance records.
+- Keep sonako.{js,css,cjs} synchronized with mm-sonako HTML blocks. Account state uses sonako_states and existing ai_threads; finance records change only when the user asks the AI to add one: the model writes `@@RECORD` lines, `src/lib/ai-records.ts` validates them server-side, and `ai-records.cjs` (inline `mm-ai-records-js`, keep in sync) saves through the compiled app's own `__mmSaveRecord` so its validation always runs.
