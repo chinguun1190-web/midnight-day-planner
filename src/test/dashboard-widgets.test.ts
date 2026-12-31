@@ -31,3 +31,66 @@ describe("dashboard add-on widgets", () => {
     }
   });
 });
+
+type DashboardDefaults = {
+  layout?: number;
+  order: string[];
+  size: Record<string, number>;
+  hide: Record<string, number>;
+};
+
+function defaultsFor(mobile: boolean): DashboardDefaults {
+  const widgetStart = dash.indexOf("var W=[");
+  const widgetEnd = dash.indexOf("];", widgetStart) + 2;
+  const defaultsStart = dash.indexOf("function defaults(){");
+  const defaultsEnd = dash.indexOf("\nvar DEF=defaults();", defaultsStart);
+  if (widgetStart < 0 || widgetEnd < 2 || defaultsStart < 0 || defaultsEnd < 0) {
+    throw new Error("Dashboard preset source was not found");
+  }
+  const source = `${dash.slice(widgetStart, widgetEnd)}\nvar MOB=${mobile};\n${dash.slice(defaultsStart, defaultsEnd)}\nreturn defaults();`;
+  return new Function(source)() as DashboardDefaults;
+}
+
+describe("new user dashboard preset", () => {
+  it("matches the reference arrangement on desktop", () => {
+    const preset = defaultsFor(false);
+    expect(preset.order.slice(0, 9)).toEqual([
+      "welcome",
+      "balance",
+      "expense",
+      "plan",
+      "chart",
+      "calendar",
+      "savings",
+      "trade",
+      "receivables",
+    ]);
+    expect(preset.size).toMatchObject({
+      balance: 4,
+      expense: 4,
+      plan: 4,
+      chart: 6,
+      calendar: 6,
+      savings: 6,
+      trade: 6,
+    });
+    expect(preset.hide).toMatchObject({ receivables: 1, sonako: 1 });
+  });
+
+  it("uses the same content order on a new phone dashboard", () => {
+    const preset = defaultsFor(true);
+    expect(preset.order.slice(0, 8)).toEqual([
+      "welcome",
+      "balance",
+      "expense",
+      "plan",
+      "chart",
+      "calendar",
+      "savings",
+      "trade",
+    ]);
+    expect(preset.size).toMatchObject({ chart: 12, calendar: 12, savings: 12, trade: 12 });
+    expect(preset.hide).toMatchObject({ receivables: 1, sonako: 1 });
+    expect(preset.hide.chart).toBeUndefined();
+  });
+});
