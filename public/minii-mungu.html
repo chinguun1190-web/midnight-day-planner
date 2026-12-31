@@ -1669,7 +1669,10 @@ html.v3 .mmCalPop{background:#fff;color:#111;border-color:rgba(0,0,0,.1)}
 @media(min-width:761px){
 .v_overview .stats>.stat,.v_overview .extSummary>.stat{padding:18px!important;min-height:152px!important}
 .v_overview>.incomeChart,.v_overview .middle>.calendar{padding:18px!important;min-height:310px!important}
-.v_overview>.incomeChart svg{display:block;width:100%!important;height:220px!important}
+.v_overview>.incomeChart{display:flex!important;flex-direction:column}
+.v_overview>.incomeChart>.ic{flex:1;min-height:0;display:flex!important;flex-direction:column;box-sizing:border-box}
+.v_overview>.incomeChart .icw{flex:1;min-height:220px;display:flex;align-items:stretch}
+.v_overview>.incomeChart svg{display:block;width:100%!important;height:100%!important;flex:1;min-height:220px}
 .v_overview .middle>.calendar .days{gap:5px!important}
 .v_overview .middle>.calendar .days button{min-height:30px!important}
 .v_overview>.quick{margin-top:0!important;padding:4px 0!important}
