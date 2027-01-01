@@ -91,6 +91,6 @@ describe("new user dashboard preset", () => {
     ]);
     expect(preset.size).toMatchObject({ chart: 12, calendar: 12, savings: 12, trade: 12 });
     expect(preset.hide).toMatchObject({ receivables: 1, sonako: 1 });
-    expect(preset.hide.chart).toBeUndefined();
+    expect(preset.hide["chart"]).toBeUndefined();
   });
 });
