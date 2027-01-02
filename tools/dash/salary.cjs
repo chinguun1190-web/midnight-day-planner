@@ -20,11 +20,11 @@
   var api = { applyCalendarMode: applyCalendarMode, compute: compute, paydayDate: paydayDate, daysIn: daysIn };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
-  var D = document, ym = new Date().toISOString().slice(0, 7);
+  var D = document, ym = window.__mmClock.today().slice(0, 7);
   function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return Object.assign({}, DEF, v || {}, { days: (v && v.days) || {} }); } catch (e) { return Object.assign({}, DEF, { days: {} }); } }
   function save(s) { localStorage.setItem(KEY, JSON.stringify(s)); }
   function money(n) { return Math.round(n).toLocaleString('en-US') + ' ₮'; }
-  function today() { var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+  function today() { return window.__mmClock.today(); }
   function monthLabel(m) { var p = m.split('-'); return p[0] + ' оны ' + Number(p[1]) + '-р сар'; }
   function records() { try { var seed = JSON.parse(D.getElementById('offline-data').textContent); var v = JSON.parse(localStorage.getItem('minii-mungu-offline-v1:' + seed.instance) || 'null'); return (v && v.records) || seed.records || []; } catch (e) { return []; } }
   var lastRecords = '';
@@ -104,5 +104,6 @@
   var q = false;
   new MutationObserver(function () { if (q) return; q = true; requestAnimationFrame(function () { q = false; mount(); }); }).observe(D.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   window.addEventListener('storage', function (e) { var c = D.getElementById('mmSalary'); if (e.key === KEY && c) render(c); });
+  window.addEventListener('mm-salary-change', function(){var c=D.getElementById('mmSalary');if(c)render(c);});
   mount();
 })(this);

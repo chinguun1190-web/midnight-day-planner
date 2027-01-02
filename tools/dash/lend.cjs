@@ -45,7 +45,7 @@
   function save(s) { localStorage.setItem(KEY, JSON.stringify(s)); window.dispatchEvent(new Event('mm-lend-change')); }
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function money(n) { return Math.round(n || 0).toLocaleString('en-US') + ' ₮'; }
-  function today() { var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+  function today() { return window.__mmClock.today(); }
   function uid() { return crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2); }
   function paidOf(r) { return (r.payments || []).reduce(function (a, p) { return a + p.amount; }, 0); }
   function debts() { try { var sd = JSON.parse(D.getElementById('offline-data').textContent), raw = localStorage.getItem('minii-mungu-offline-v1:' + sd.instance); return ((raw ? JSON.parse(raw).records : sd.records) || []).filter(function (r) { return r.type === 'debt'; }); } catch (e) { return []; } }
@@ -195,5 +195,6 @@
   }
   var q = false;
   new MutationObserver(function () { if (q) return; q = true; requestAnimationFrame(function () { q = false; mount(); }); }).observe(D.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('mm-lend-change',draw);
   mount();
 })();

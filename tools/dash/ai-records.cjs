@@ -36,14 +36,22 @@
     for(var i=0;i<(list||[]).length;i++){
       try{
         if(!window.__mmSaveRecord)throw Error('Апп бэлэн болоогүй байна.');
-        var r=build(JSON.parse(JSON.stringify(list[i])),settings(),uid());
-        await window.__mmSaveRecord(r);mine[r.id]=1;
-        out.push({ok:true,id:r.id,text:'✓ Бүртгэлд нэмлээ: '+label(r)});
+        var a=JSON.parse(JSON.stringify(list[i]));
+        if(a.operation==='delete'||!NAMES[a.type]){
+          var action=await window.__mmAiActions.execute(a,await window.__mmAiContext());
+          if(action.cancelled){out.push({ok:false,text:action.text});continue;}
+          if(action.undo)mine[action.id]=action.undo;
+          out.push({ok:true,id:action.undo?action.id:null,text:action.text});
+        }else{
+          var r=build(a,settings(),uid());await window.__mmSaveRecord(r);
+          mine[r.id]=function(id){return async function(){await window.__mmDeleteRecord(id)}}(r.id);
+          out.push({ok:true,id:r.id,text:'✓ Бүртгэлд нэмлээ: '+label(r)});
+        }
       }catch(e){out.push({ok:false,text:'Бүртгэж чадсангүй: '+(e&&e.message||'алдаа гарлаа')})}
     }
     return out;
   };
   /* Only removes a record this add-on created in this session. */
-  api.undo=async function(id){if(!mine[id]||!window.__mmDeleteRecord)throw Error('Буцаах боломжгүй.');await window.__mmDeleteRecord(id);delete mine[id]};
+  api.undo=async function(id){if(!mine[id])throw Error('Буцаах боломжгүй.');await mine[id]();delete mine[id]};
   window.__mmAiRecords=api;
 })();

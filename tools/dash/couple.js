@@ -33,6 +33,8 @@ if(a==='close'&&!confirm('Холбоог салгах уу? Хамтын мэд�
 if(a==='remove'&&!confirm('Энэ хамтын бүртгэлийг устгах уу?'))return;
 if(a==='save'){var m=Number(prompt('Хуримтлуулах дүн (₮)','0'));if(!(m>0))return;input.amount=m}
 call(a,input).catch(function(){})});
+window.__mmCoupleSnapshot=async function(){try{var r=await parent.__mmCouple('get',{});if(r.error||!r.state)return null;return {entries:r.state.entries||[],connected:!!(r.state.link&&r.state.link.status==='active')};}catch(e){return null;}};
+window.__mmCoupleRecord=async function(a){var kind=a.type.replace('couple_','');var input=a.operation==='delete'?{id:a.id}:{kind:kind,title:a.title,amount:a.amount||0,day:a.date||'',place:a.place||''};return call(a.operation==='delete'?'remove':'add',input);};
 var active=false;
 setInterval(function(){var p=q('#couplePane'),visible=!!(p&&p.offsetParent);if(visible&&!active){active=true;render();call('get').catch(function(){})}else if(!visible)active=false},400);
 })();

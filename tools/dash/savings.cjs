@@ -155,6 +155,7 @@
   var q = false;
   new MutationObserver(function () { if (q) return; q = true; requestAnimationFrame(function () { q = false; mount(); }); }).observe(D.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   window.addEventListener('storage', function (e) { if (e.key === KEY) draw(); });
+  window.addEventListener('mm-savings-change', draw);
   mount();
   if (held(load()) > 0) refresh();
 })();

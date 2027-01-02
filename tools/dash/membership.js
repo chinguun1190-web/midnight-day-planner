@@ -2,7 +2,7 @@
   var D = document, state = null, mode = '', users = [], page = 0, search = '', request = 0;
   function api() { return parent.__mmMembership; }
   function escape(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function date(v) { return v ? new Date(v).toLocaleString('mn-MN') : '—'; }
+  function date(v) { return v ? window.__mmClock.display(v) : '—'; }
   function local(v) { if (!v) return ''; var d = new Date(v); return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,16); }
   function message(text) { var e = D.querySelector('#mmSheet .mm-member-message'); if(e) e.textContent = text; }
   function target() { return D.querySelector('#mmSheet .bd'); }

@@ -21,6 +21,7 @@
   }
   function pickRecord(r) {
     return {
+      id: r.id,
       date: r.date,
       type: r.type,
       amount: r.amount,
@@ -28,6 +29,7 @@
       note: r.note,
       creditor: r.creditor,
       payments: r.payments,
+      quantity:r.quantity,rate:r.rate,unit:r.unit,deduct:r.deduct,mealPercent:r.mealPercent,dueDate:r.dueDate,receivedCash:r.receivedCash,
     };
   }
   function trading() {
@@ -78,12 +80,14 @@
     }
     var stored = json("minii-mungu-offline-v1:" + sd.instance, null),
       records = (stored && stored.records) || sd.records || [];
-    var planners = scan("my-personal-planner:"),
+    var plannerSeed=JSON.parse(window.__EXT__.planner.match(/<script id="planner-seed" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+    var planners = [json("my-personal-planner:"+plannerSeed.instance,plannerSeed.data)],
       tasks = [],
       goals = [];
     planners.forEach(function (p) {
       (p.tasks || []).forEach(function (t) {
         tasks.push({
+          id:t.id,
           date: t.date,
           time: t.time,
           title: t.title,
@@ -92,7 +96,7 @@
         });
       });
       (p.goals || []).forEach(function (g) {
-        goals.push({ title: g.title, category: g.category, done: g.done });
+        goals.push({ id:g.id,title: g.title, category: g.category, done: g.done,due:g.due,note:g.note });
       });
     });
     var journal = await trading(),
@@ -100,7 +104,8 @@
         journal && journal.trades
           ? journal.trades.slice(-150).map(function (t) {
               return {
-                date: t.date,
+                id:t.id,
+          date: t.date,
                 symbol: t.symbol,
                 side: t.side,
                 status: t.status,
@@ -112,18 +117,20 @@
           : [];
     var lend = json("mm-lend", { recv: [], terms: {} });
     var savings = (json("mm-savings", { goals: [] }).goals || []).map(function (g) {
-      return { name: g.name, target: g.target, due: g.due, saved: window.__mmSavings ? window.__mmSavings.saved(g) : 0 };
+      return { id:g.id,name: g.name, target: g.target, due: g.due, saved: window.__mmSavings ? window.__mmSavings.saved(g) : 0 };
     });
     return {
       generatedAt: new Date().toISOString(),
+      today:window.__mmClock.today(),localTime:window.__mmClock.time(),
       timezone: "Asia/Ulaanbaatar",
       financeRecords: records.slice(-250).map(pickRecord),
       salary: json("mm-salary", null),
       receivables: lend.recv || [],
       savings: savings, // money moved out of the cash balance into named goals
       debtTerms: lend.terms || {},
-      planner: { tasks: tasks.slice(-150), goals: goals.slice(-50) },
-      trading: { trades: trades, goals: journal && journal.goals ? journal.goals : [] },
+      planner: { tasks: tasks.slice(-150), goals: goals.slice(-50),notes:planners[0].notes||{} },
+      trading: { trades: trades, goals: journal && journal.goals ? journal.goals : [],lessons:journal&&journal.lessons||{} },
+      couple: window.__mmCoupleSnapshot ? await window.__mmCoupleSnapshot() : null,
       note: "Эдгээр нь хэрэглэгчийн браузерт байгаа бодит бүртгэлийн товч. MetaApi token, нууц үг, нэвтрэх мэдээлэл ороогүй.",
     };
   };
